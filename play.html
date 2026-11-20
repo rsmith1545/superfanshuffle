@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SuperFan Shuffle">
 <meta name="theme-color" content="#000000">
-<meta name="sfs-build" content="v433"><!-- keep in step with SFSBUILD below: applyCardArt() keys every card plate on THIS tag, and sw.js caches art cache-first, so a stale marker means a replaced plate never reaches a phone that already has one -->
+<meta name="sfs-build" content="v434"><!-- keep in step with SFSBUILD below: applyCardArt() keys every card plate on THIS tag, and sw.js caches art cache-first, so a stale marker means a replaced plate never reaches a phone that already has one -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
 <title>SuperFan Shuffle — Tilt Test</title>
@@ -143,10 +143,12 @@
    At this blur radius the vertical scale is invisible and the colour spread survives.
    Heavy blur, low brightness on purpose: measured worst-case contrast against white is
    10.9:1, because this is a scoreboard and the picture is there to give it somewhere to
-   stand, not to be looked at. ?v=1 is safe only while the file is never replaced - a new
-   one needs a new query, since sw.js caches art cache-first and never revalidates. */
+   stand, not to be looked at. The query string is the version: sw.js caches art
+   cache-first and never revalidates, so replacing this file without bumping it means
+   the new plate never reaches a phone that already has the old one. Now at v=2, redrawn
+   from the second joust illustration. */
 #sBattle{--u:clamp(2.3px, min(1.05vw, 0.5vh), 5.9px);
-  background:#0b0714 url('bt-bg.jpg?v=1') center/cover no-repeat;
+  background:#0b0714 url('bt-bg.jpg?v=2') center/cover no-repeat;
   /* #app carries 24px of padding and .screen sits inside it, so a background on this
      element stopped 24px short of the card on all four sides and left a frame of the
      app's own diagonal purple around the arena. Bleeding over that padding puts the
@@ -1342,7 +1344,7 @@ body.hud-on .rcCard{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
   </div></div>
 <script>
 /* mirrors SFSBUILD in index.html - keep in step */
-var SFSBUILD='v433';
+var SFSBUILD='v434';
 window.SFSBUILD=SFSBUILD;
 
 /* Mirror of SFSPRICE in index.html. Keep the two in step. */
