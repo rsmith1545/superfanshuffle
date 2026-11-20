@@ -1532,7 +1532,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v434';
+var SFSBUILD='v435';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -1642,10 +1642,11 @@ function numShelf(title,arr){ if(arr.length<1) return ''; var tiles=arr.map(func
 
 /* ===== views: Play (home) · Explore · My Vaults ===== */
 var curEdition='music', curView='play';
-function setEdition(id){ curEdition=id; var e=edById(id); if(e) document.documentElement.style.setProperty('--accent', e.accent); applyTheme(id,true); render(); var app=document.getElementById('app'); if(app){ app.classList.remove('edin'); void app.offsetWidth; app.classList.add('edin'); } window.scrollTo(0,0); }
+function setEdition(id){ curEdition=id; var e=edById(id); if(e) document.documentElement.style.setProperty('--accent', e.accent); applyTheme(id,true); syncHasDlx(id); render(); var app=document.getElementById('app'); if(app){ app.classList.remove('edin'); void app.offsetWidth; app.classList.add('edin'); } window.scrollTo(0,0); }
 var THEME={music:{hdr:"music-header.jpg?v=14",logo:"music-logo.png?v=7",floor:"music-floor.jpg?v=3",fb:0.3},filmtv:{hdr:"movies-header.jpg?v=2",logo:"movies-logo.png?v=4",floor:"movies-floor.jpg?v=1",fb:0.55},sports:{hdr:"sports-header.jpg?v=2",logo:"sports-logo.png?v=7",floor:"sports-floor.jpg?v=1",fb:0.3},family:{hdr:"family-header.jpg?v=3",logo:"family-logo.png?v=1",floor:"",fb:0.3}};
 var _hb=1,_lg=1,_fl=1;
 function applyTheme(id,animate){ var t=THEME[id]||THEME.music; var hb=1-_hb,h=document.getElementById('hdr'+hb),ho=document.getElementById('hdr'+_hb); if(h){h.style.backgroundImage="url('"+t.hdr+"')";h.style.opacity='1';} if(ho)ho.style.opacity='0'; _hb=hb; var lg=1-_lg,l=document.getElementById('logo'+lg),lo=document.getElementById('logo'+_lg); if(l){l.src=t.logo;l.style.opacity='1'; if(animate){l.classList.remove('pulse');void l.offsetWidth;l.classList.add('pulse');}} if(lo)lo.style.opacity='0'; _lg=lg; var fl=1-_fl,fe=document.getElementById('floor'+fl),foe=document.getElementById('floor'+_fl); var _fg={music:"linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.30) 16%,rgba(0,0,0,0) 38%),radial-gradient(85% 55% at 86% 4%,rgba(126,74,224,.24),rgba(126,74,224,0) 55%),radial-gradient(95% 70% at 8% 14%,rgba(70,40,130,.50),rgba(70,40,130,0) 60%),linear-gradient(165deg,#1b1030 0%,#130c24 55%,#0a0714 100%)",sports:"radial-gradient(85% 55% at 88% 6%,rgba(255,130,30,.26),rgba(255,130,30,0) 55%),radial-gradient(95% 68% at 6% 12%,rgba(22,44,86,.60),rgba(22,44,86,0) 58%),linear-gradient(165deg,#111119 0%,#0a0b11 55%,#070709 100%)",filmtv:"radial-gradient(85% 55% at 88% 6%,rgba(242,193,78,.24),rgba(242,193,78,0) 55%),radial-gradient(95% 68% at 6% 12%,rgba(150,110,30,.42),rgba(150,110,30,0) 58%),linear-gradient(165deg,#121118 0%,#0b0a10 55%,#070708 100%)",family:"radial-gradient(85% 55% at 88% 6%,rgba(61,214,140,.22),rgba(61,214,140,0) 55%),radial-gradient(95% 68% at 6% 12%,rgba(24,86,58,.52),rgba(24,86,58,0) 58%),linear-gradient(165deg,#101a16 0%,#0a110e 55%,#060907 100%)"}[id]||''; if(fe){fe.style.backgroundImage=_fg?_fg:"url('"+t.floor+"')";fe.style.opacity='1';} if(foe)foe.style.opacity='0'; _fl=fl; var fbg=document.getElementById('floorbg'); if(fbg) fbg.style.filter='brightness('+(_fg?1:(t.fb||0.3))+')'; var BBBG={music:'#1a0d33',filmtv:'#0e0e12',sports:'#14274d',family:'#10281f'}; var bb=document.getElementById('brandBar'); if(bb) bb.style.background=(BBBG[id]||'#1a0d33'); var mb=document.querySelector('#brandBar .mini-brand img'); if(mb) mb.src=t.logo; var BRBAR={music:'#3EDBFF',filmtv:'#F2C14E',sports:'#FF8A2A',family:'#3DD68C'}; document.documentElement.style.setProperty('--brbar', BRBAR[id]||BRBAR.music); }
+try{ syncHasDlx(curEdition); }catch(e){}
 function preloadThemes(){ for(var k in THEME){ (function(t){['hdr','logo','floor'].forEach(function(p){var im=new Image();im.src=t[p];});})(THEME[k]); } }
 function setEditionFromBar(id){ setEdition(id); }
 function setView(v){ curView=v; render(); window.scrollTo(0,0); }
@@ -2286,7 +2287,42 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeZoom(
    files whenever a Deluxe tier is added; the buy sheet offers the edition drawer
    only for ids listed here. 31 vaults were offering a Deluxe that did not exist -
    Adele, Nirvana, CCR, every Family grade and every Legends vault. */
-var HASDLX={"tv_action":1,"tv_crime":1,"tv_sitcom":1,"tv_drama":1,"tv_growingup":1,"tv_gameshow":1,"fam_abbrev":1,"fam_valentine":1,"fam_stpatrick":1,"fam_spring":1,"fam_thanksgiving":1,"fam_school":1,"fam_presidents":1,"fam_nursery":1,"fam_videogames":1,"fam_geography":1,"fam_instruments":1,"fam_jobs":1,"fam_popquiz":1,"kidstoybox":1,"fam_animals":1,"fam_food":1,"fam_sportswords":1,"summerbeach":1,"fam_halloween":1,"fam_holiday":1,"arianagrande":1,"ate":1,"ba-atlanta-hawks":1,"ba-boston-celtics":1,"ba-charlotte-hornets":1,"ba-chicago-bulls":1,"ba-cleveland-cavaliers":1,"ba-dallas-mavericks":1,"ba-denver-nuggets":1,"ba-detroit-pistons":1,"ba-houston-rockets":1,"ba-indianapolis-pacers":1,"ba-los-angeles-clippers":1,"ba-los-angeles-lakers":1,"ba-memphis-grizzlies":1,"ba-miami-heat":1,"ba-milwaukee-bucks":1,"ba-minnesota-timberwolves":1,"ba-new-orleans-pelicans":1,"ba-new-york-knicks":1,"ba-new-york-nets":1,"ba-oklahoma-city-thunder":1,"ba-orlando-magic":1,"ba-philadelphia-76ers":1,"ba-phoenix-suns":1,"ba-portland-trail-blazers":1,"ba-sacramento-kings":1,"ba-salt-lake-city-jazz":1,"ba-san-antonio-spurs":1,"ba-san-francisco-golden-state-warriors":1,"ba-toronto-raptors":1,"ba-washington-wizards":1,"beatles":1,"beyonce":1,"biggie":1,"billyjoel":1,"bonjovi":1,"bowie":1,"carrieunderwood":1,"codyjohnson":1,"coldplay":1,"dmb":1,"eagles":1,"edsheeran":1,"eminem":1,"faithhill":1,"fleetwoodmac":1,"fo-arizona-cardinals":1,"fo-atlanta-falcons":1,"fo-baltimore-ravens":1,"fo-buffalo-bills":1,"fo-carolina-panthers":1,"fo-chicago-bears":1,"fo-cincinnati-bengals":1,"fo-cleveland-browns":1,"fo-dallas-cowboys":1,"fo-denver-broncos":1,"fo-detroit-lions":1,"fo-green-bay-packers":1,"fo-houston-texans":1,"fo-indianapolis-colts":1,"fo-jacksonville-jaguars":1,"fo-kansas-city-chiefs":1,"fo-las-vegas-raiders":1,"fo-los-angeles-chargers":1,"fo-los-angeles-rams":1,"fo-miami-dolphins":1,"fo-minnesota-vikings":1,"fo-nashville-titans":1,"fo-new-england-patriots":1,"fo-new-orleans-saints":1,"fo-new-york-giants":1,"fo-new-york-jets":1,"fo-philadelphia-eagles":1,"fo-pittsburgh-steelers":1,"fo-san-francisco-49ers":1,"fo-seattle-seahawks":1,"fo-tampa-bay-buccaneers":1,"fo-washington-commanders":1,"foo":1,"fthc":1,"gratefuldead":1,"greenday":1,"grunge90s":1,"hendrix":1,"ho-anaheim-ducks":1,"ho-boston-bruins":1,"ho-buffalo-sabres":1,"ho-calgary-flames":1,"ho-carolina-hurricanes":1,"ho-chicago-blackhawks":1,"ho-columbus-blue-jackets":1,"ho-dallas-stars":1,"ho-denver-avalanche":1,"ho-detroit-red-wings":1,"ho-edmonton-oilers":1,"ho-fl-panthers":1,"ho-las-vegas-golden-knights":1,"ho-los-angeles-kings":1,"ho-minnesota-wild":1,"ho-montreal-canadiens":1,"ho-nashville-predators":1,"ho-new-york-islanders":1,"ho-new-york-rangers":1,"ho-nj-devils":1,"ho-ottawa-senators":1,"ho-philadelphia-flyers":1,"ho-pittsburgh-penguins":1,"ho-salt-lake-city-utah-mammoth":1,"ho-san-jose-sharks":1,"ho-seattle-kraken":1,"ho-st-louis-blues":1,"ho-tampa-bay-lightning":1,"ho-toronto-maple-leafs":1,"ho-vancouver-canucks":1,"ho-washington-capitals":1,"ho-winnipeg-jets":1,"jasonaldean":1,"jellyroll":1,"justintimberlake":1,"katyperry":1,"kennychesney":1,"ladygaga":1,"laineywilson":1,"ledzeppelin":1,"lukebryan":1,"lukecombs":1,"metallica":1,"morganwallen":1,"mv_animated":1,"mv_comedy":1,"mv_fantasy":1,"mv_horror":1,"mv_sports":1,"mv_superhero":1,"newpopqueens":1,"oasis":1,"onedirection":1,"pearljam":1,"postmalone":1,"queen":1,"rhcp":1,"rihanna":1,"selenagomez":1,"smashingpumpkins":1,"springsteen":1,"st_theatre":1,"stones":1,"stp":1,"taylorswift":1,"thewho":1,"timmcgraw":1,"tompetty":1,"u2":1,"zachbryan":1,"mv_action":1,"mv_crime":1,"mv_drama":1,"mv_romance":1,"mv_scifi":1,"mv_war":1};
+var HASDLX={"tv_action":1,"tv_crime":1,"tv_sitcom":1,"tv_drama":1,"tv_growingup":1,"tv_gameshow":1,"fam_abbrev":1,"fam_valentine":1,"fam_stpatrick":1,"fam_spring":1,"fam_thanksgiving":1,"fam_school":1,"fam_presidents":1,"fam_nursery":1,"fam_videogames":1,"fam_geography":1,"fam_instruments":1,"fam_jobs":1,"fam_popquiz":1,"kidstoybox":1,"fam_animals":1,"fam_food":1,"fam_sportswords":1,"summerbeach":1,"fam_halloween":1,"fam_holiday":1,"arianagrande":1,"ate":1,"ba-atlanta-hawks":1,"ba-boston-celtics":1,"ba-charlotte-hornets":1,"ba-chicago-bulls":1,"ba-cleveland-cavaliers":1,"ba-dallas-mavericks":1,"ba-denver-nuggets":1,"ba-detroit-pistons":1,"ba-houston-rockets":1,"ba-indianapolis-pacers":1,"ba-los-angeles-clippers":1,"ba-los-angeles-lakers":1,"ba-memphis-grizzlies":1,"ba-miami-heat":1,"ba-milwaukee-bucks":1,"ba-minnesota-timberwolves":1,"ba-new-orleans-pelicans":1,"ba-new-york-knicks":1,"ba-new-york-nets":1,"ba-oklahoma-city-thunder":1,"ba-orlando-magic":1,"ba-philadelphia-76ers":1,"ba-phoenix-suns":1,"ba-portland-trail-blazers":1,"ba-sacramento-kings":1,"ba-salt-lake-city-jazz":1,"ba-san-antonio-spurs":1,"ba-san-francisco-golden-state-warriors":1,"ba-toronto-raptors":1,"ba-washington-wizards":1,"beatles":1,"beyonce":1,"biggie":1,"billyjoel":1,"bonjovi":1,"bowie":1,"carrieunderwood":1,"codyjohnson":1,"coldplay":1,"dmb":1,"eagles":1,"edsheeran":1,"eminem":1,"faithhill":1,"fleetwoodmac":1,"fo-arizona-cardinals":1,"fo-atlanta-falcons":1,"fo-baltimore-ravens":1,"fo-buffalo-bills":1,"fo-carolina-panthers":1,"fo-chicago-bears":1,"fo-cincinnati-bengals":1,"fo-cleveland-browns":1,"fo-dallas-cowboys":1,"fo-denver-broncos":1,"fo-detroit-lions":1,"fo-green-bay-packers":1,"fo-houston-texans":1,"fo-indianapolis-colts":1,"fo-jacksonville-jaguars":1,"fo-kansas-city-chiefs":1,"fo-las-vegas-raiders":1,"fo-los-angeles-chargers":1,"fo-los-angeles-rams":1,"fo-miami-dolphins":1,"fo-minnesota-vikings":1,"fo-nashville-titans":1,"fo-new-england-patriots":1,"fo-new-orleans-saints":1,"fo-new-york-giants":1,"fo-new-york-jets":1,"fo-philadelphia-eagles":1,"fo-pittsburgh-steelers":1,"fo-san-francisco-49ers":1,"fo-seattle-seahawks":1,"fo-tampa-bay-buccaneers":1,"fo-washington-commanders":1,"foo":1,"fthc":1,"gratefuldead":1,"greenday":1,"grunge90s":1,"hendrix":1,"ho-anaheim-ducks":1,"ho-boston-bruins":1,"ho-buffalo-sabres":1,"ho-calgary-flames":1,"ho-carolina-hurricanes":1,"ho-chicago-blackhawks":1,"ho-columbus-blue-jackets":1,"ho-dallas-stars":1,"ho-denver-avalanche":1,"ho-detroit-red-wings":1,"ho-edmonton-oilers":1,"ho-fl-panthers":1,"ho-las-vegas-golden-knights":1,"ho-los-angeles-kings":1,"ho-minnesota-wild":1,"ho-montreal-canadiens":1,"ho-nashville-predators":1,"ho-new-york-islanders":1,"ho-new-york-rangers":1,"ho-nj-devils":1,"ho-ottawa-senators":1,"ho-philadelphia-flyers":1,"ho-pittsburgh-penguins":1,"ho-salt-lake-city-utah-mammoth":1,"ho-san-jose-sharks":1,"ho-seattle-kraken":1,"ho-st-louis-blues":1,"ho-tampa-bay-lightning":1,"ho-toronto-maple-leafs":1,"ho-vancouver-canucks":1,"ho-washington-capitals":1,"ho-winnipeg-jets":1,"jasonaldean":1,"jellyroll":1,"justintimberlake":1,"katyperry":1,"kennychesney":1,"ladygaga":1,"laineywilson":1,"ledzeppelin":1,"lukebryan":1,"lukecombs":1,"metallica":1,"morganwallen":1,"mv_animated":1,"mv_comedy":1,"mv_fantasy":1,"mv_horror":1,"mv_sports":1,"mv_superhero":1,"newpopqueens":1,"oasis":1,"onedirection":1,"pearljam":1,"postmalone":1,"queen":1,"rhcp":1,"rihanna":1,"selenagomez":1,"smashingpumpkins":1,"springsteen":1,"st_theatre":1,"stones":1,"stp":1,"taylorswift":1,"thewho":1,"timmcgraw":1,"tompetty":1,"u2":1,"zachbryan":1,"mv_action":1,"mv_crime":1,"mv_drama":1,"mv_romance":1,"mv_scifi":1,"mv_war":1,"musiclegends":1,"poplegends":1,"rocklegends":1,"countrylegends":1,"gr_movies":1};
+/* HASDLX decides whether a vault sheet offers a Deluxe tier at all, and it was a
+   hand-maintained list. Hand-maintained lists drift: five vaults - musiclegends,
+   poplegends, rocklegends, countrylegends and gr_movies - had grown Deluxe cards that
+   the map never learned about, so 819 finished cards were unreachable from the store.
+   (It had not drifted the other way: every vault with an empty Deluxe tier was
+   correctly absent, which is why no sheet ever sold a tier that was empty.)
+
+   The map above is still the shipped default, so nothing depends on a network call.
+   This corrects it from the real decks in the background, per edition, as the player
+   moves between worlds. index.html does not otherwise load deck JSON - but sw.js caches
+   these files and play.html fetches them anyway, so it is usually a cache hit. Silent on
+   every failure: a vault keeps whatever the hardcoded map said. */
+var DECKFILE={filmtv:'film-decks.json?v=238', music:'music-decks.json?v=6',
+              sports:'sports-decks.json?v=10', family:'family-decks.json?v=20'};
+var _dlxSynced={};
+function syncHasDlx(ed){
+  if(!ed || _dlxSynced[ed]) return;
+  var f=DECKFILE[ed]; if(!f) return;
+  _dlxSynced[ed]=1;
+  try{
+    fetch(f,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      if(!j) return;
+      var changed=0;
+      for(var vid in j){
+        var k=j[vid]; if(!k || typeof k!=='object') continue;
+        var n=((k.deluxe||[]).length)+((k.dlxChars||[]).length)+((k.dlxLore||[]).length);
+        var want=n>0?1:0, now=HASDLX[vid]?1:0;
+        if(want!==now){ if(want) HASDLX[vid]=1; else delete HASDLX[vid]; changed++; }
+      }
+      /* Only re-render if something actually moved, and only the store - an open vault
+         sheet is left alone rather than yanked out from under a tap. */
+      if(changed){ try{ render(); }catch(e){} }
+    }).catch(function(){});
+  }catch(e){}
+}
 var LEGDATA={
  musiclegends:{b:'Every genre, every era \u2014 the acts that built popular music, in one shuffle. You name the artist, not the song.',l1:'\ud83c\udfa4 Solo Artist',p1:'B.B. King',l2:'\ud83c\udfb8 Band',p2:'Spice Girls',l3:'\ud83d\udc8e Deep Cut',c1:'Expose'},
  poplegends:{b:'Six decades of pop in one shuffle \u2014 crooners, girl groups, boy bands, divas and whoever is on the radio this morning.',l1:'\ud83c\udfa4 Solo Artist',p1:'ABBA',l2:'\ud83c\udfb8 Group',p2:'James Taylor',l3:'\ud83d\udc8e Deep Cut',c1:'The Fray'},
@@ -2352,7 +2388,10 @@ function openVault(id){
      +'</div>';
    blurbHTML='<p class="v5blurb">'+lg.b+'</p>';
    catsHTML='';
-   subTxt='One Edition';
+   /* Was 'One Edition' - hardcoded two lines above a drawer that offers Standard AND
+      Deluxe. Every other branch says 'Standard Edition' here and lets the HASDLX guard
+      below downgrade it when a vault genuinely has no second tier. */
+   subTxt='Standard Edition';
    custLbl='Choose Your Edition'; custPre='Know the deep bench? Try Deluxe \u2014 already included. ';
    drawer='<div class="v5cust" id="v5cust">'
      +'<div class="v5opts"><button class="v5opt sel" id="ed-Standard" onclick="selEd(\'Standard\')"><b>Standard Edition</b><span>The names everyone knows.</span></button>'
