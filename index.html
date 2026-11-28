@@ -207,7 +207,7 @@ h2 .pill{font-style:normal;font-size:11px;vertical-align:middle;margin-left:8px;
    at caption weight above the first heading rather than competing with one. */
 .freeline{color:var(--dim);font-size:11px;line-height:1.45;margin:2px 2px 14px;letter-spacing:.01em}
 .legal-footer{margin:14px 8px 20px;padding:16px 10px calc(env(safe-area-inset-bottom,0px) + 86px);border-top:1px solid rgba(255,255,255,.10);text-align:center;color:#8f83aa;font-size:10.5px;line-height:1.55}
-.legal-footer button,.purchase-legal{border:0;background:none;color:#b9a8e0;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+.legal-footer button,.legal-footer a,.purchase-legal{border:0;background:none;color:#b9a8e0;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
 .legal-footer .links{display:block;margin-top:8px;color:#a99abd;font-weight:700;letter-spacing:.25px}
 .purchase-legal{display:block;width:100%;margin:10px auto -3px;font-size:10.5px;line-height:1.4;text-align:center}
 .legal-card{text-align:left;padding-top:6px}.legal-card h3{font-family:var(--disp);font-size:28px;letter-spacing:1px;color:#fff;margin:0 32px 12px 0}
@@ -1532,7 +1532,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v435';
+var SFSBUILD='v436';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -1668,7 +1668,7 @@ function renderMiniTabs(){
 function howToPlay(){ if(window.__startHowTo) window.__startHowTo(); }
 function legalFooterHTML(){
  return '<footer class="legal-footer">SuperFan Shuffle is an independent fan-trivia game and is not affiliated with or endorsed by any featured artist, label, studio, league or rights holder.'
-  +'<span class="links">© 2026 SuperFan Shuffle · <button onclick="howToPlay()">How to Play</button> · <button onclick="openLegal()">Legal &amp; Credits</button></span></footer>';
+  +'<span class="links">© 2026 SuperFan Shuffle · <button onclick="howToPlay()">How to Play</button> · <button onclick="openLegal()">Legal &amp; Credits</button> · <a href="/privacy.html">Privacy</a></span></footer>';
 }
 /* Legal & Credits.
    openLegal() is referenced from the footer and from the legal line on both vault
@@ -1710,6 +1710,13 @@ function legalBodyHTML(){
     +'the app, so material can be removed within one business day of a request, without waiting '
     +'on an app store update. Writing to us is the fastest route to removal.</p>';
  }
+ /* Both stores require a reachable privacy policy URL at submission, and a reviewer who
+    cannot find one from inside the app will say so. The page is static and lives in this
+    repo, so it ships with the site rather than depending on anything else being up. */
+ h+='<h4>Privacy</h4>'
+   +'<p>SuperFan Shuffle has no accounts, no sign-up, no advertising and no analytics. '
+   +'Nothing you do in the app is sent to us. The full policy, including the few third '
+   +'parties that see anything, is at <a href="/privacy.html">superfanshuffle.com/privacy.html</a>.</p>';
  h+='<h4>Credits</h4>'
    +'<p>Typefaces: Bebas Neue and Barlow, served by Google Fonts under the SIL Open Font '
    +'License. Game design, artwork, questions and code by SuperFan Shuffle.</p>';
