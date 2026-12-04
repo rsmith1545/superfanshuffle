@@ -1532,7 +1532,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v437';
+var SFSBUILD='v438';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -1893,23 +1893,43 @@ function edVaults(ed,q){
    if(!onShelf(v,ed) || !vaultLive(v)) return false;
    if(ed==='sports' && !v.sp && !ART[v.id]) return false;
    if(v.edition==='music' && v.cat==='Best Of') return false;
-   return !q || v.name.toLowerCase().indexOf(q)>=0;
+   /* Search matches name AND category, punctuation-insensitive: typing 'pop'
+      must return all 19 Pop vaults, not the four with Pop in the title, and
+      'hiphop' must find 'Hip-Hop & R&B'. */
+   var hay=(v.name+' '+(v.cat||'')).replace(/[^a-z0-9]+/gi,'').toLowerCase();
+   return !q || hay.indexOf(q)>=0;
  });
 }
+/* Browse groups the same way the Play shelf does: each genre leads with its
+   multi-artist vaults (GENRE_VAULTS) and then lists the acts. Before this, the
+   17 vaults carrying cat:'Party' matched no entry in CAT_ORDER, so every one of
+   them fell through to the unheaded 'rest' sweep at the bottom and appeared to
+   be sitting inside Hip-Hop & R&B - the last section rendered. Tracked by id,
+   not by cat, because a genre vault is cat:'Party' yet belongs to a genre row. */
 function browseGroups(ed,list){
  var order = ed==='sports' ? ['Team Sports','Individual','Automotive','Football','Basketball','Baseball','Hockey'] : CAT_ORDER.filter(function(c){return c!=='Best Of';});
- var h='', used={};
+ var h='', seen={}, here={};
+ list.forEach(function(v){ here[v.id]=v; });
+ function section(label,g){
+   if(!g.length) return;
+   g.forEach(function(v){ seen[v.id]=1; });
+   h+='<div class="brcat">'+label+' <span>'+g.length+'</span></div>'+g.map(function(v){return browseRow(v);}).join('');
+ }
  order.forEach(function(cat){
-   var g=list.filter(function(v){return v.cat===cat;});
-   if(!g.length) return; used[cat]=1;
-   h+='<div class="brcat">'+cat+' <span>'+g.length+'</span></div>'+g.map(function(v){return browseRow(v);}).join('');
+   var gv=((typeof GENRE_VAULTS!=='undefined'&&GENRE_VAULTS[cat])||[]).map(function(id){return here[id];}).filter(function(v){return v && !seen[v.id];});
+   var acts=list.filter(function(v){return v.cat===cat && !seen[v.id];});
+   section(cat, gv.concat(acts));
  });
- var rest=list.filter(function(v){return !used[v.cat];});
+ /* Legends span every genre, so no single genre section can claim them - the
+    same reasoning that keeps LEGENDS_ROW out of the genre rows on Play. */
+ var legs=(typeof LEGENDS_ROW!=='undefined'?LEGENDS_ROW:[]).map(function(id){return here[id];}).filter(function(v){return v && !seen[v.id];});
+ section('Legends \u00b7 Name the Artist', legs);
+ var rest=list.filter(function(v){return !seen[v.id];});
  if(rest.length) h+=rest.map(function(v){return browseRow(v,true);}).join('');
  return h;
 }
 function browseList(q){
- q=(q||'').trim().toLowerCase();
+ q=(q||'').replace(/[^a-z0-9]+/gi,'').toLowerCase();
  var cur=curEdition||'music';
  var h='', total=0;
  var curList=edVaults(cur,q);
@@ -2113,8 +2133,26 @@ function _liftAccent(hex){
   }
   return {acc:'#'+h, tint:r+','+g+','+b};
 }
+/* CARDART carries a colour sampled from each vault's OWN poster, but only its .l
+   flag was ever read - 137 hex values sat unused while 47 music vaults instead drew
+   one of PAL10's ten swatches, cycled by rank and unrelated to any artwork. Harry
+   Styles' sheet was grey against an orange poster; Faith Hill's was pale blue against
+   a dark brown one. Measured across 80 music vaults, median hue error against the
+   poster was 29 degrees via COLORMAP and 14 via CARDART, so CARDART now sits between
+   them. ARTCOLOR still wins outright where it exists: those are hand-tuned to stay
+   distinct from each other, which raw sampling cannot do - sample the posters and you
+   get a dozen shades of the same stage-light orange. */
+function _tintOf(hex){
+  var h=String(hex||'').trim().replace('#','');
+  if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  if(h.length!==6) return '255,255,255';
+  return parseInt(h.substr(0,2),16)+','+parseInt(h.substr(2,2),16)+','+parseInt(h.substr(4,2),16);
+}
 function artistColor(v){
-  var base = ARTCOLOR[v.id] ? {acc:ARTCOLOR[v.id][0],tint:ARTCOLOR[v.id][1]} : colorOf(v);
+  var ca = CARDART[v.id];
+  var base = ARTCOLOR[v.id]   ? {acc:ARTCOLOR[v.id][0], tint:ARTCOLOR[v.id][1]}
+           : (ca && ca.o)     ? {acc:ca.o,              tint:_tintOf(ca.o)}
+           :                    colorOf(v);
   if(_contrast(base.acc,'#140C06')>=3.0) return base;
   return _liftAccent(base.acc);
 }
