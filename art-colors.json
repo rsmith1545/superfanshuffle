@@ -1,0 +1,550 @@
+{
+ "adele": {
+  "o": "#F4A330",
+  "sha": "d3c5be6631ede852"
+ },
+ "arianagrande": {
+  "o": "#d1a168",
+  "sha": "3852068e24ede436"
+ },
+ "ate": {
+  "o": "#DAA459",
+  "sha": "3007f12de5845bb0"
+ },
+ "ba_legends": {
+  "o": "#E2701F",
+  "sha": "8bc2a6df6889a788"
+ },
+ "beatles": {
+  "o": "#B3944B",
+  "sha": "25cd642434adbdad"
+ },
+ "beyonce": {
+  "o": "#FDB728",
+  "sha": "45370ebf43ce9770"
+ },
+ "biggie": {
+  "o": "#FDC472",
+  "sha": "8381bf005501e5a9"
+ },
+ "billieeilish": {
+  "o": "#d19d00",
+  "sha": "5907db1f61e48bc3"
+ },
+ "billyjoel": {
+  "o": "#DBB17D",
+  "sha": "524c3a06bf99b11a"
+ },
+ "bonjovi": {
+  "o": "#3F7BAC",
+  "sha": "2bc6e0ba19b707d1"
+ },
+ "bowie": {
+  "o": "#F7AF7C",
+  "sha": "3b68b24f38797793"
+ },
+ "britishinvasion": {
+  "o": "#4B7BE0",
+  "sha": "1b42a01e981d7b70"
+ },
+ "brunomars": {
+  "o": "#d16f00",
+  "sha": "3f086c1b3f2598bc"
+ },
+ "bs_legends": {
+  "o": "#E3D5B0",
+  "sha": "93c8dc46fb6632d8"
+ },
+ "bx_legends": {
+  "o": "#F3CA91",
+  "sha": "e5232a9a42b4b7e7"
+ },
+ "carrieunderwood": {
+  "o": "#D9B87A",
+  "sha": "3d93bdbfe5d0b5d2"
+ },
+ "ccr": {
+  "o": "#F2C772",
+  "sha": "019e96c3c337e7ac"
+ },
+ "chrisstapleton": {
+  "o": "#F2BA7D",
+  "sha": "5981814614b8d46a"
+ },
+ "classicpop": {
+  "o": "#D264D8",
+  "sha": "6b40dd56fc821065"
+ },
+ "classicrock": {
+  "o": "#D9533C",
+  "sha": "6352f964a98ac0d0"
+ },
+ "codyjohnson": {
+  "o": "#85C9EB",
+  "sha": "0b63bafc920d5fcd"
+ },
+ "coldplay": {
+  "o": "#d1790f",
+  "sha": "a151b5df611ed8cf"
+ },
+ "countrygold": {
+  "o": "#E0A33C",
+  "sha": "7d7420a628f4d6d0"
+ },
+ "countrylegends": {
+  "o": "#E3A341",
+  "sha": "10546d83b3a20d71"
+ },
+ "dmb": {
+  "o": "#e07a1e",
+  "sha": "733f1dc23c9b78d1"
+ },
+ "dualipa": {
+  "o": "#0039d1",
+  "sha": "05e0a95d38dceb60"
+ },
+ "eagles": {
+  "o": "#261C12",
+  "sha": "a2137cedba2592bd"
+ },
+ "edsheeran": {
+  "o": "#d17213",
+  "sha": "4e36d7b5834c9648"
+ },
+ "ellalangley": {
+  "o": "#F1987E",
+  "sha": "6f88dc6e5134ae06"
+ },
+ "eminem": {
+  "o": "#D1B99F",
+  "sha": "e301eefe73cebafe"
+ },
+ "faithhill": {
+  "o": "#F3A63D",
+  "sha": "2c7d48ee44ab93c0"
+ },
+ "fam_abbrev": {
+  "o": "#E5A62E",
+  "sha": "a52bbc7b5a152265"
+ },
+ "fam_animals": {
+  "o": "#8CC44F",
+  "sha": "aac16d46f06b64fb"
+ },
+ "fam_characters": {
+  "o": "#EC7FB4",
+  "sha": "370dd93013b3b405"
+ },
+ "fam_food": {
+  "o": "#E8703C",
+  "sha": "af1ad58972602288"
+ },
+ "fam_geography": {
+  "o": "#5FC0A3",
+  "sha": "f8db53f17754d671"
+ },
+ "fam_grade1": {
+  "o": "#E0503A",
+  "sha": "c8b8406504fc4ccf"
+ },
+ "fam_grade2": {
+  "o": "#E88A2E",
+  "sha": "a96d1b58133075d5"
+ },
+ "fam_grade3": {
+  "o": "#5FB35F",
+  "sha": "c5bb558489a577b6"
+ },
+ "fam_grade4": {
+  "o": "#4FA9DB",
+  "sha": "9c4a09955b04afc9"
+ },
+ "fam_grade5": {
+  "o": "#9B7FE0",
+  "sha": "bdb2de5320935836"
+ },
+ "fam_grade6": {
+  "o": "#DB6BAA",
+  "sha": "bb157faff64bce1d"
+ },
+ "fam_halloween": {
+  "o": "#F0821E",
+  "sha": "ea9425eb5a220a8f"
+ },
+ "fam_holiday": {
+  "o": "#E04A4A",
+  "sha": "ae2b4a4159c3b119"
+ },
+ "fam_instruments": {
+  "o": "#D46B94",
+  "sha": "061da1bb0f27be62"
+ },
+ "fam_jobs": {
+  "o": "#57A8D4",
+  "sha": "d2461663ad65f6f3"
+ },
+ "fam_nursery": {
+  "o": "#CE8FDB",
+  "sha": "bca5d8edf44ebbab"
+ },
+ "fam_popquiz": {
+  "o": "#E9AA6D",
+  "sha": "4ea52855b6d890e2"
+ },
+ "fam_presidents": {
+  "o": "#D46150",
+  "sha": "3200162ac2ac0289"
+ },
+ "fam_school": {
+  "o": "#4FB08A",
+  "sha": "2c33b5786e128f10"
+ },
+ "fam_sportswords": {
+  "o": "#E0AE33",
+  "sha": "4b05bac7c5746717"
+ },
+ "fam_spring": {
+  "o": "#7FC95A",
+  "sha": "d3f477aaaa8744c3"
+ },
+ "fam_stpatrick": {
+  "o": "#3FAE5A",
+  "sha": "cfa4fee39360ad37"
+ },
+ "fam_thanksgiving": {
+  "o": "#D97B2B",
+  "sha": "30ed49d365ade65f"
+ },
+ "fam_valentine": {
+  "o": "#E8456F",
+  "sha": "45dd488dd046b617"
+ },
+ "fam_videogames": {
+  "o": "#8B9CEC",
+  "sha": "8bee3c29062427c3"
+ },
+ "fleetwoodmac": {
+  "o": "#2B4FA8",
+  "sha": "c327027a47d16dd8"
+ },
+ "fo_legends": {
+  "o": "#4FA355",
+  "sha": "f6823276e1ec432f"
+ },
+ "foo": {
+  "o": "#c8402e",
+  "sha": "17e9d9a0a013c0a0"
+ },
+ "fthc": {
+  "o": "#2f97d8",
+  "sha": "90ca1c239d8811c3"
+ },
+ "gf_legends": {
+  "o": "#C59B3C",
+  "sha": "c3d3d91dcbedc67c"
+ },
+ "gratefuldead": {
+  "o": "#A08442",
+  "sha": "0882a19bd7274e44"
+ },
+ "greenday": {
+  "o": "#CEB799",
+  "sha": "bb4f92b03f08749f"
+ },
+ "grunge90s": {
+  "o": "#d18900",
+  "sha": "79c83f64f6788b3b"
+ },
+ "harrystyles": {
+  "o": "#F99B37",
+  "sha": "75afe9a0d9b0b8d7"
+ },
+ "hendrix": {
+  "o": "#FFF6E0",
+  "sha": "235f57eab6c65cd5"
+ },
+ "hiphoplegends": {
+  "o": "#E0A32A",
+  "sha": "2ff5b5ca47d7e2cd"
+ },
+ "ho_legends": {
+  "o": "#E03A3A",
+  "sha": "0a7a1a92709aa4f4"
+ },
+ "honkytonk": {
+  "o": "#C8762E",
+  "sha": "88eedd5ede965e0f"
+ },
+ "jasonaldean": {
+  "o": "#EAAE5F",
+  "sha": "3804628a6a976ea7"
+ },
+ "jellyroll": {
+  "o": "#301407",
+  "sha": "55bf07e7ab01b9b3"
+ },
+ "justintimberlake": {
+  "o": "#B1C1D3",
+  "sha": "3052f44626b6d043"
+ },
+ "katyperry": {
+  "o": "#3DC2D8",
+  "sha": "bd2439e746f981bb"
+ },
+ "kennychesney": {
+  "o": "#F6C587",
+  "sha": "c680dfc1d00bf2b4"
+ },
+ "kidstoybox": {
+  "o": "#3AA0D8",
+  "sha": "4dfdcb1766a04571"
+ },
+ "ladygaga": {
+  "o": "#d16600",
+  "sha": "884b4d1ce8b18a09"
+ },
+ "laineywilson": {
+  "o": "#AC7D39",
+  "sha": "af9eee42af4a1b73"
+ },
+ "ledzeppelin": {
+  "o": "#E6AE57",
+  "sha": "8a69213c50e6bc1e"
+ },
+ "lukebryan": {
+  "o": "#332818",
+  "sha": "888f154ba8fb647b"
+ },
+ "lukecombs": {
+  "o": "#F19F31",
+  "sha": "83bb007f6a1a0d10"
+ },
+ "maroon5": {
+  "o": "#d16600",
+  "sha": "699a368845d6c77e"
+ },
+ "metallica": {
+  "o": "#EABE95",
+  "sha": "6aefc6e531f8807b"
+ },
+ "mm_legends": {
+  "o": "#6F4E35",
+  "sha": "158bcb664e641fc8"
+ },
+ "morganwallen": {
+  "o": "#69B1DB",
+  "sha": "33aeb1aa7af5f77f"
+ },
+ "musiclegends": {
+  "o": "#A974E8",
+  "sha": "e435bab03c14a589"
+ },
+ "mv_action": {
+  "o": "#EA2418",
+  "sha": "ec0b24efefdff702"
+ },
+ "mv_animated": {
+  "o": "#39A9C5",
+  "sha": "d80289a6faf5475d"
+ },
+ "mv_comedy": {
+  "o": "#E2A53E",
+  "sha": "e47787cc4dff453b"
+ },
+ "mv_crime": {
+  "o": "#C9844B",
+  "sha": "f660b3714d88d80a"
+ },
+ "mv_drama": {
+  "o": "#CF9851",
+  "sha": "535db1a738bb8e76"
+ },
+ "mv_fantasy": {
+  "o": "#CD824B",
+  "sha": "401544b1ee2e6170"
+ },
+ "mv_horror": {
+  "o": "#B97645",
+  "sha": "dbfb3f0b72544c9d"
+ },
+ "mv_romance": {
+  "o": "#DE7F4D",
+  "sha": "625c8338e064cbd7"
+ },
+ "mv_scifi": {
+  "o": "#3064A2",
+  "sha": "1a52c91478728189"
+ },
+ "mv_sports": {
+  "o": "#216EDE",
+  "sha": "d14cc630fcba1ae0"
+ },
+ "mv_superhero": {
+  "o": "#F9A20A",
+  "sha": "df6bc6986e50e656"
+ },
+ "mv_war": {
+  "o": "#F3B76D",
+  "sha": "8746f0e86e793253"
+ },
+ "newboots": {
+  "o": "#D9534F",
+  "sha": "5935905dd7c4f6ac"
+ },
+ "newpop": {
+  "o": "#E09A3C",
+  "sha": "36755761413e4049"
+ },
+ "nirvana": {
+  "o": "#d1a11a",
+  "sha": "ea0fdc4b74c7ff4a"
+ },
+ "oasis": {
+  "o": "#DDBA92",
+  "sha": "d1210d6b0bd93ca1"
+ },
+ "onedirection": {
+  "o": "#F4A62D",
+  "sha": "7ffc74b26ab17540"
+ },
+ "onehitwonders": {
+  "o": "#E8577E",
+  "sha": "784f7d15fc3692e6"
+ },
+ "ow_legends": {
+  "o": "#F7A63C",
+  "sha": "4e5ecd3762f621d7"
+ },
+ "pearljam": {
+  "o": "#cf5330",
+  "sha": "f2784594d33c25e2"
+ },
+ "popgold": {
+  "o": "#E8459C",
+  "sha": "cf892466cf108201"
+ },
+ "poplegends": {
+  "o": "#E85BB0",
+  "sha": "97d4c75ac6025612"
+ },
+ "postmalone": {
+  "o": "#d16e00",
+  "sha": "499fd3fecf93a320"
+ },
+ "queen": {
+  "o": "#F1BE78",
+  "sha": "5a0053287cade8bb"
+ },
+ "rhcp": {
+  "o": "#297486",
+  "sha": "06d3c760893a2f41"
+ },
+ "rihanna": {
+  "o": "#d18243",
+  "sha": "39c529ce3f196a10"
+ },
+ "rocklegends": {
+  "o": "#E0533A",
+  "sha": "c54fd2e60f5f9e31"
+ },
+ "sc_legends": {
+  "o": "#E8804A",
+  "sha": "f319119bdab8f14c"
+ },
+ "selenagomez": {
+  "o": "#FFF6E0",
+  "sha": "bd666eff5655add2"
+ },
+ "shaboozey": {
+  "o": "#DEB177",
+  "sha": "87f5521958c03cba"
+ },
+ "smashingpumpkins": {
+  "o": "#BCAEC2",
+  "sha": "7afefc8848d3b389"
+ },
+ "so_legends": {
+  "o": "#EFC559",
+  "sha": "bfe9e1a258c2e9eb"
+ },
+ "springsteen": {
+  "o": "#c76a24",
+  "sha": "633022989e288a6b"
+ },
+ "st_theatre": {
+  "o": "#E8C56A",
+  "sha": "115b643d7e1f4367"
+ },
+ "stones": {
+  "o": "#916A1B",
+  "sha": "c3e810bdda39eae8"
+ },
+ "stp": {
+  "o": "#A2803F",
+  "sha": "c0ad8d8b333bdafd"
+ },
+ "summerbeach": {
+  "o": "#cc6a00",
+  "sha": "44a405cd50880584"
+ },
+ "taylorswift": {
+  "o": "#c95a44",
+  "sha": "aa5457f58f0a7f43"
+ },
+ "te_legends": {
+  "o": "#A59B6D",
+  "sha": "bce63fed2838d700"
+ },
+ "thewho": {
+  "o": "#F0C382",
+  "sha": "ddc079d22cd8d11a"
+ },
+ "timmcgraw": {
+  "o": "#251C0A",
+  "sha": "73613d57f01764aa"
+ },
+ "tompetty": {
+  "o": "#C6A98A",
+  "sha": "9c54a996081def66"
+ },
+ "tv_binge": {
+  "o": "#3A73DE",
+  "sha": "540ae397886168a7"
+ },
+ "tv_cartoon": {
+  "o": "#F4B320",
+  "sha": "9ee2e8c15d253a38"
+ },
+ "tv_gameshow": {
+  "o": "#FFBB2C",
+  "sha": "873d9e9c578b0550"
+ },
+ "tv_growingup": {
+  "o": "#F4AF27",
+  "sha": "77bb06c0a37a366b"
+ },
+ "tv_oldschool": {
+  "o": "#D08C38",
+  "sha": "552cbc7357bbe71d"
+ },
+ "tv_scifi": {
+  "o": "#1C4EA5",
+  "sha": "45df88b2af50075a"
+ },
+ "tv_sitcom": {
+  "o": "#B66224",
+  "sha": "bca339de35c857e2"
+ },
+ "u2": {
+  "o": "#7EC0F2",
+  "sha": "9b24b9a9d08c98d5"
+ },
+ "yachtrock": {
+  "o": "#5B8AE0",
+  "sha": "9008a6fec28cac17"
+ },
+ "zachbryan": {
+  "o": "#191F15",
+  "sha": "4b5027cdef5d3a6f"
+ }
+}
