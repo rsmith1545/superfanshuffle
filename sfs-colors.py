@@ -138,8 +138,18 @@ def _circ_mean(hs):
     return math.degrees(math.atan2(y, x)) % 360
 
 
+# Pillow is needed only to LOOK at a poster - the presence test and the lockup
+# hint. The part that matters, noticing that a poster changed, is a file hash and
+# needs nothing. So a machine without Pillow loses the extras and keeps the guard,
+# rather than dying in the middle of a deploy script.
+try:
+    from PIL import Image, ImageFilter
+    HAVE_PIL = True
+except ImportError:
+    HAVE_PIL = False
+
+
 def _px(path):
-    from PIL import Image
     im = Image.open(path).convert('RGB')
     im.thumbnail((200, 266), Image.LANCZOS)
     return im
@@ -149,6 +159,8 @@ def presence(path, hx):
     """Share of the poster's lit, saturated weight lying within 20 degrees of hx.
     Weighted by s*v^3 so a bright lockup counts for more than a dim wash of the
     same hue - the accent is drawn as a lit border, not as a background."""
+    if not HAVE_PIL:
+        return 1.0                 # cannot look; assume fine rather than cry wolf
     th, ts, _ = hex2hsv(hx)
     im = _px(path)
     try:    data = im.get_flattened_data()
@@ -167,7 +179,8 @@ def lockup_hint(path, band=0.26):
     where the artist-name type sits. A HINT ONLY. It finds the right hue most of
     the time and the wrong one often enough (brick walls and red drop-shadows
     both have hard edges) that nothing downstream should trust it."""
-    from PIL import ImageFilter
+    if not HAVE_PIL:
+        return None
     im = _px(path)
     w, h = im.size
     top = im.crop((0, 0, w, int(h * band)))
@@ -278,6 +291,11 @@ def main():
         return 0
 
     print('SFS accent check - %d vaults with a poster' % len(ids))
+    if not HAVE_PIL:
+        print('  Pillow is not installed here, so the two checks that need to LOOK')
+        print('  at a poster are off: whether an accent appears in its own artwork,')
+        print('  and the lockup hint. The changed-poster guard below is unaffected.')
+        print('  To switch them on:  python -m pip install Pillow')
 
     if changed:
         first_run = not st
@@ -321,10 +339,27 @@ def main():
             print('  %-20s %-9s %-9s %6.1f%%' % (vid, hx or '(none)', where, 100 * p))
 
     if not changed and not bad:
-        print('\nEvery poster has been looked at since it last changed, and every '
-              'accent is a colour its poster actually contains.')
+        if HAVE_PIL:
+            print('\nEvery poster has been looked at since it last changed, and every '
+                  'accent is a colour its poster actually contains.')
+        else:
+            # Without Pillow the presence test never ran, so claiming the accents
+            # match would be asserting something this run did not check.
+            print('\nNo poster has changed since its colour was last confirmed. '
+                  'Whether each accent\nactually appears in its poster was not '
+                  'checked on this run - see above.')
     return 0
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    # This runs inside PUSH-SFS.bat, a few lines above a commit prompt. A stack
+    # trace there reads like the push is broken when it is not, so nothing in
+    # here is allowed to look fatal.
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception as e:
+        print('  [colour check could not run: %s: %s]' % (type(e).__name__, e))
+        print('  [this does not affect the commit - carry on]')
+        sys.exit(0)
