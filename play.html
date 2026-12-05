@@ -487,12 +487,23 @@
    Checked against the longest label in Family, CIVICS & GEOGRAPHY: 47% of the card
    width, still clear of the score. */
 #cardType{position:absolute;top:16px;left:16px;display:none;font-family:var(--disp);
-  font-size:7.2vmin;line-height:1;letter-spacing:.10em;color:#fff;
-  background:rgba(4,3,10,.90);border:.36vmin solid rgba(255,255,255,.78);
+  font-size:7.2vmin;line-height:1;letter-spacing:.10em;color:var(--ct,#fff);
+  background:rgba(4,3,10,.90);border:.36vmin solid var(--ct,rgba(255,255,255,.78));
   border-radius:2.4vmin;padding:1.15vmin 2.1vmin 1.05vmin;
   text-shadow:0 .2vmin .5vmin rgba(0,0,0,.9);
   box-shadow:0 .6vmin 2vmin rgba(0,0,0,.6)}
  #cardType.on{display:block}
+/* Card-type colour. Mapped by TYPE, not by edition, because LORE appears in both music
+   and sports - a player who learns yellow-means-lore in a music vault has to meet the
+   same yellow in a sports one or the signal is worth nothing. Blue is always the primary
+   'name the work' card (SONG, MOVIE, PLAYER), so the obvious one looks the same
+   everywhere. The badge keeps its word and its dark plate: colour is reinforcement,
+   never the only carrier, which is what keeps it usable for colourblind players. Family
+   decks set arbitrary per-deck labels, match nothing here, and stay white. */
+ #cardType.t-song{--ct:#2E8BFF}
+ #cardType.t-album{--ct:#E8392F}
+ #cardType.t-lore{--ct:#FFC61A}
+ #cardType.t-coach{--ct:#3FBF5A}
  #score{position:absolute;top:14px;right:20px;font-family:var(--disp);font-size:8vmin;color:var(--cyan);letter-spacing:1px;text-shadow:0 0 10px rgba(87,230,255,.6)}
  #hint{position:absolute;bottom:12px;left:0;right:0;font-size:3.4vmin;color:rgba(255,255,255,.8);letter-spacing:.5px}
  /* debug */
@@ -1515,23 +1526,32 @@ function sportsCardType(w){
 function deckLabel(w){
   try{ var d=DECKS&&DECKS[VAULT_ID]; return (d&&d.labels&&d.labels[w])||''; }catch(e){ return ''; }
 }
+/* SONG, MOVIE and PLAYER share a colour on purpose - each is its edition's primary
+   'name the work' card. Anything not listed (family's per-deck labels) gets no class and
+   stays white, which is the right answer for an unbounded label set. */
+var CARDTYPE_CLASS={SONG:'song',MOVIE:'song',PLAYER:'song',ALBUM:'album',LORE:'lore',COACH:'coach'};
+function _ctClass(el){
+  el.className=el.className.replace(/\bt-[a-z]+\b/g,'').replace(/\s+/g,' ').trim();
+  var k=CARDTYPE_CLASS[String(el.textContent||'').trim().toUpperCase()];
+  if(k) el.classList.add('t-'+k);
+}
 function stampCardType(w){
   var el=document.getElementById('cardType'); if(!el) return;
   if(!w){ el.classList.remove('on'); return; }
-  var _dl=deckLabel(w); if(_dl){ el.textContent=_dl; el.classList.add('on'); return; }
-  if(ED==='sports'){ el.textContent=sportsCardType(w); el.classList.add('on'); return; }
+  var _dl=deckLabel(w); if(_dl){ el.textContent=_dl; _ctClass(el); el.classList.add('on'); return; }
+  if(ED==='sports'){ el.textContent=sportsCardType(w); _ctClass(el); el.classList.add('on'); return; }
   if(ED==='music'){
     var dm=DECKS&&DECKS[VAULT_ID];
     var hasM=!!(dm && ((dm.stdAlbums||[]).length || (dm.stdLore||[]).length || (dm.dlxLore||[]).length));
     if(!hasM){ el.classList.remove('on'); return; }   /* song-only vault: a badge saying SONG on every card is noise */
     el.textContent = musicSet()[w] || 'SONG';
-    el.classList.add('on'); return;
+    _ctClass(el); el.classList.add('on'); return;
   }
   var d=DECKS&&DECKS[VAULT_ID];
   var has=!!(d && ((d.stdChars||[]).length || (d.dlxChars||[]).length));
   if(!has){ el.classList.remove('on'); return; }
   el.textContent = charSet()[w] ? 'CHARACTER' : 'MOVIE';
-  el.classList.add('on');
+  _ctClass(el); el.classList.add('on');
 }
 var VAULT_NAME=Q.get('n')||'this vault';
 /* persisted seen-set per user per vault+edition (localStorage). Powers the Standard->Deluxe nudge. */

@@ -8,7 +8,7 @@
   "sha": "3852068e24ede436"
  },
  "ate": {
-  "o": "#DAA459",
+  "o": "#43E0DB",
   "sha": "3007f12de5845bb0"
  },
  "ba_legends": {
@@ -28,11 +28,11 @@
   "sha": "313bbc93077efd51"
  },
  "billieeilish": {
-  "o": "#d19d00",
+  "o": "#A78828",
   "sha": "5907db1f61e48bc3"
  },
  "billyjoel": {
-  "o": "#F7584F",
+  "o": "#C6655F",
   "sha": "524c3a06bf99b11a"
  },
  "bonjovi": {
@@ -52,7 +52,7 @@
   "sha": "3f086c1b3f2598bc"
  },
  "bs_legends": {
-  "o": "#E3D5B0",
+  "o": "#B6AD97",
   "sha": "93c8dc46fb6632d8"
  },
  "bx_legends": {
@@ -76,7 +76,7 @@
   "sha": "6b40dd56fc821065"
  },
  "classicrock": {
-  "o": "#D9533C",
+  "o": "#AE5C4E",
   "sha": "6352f964a98ac0d0"
  },
  "codyjohnson": {
@@ -88,11 +88,11 @@
   "sha": "a151b5df611ed8cf"
  },
  "countrygold": {
-  "o": "#E0A33C",
+  "o": "#B38E4F",
   "sha": "7d7420a628f4d6d0"
  },
  "countrylegends": {
-  "o": "#E3A341",
+  "o": "#B68F53",
   "sha": "10546d83b3a20d71"
  },
  "dmb": {
@@ -104,7 +104,7 @@
   "sha": "05e0a95d38dceb60"
  },
  "eagles": {
-  "o": "#B27319",
+  "o": "#8E6831",
   "sha": "a2137cedba2592bd"
  },
  "edsheeran": {
@@ -124,7 +124,7 @@
   "sha": "2c7d48ee44ab93c0"
  },
  "fam_abbrev": {
-  "o": "#E5A62E",
+  "o": "#B79148",
   "sha": "a52bbc7b5a152265"
  },
  "fam_animals": {
@@ -144,7 +144,7 @@
   "sha": "f8db53f17754d671"
  },
  "fam_grade1": {
-  "o": "#E0503A",
+  "o": "#B35C4E",
   "sha": "c8b8406504fc4ccf"
  },
  "fam_grade2": {
@@ -172,7 +172,7 @@
   "sha": "ea9425eb5a220a8f"
  },
  "fam_holiday": {
-  "o": "#E04A4A",
+  "o": "#B35858",
   "sha": "ae2b4a4159c3b119"
  },
  "fam_instruments": {
@@ -192,7 +192,7 @@
   "sha": "4ea52855b6d890e2"
  },
  "fam_presidents": {
-  "o": "#D46150",
+  "o": "#AA6459",
   "sha": "3200162ac2ac0289"
  },
  "fam_school": {
@@ -200,7 +200,7 @@
   "sha": "2c33b5786e128f10"
  },
  "fam_sportswords": {
-  "o": "#E0AE33",
+  "o": "#B3954A",
   "sha": "4b05bac7c5746717"
  },
  "fam_spring": {
@@ -232,7 +232,7 @@
   "sha": "f6823276e1ec432f"
  },
  "foo": {
-  "o": "#c8402e",
+  "o": "#8DCAF2",
   "sha": "17e9d9a0a013c0a0"
  },
  "fthc": {
@@ -240,19 +240,19 @@
   "sha": "90ca1c239d8811c3"
  },
  "gf_legends": {
-  "o": "#C59B3C",
+  "o": "#9E844A",
   "sha": "c3d3d91dcbedc67c"
  },
  "gratefuldead": {
-  "o": "#F1472C",
+  "o": "#C15949",
   "sha": "8a8651689528e348"
  },
  "greenday": {
-  "o": "#CEB799",
+  "o": "#94DB3D",
   "sha": "bb4f92b03f08749f"
  },
  "grunge90s": {
-  "o": "#d18900",
+  "o": "#9E4340",
   "sha": "79c83f64f6788b3b"
  },
  "harrystyles": {
@@ -264,11 +264,11 @@
   "sha": "235f57eab6c65cd5"
  },
  "hiphoplegends": {
-  "o": "#E0A32A",
+  "o": "#B38E45",
   "sha": "2ff5b5ca47d7e2cd"
  },
  "ho_legends": {
-  "o": "#E03A3A",
+  "o": "#B34E4E",
   "sha": "0a7a1a92709aa4f4"
  },
  "honkytonk": {
@@ -308,7 +308,7 @@
   "sha": "af9eee42af4a1b73"
  },
  "ledzeppelin": {
-  "o": "#EBA621",
+  "o": "#BC9241",
   "sha": "8a69213c50e6bc1e"
  },
  "lukebryan": {
@@ -340,7 +340,7 @@
   "sha": "e435bab03c14a589"
  },
  "mv_action": {
-  "o": "#EA2418",
+  "o": "#BB433C",
   "sha": "ec0b24efefdff702"
  },
  "mv_animated": {
@@ -348,7 +348,7 @@
   "sha": "d80289a6faf5475d"
  },
  "mv_comedy": {
-  "o": "#E2A53E",
+  "o": "#B59051",
   "sha": "e47787cc4dff453b"
  },
  "mv_crime": {
@@ -380,7 +380,7 @@
   "sha": "d14cc630fcba1ae0"
  },
  "mv_superhero": {
-  "o": "#F9A20A",
+  "o": "#C79236",
   "sha": "df6bc6986e50e656"
  },
  "mv_war": {
@@ -388,7 +388,7 @@
   "sha": "8746f0e86e793253"
  },
  "newboots": {
-  "o": "#D9534F",
+  "o": "#AE5C5A",
   "sha": "5935905dd7c4f6ac"
  },
  "newpop": {
@@ -396,7 +396,7 @@
   "sha": "36755761413e4049"
  },
  "nirvana": {
-  "o": "#d1a11a",
+  "o": "#A78A38",
   "sha": "ea0fdc4b74c7ff4a"
  },
  "oasis": {
@@ -416,7 +416,7 @@
   "sha": "4e5ecd3762f621d7"
  },
  "pearljam": {
-  "o": "#cf5330",
+  "o": "#A65A45",
   "sha": "f2784594d33c25e2"
  },
  "popgold": {
@@ -432,11 +432,11 @@
   "sha": "499fd3fecf93a320"
  },
  "queen": {
-  "o": "#EBAB21",
+  "o": "#BC9541",
   "sha": "5a0053287cade8bb"
  },
  "rhcp": {
-  "o": "#E63B29",
+  "o": "#B85045",
   "sha": "06d3c760893a2f41"
  },
  "rihanna": {
@@ -444,7 +444,7 @@
   "sha": "39c529ce3f196a10"
  },
  "rocklegends": {
-  "o": "#E0533A",
+  "o": "#B35D4E",
   "sha": "c54fd2e60f5f9e31"
  },
  "sc_legends": {
@@ -460,27 +460,27 @@
   "sha": "87f5521958c03cba"
  },
  "smashingpumpkins": {
-  "o": "#F9C51A",
+  "o": "#C7A840",
   "sha": "7afefc8848d3b389"
  },
  "so_legends": {
-  "o": "#EFC559",
+  "o": "#BFA664",
   "sha": "bfe9e1a258c2e9eb"
  },
  "springsteen": {
-  "o": "#DB362C",
+  "o": "#AF4B45",
   "sha": "a39761463c0854fc"
  },
  "st_theatre": {
-  "o": "#E8C56A",
+  "o": "#BAA46D",
   "sha": "115b643d7e1f4367"
  },
  "stones": {
-  "o": "#F0C020",
+  "o": "#C0A342",
   "sha": "c3e810bdda39eae8"
  },
  "stp": {
-  "o": "#A2803F",
+  "o": "#1DC1F2",
   "sha": "c0ad8d8b333bdafd"
  },
  "summerbeach": {
@@ -488,15 +488,15 @@
   "sha": "44a405cd50880584"
  },
  "taylorswift": {
-  "o": "#c95a44",
+  "o": "#A15D50",
   "sha": "aa5457f58f0a7f43"
  },
  "te_legends": {
-  "o": "#A59B6D",
+  "o": "#847E62",
   "sha": "bce63fed2838d700"
  },
  "thewho": {
-  "o": "#D15E5E",
+  "o": "#A76161",
   "sha": "ddc079d22cd8d11a"
  },
  "timmcgraw": {
@@ -504,7 +504,7 @@
   "sha": "73613d57f01764aa"
  },
  "tompetty": {
-  "o": "#C3221B",
+  "o": "#A63E39",
   "sha": "9c54a996081def66"
  },
  "tv_binge": {
@@ -512,15 +512,15 @@
   "sha": "540ae397886168a7"
  },
  "tv_cartoon": {
-  "o": "#F4B320",
+  "o": "#C39C42",
   "sha": "9ee2e8c15d253a38"
  },
  "tv_gameshow": {
-  "o": "#FFBB2C",
+  "o": "#CCA34C",
   "sha": "873d9e9c578b0550"
  },
  "tv_growingup": {
-  "o": "#F4AF27",
+  "o": "#C39947",
   "sha": "77bb06c0a37a366b"
  },
  "tv_oldschool": {
@@ -540,11 +540,11 @@
   "sha": "9b24b9a9d08c98d5"
  },
  "yachtrock": {
-  "o": "#E85873",
+  "o": "#BA6272",
   "sha": "9008a6fec28cac17"
  },
  "zachbryan": {
-  "o": "#D8351B",
+  "o": "#AD4A3A",
   "sha": "4b5027cdef5d3a6f"
  }
 }
