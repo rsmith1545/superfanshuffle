@@ -490,6 +490,10 @@ body.view-vaults .hdrTag{display:none}
    the head. Not a rainbow at all - it stays inside one narrow band of hue, which is
    what stops it reading as another spectrum border. */
 .v5sheet.v5rainbow.v5fire{background:linear-gradient(180deg,#1c0a05,#0d0503) padding-box,linear-gradient(0deg,#7A0D02,#C81E07,#F2630A,#FFA91B,#FFE66B) border-box!important;box-shadow:0 -12px 40px rgba(0,0,0,.6),0 0 32px rgba(242,99,10,.42),0 0 22px rgba(255,169,27,.30),inset 0 1px 0 rgba(255,255,255,.08)!important}
+/* American History. Red, white and blue read round the frame the way bunting does,
+   so this repeats the three rather than running a spectrum once - a flag is a cycle,
+   not a gradient. Ground stays the navy of the field. */
+.v5sheet.v5rainbow.v5flag{background:linear-gradient(180deg,#0c1326,#070a14) padding-box,repeating-linear-gradient(118deg,#B22234 0 14%,#FFFFFF 14% 22%,#3C3B6E 22% 36%) border-box!important;box-shadow:0 -12px 40px rgba(0,0,0,.6),0 0 28px rgba(178,34,52,.34),0 0 24px rgba(60,59,110,.40),inset 0 1px 0 rgba(255,255,255,.08)!important}
 .v5sheet{background:radial-gradient(135% 85% at 50% -6%,rgba(var(--wash,var(--tint)),.34),rgba(20,12,6,.98) 62%),linear-gradient(180deg,rgba(var(--wash,var(--tint)),.16),#0b0805)!important;border:2px solid var(--artist)!important;box-shadow:0 -12px 40px rgba(0,0,0,.6),0 0 40px var(--artist-glow),inset 0 1px 0 rgba(255,255,255,.08)!important;padding:18px 16px 16px!important}
 .v5main{display:flex;gap:14px;align-items:flex-start;margin:2px 0 4px}
 /* The in-sheet poster thumbnail is gone. It squeezed the blurb into a 190px
@@ -1255,8 +1259,8 @@ var VAULTS=[
  {id:'popgold', name:"Pop Gold", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#761b61','#a88686'], dark:1, soon:1},
  {id:'onehitwonders', name:"One Hit Wonders", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#72451f','#8a8960'], dark:1, soon:1},
  {id:'countrygold', name:"Country Gold", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#432a18','#cf871b'], dark:1, soon:1},
- {id:'newboots', name:"New Boots", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#9c0b2a','#cc9144'], dark:1, soon:1},
- {id:'honkytonk', name:"Honky Tonk", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#65351c','#b1904b'], dark:1, soon:1},
+ {id:'newboots', name:"New Boots Country", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#9c0b2a','#cc9144'], dark:1, soon:1},
+ {id:'honkytonk', name:"Honky Tonk Country", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#65351c','#b1904b'], dark:1, soon:1},
  {id:'hairbands', name:"Hair Bands", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#8f0618','#f40c88'], dark:1, soon:1},
  {id:'classicrock', name:"Classic Rock", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#535241','#8d7776'], dark:1, soon:1},
  {id:'britishinvasion', name:"British Invasion", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#3c5e64','#a0ae9e'], dark:1, soon:1},
@@ -2100,6 +2104,21 @@ var pool=VAULTS.filter(function(x){ if(x.id===v.id) return false;
 function pickVault(id){ var v=byId(id); if(!v) return; openVault(id); }
 function vkSel(el){ var p=el.parentNode; var ms=p.querySelectorAll('.vkmode'); for(var i=0;i<ms.length;i++) ms[i].classList.remove('sel'); el.classList.add('sel'); }
 var ARTCOLOR={
+ harrystyles:['#CC6677','204,102,119'],  /* muted pink/coral, pushed pinker and brighter to clear Taylor and Ariana. */
+ onedirection:['#EB6AB9','235,106,185'],  /* neon muted pink - the brightest of the pinks. */
+ lukebryan:['#C75F50','199,95,80'],  /* the coral of the lockup, scaled into the same red register as the rest of the band. */
+ jasonaldean:['#73C73C','115,199,60'],  /* the green in the font. Held at the level CCR and Green Day sit at, not the raw
+    sample, which was a lit-leaf neon. */
+ jellyroll:['#C7AC34','199,172,52'],  /* the yellow in the font. Raw sampled S0.98 V0.98 - scaled into the gold register. */
+ timmcgraw:['#BD9366','189,147,102'],  /* light brown. Hue 31 sits between the red and gold bands, so it takes neither
+    scale; set by hand. */
+ codyjohnson:['#B23632','178,54,50'],  /* the soft burgundy of the font. Raw was V0.59 and 2.4:1 - burgundy is inherently
+    dark, so it is floored at 3.20:1 rather than left for _liftAccent to wash out. */
+ carrieunderwood:['#DB607B','219,96,123'],  /* the soft neon pink of the font. Deliberately the DEEPER of the two Country pinks -
+    Ella Langley is 15 degrees away and would otherwise twin with it. */
+ ellalangley:['#F06EAB','240,110,171'],  /* the soft neon pink of the font. The brighter and more magenta of the two Country
+    pinks; see carrieunderwood. */
+ shaboozey:['#60CFDB','96,207,219'],  /* the soft sea blue in the SHABOOZEY font. Raw was S0.96 - softened as asked. */
  greenday:['#94DB3D','148,219,61'],  /* the acid green of the GREEN DAY lockup, toned the same way CCR was - the
     raw sample was S0.88 V0.95, which is highlighter territory. */
  stp:['#1DC1F2','29,193,242'],  /* the light blue of the lockup, which the car echoes. Pushed a few degrees toward
@@ -2149,7 +2168,8 @@ var ARTCOLOR={
     the blueprint blue and the gate vermillion that are genuinely in each poster. */
  jayz:['#8D6E34','141,110,52'],
  wutang:['#A05042','160,80,66'],
- classicpop:['#D264D8','210,100,216'],
+ classicpop:['#C24AAA','194,74,170'],  /* neon muted pink, pushed toward magenta: Pop Gold and One Hit Wonders already
+    sit at 330 and 345 in the same genre row. */
  newpop:['#E09A3C','224,154,60'],
  popgold:['#E8459C','232,69,156'],
  onehitwonders:['#E8577E','232,87,126'],
@@ -2167,24 +2187,24 @@ var ARTCOLOR={
     #5B8AE0, the ocean, which made it a twin of British Invasion #4B7BE0 one tile
     away in the same genre row. A straight coral would have been a twin of Classic
     Rock #D9533C instead, which is already in that row. */
- musiclegends:['#A974E8','169,116,232'], poplegends:['#E85BB0','232,91,176'],
- countrylegends:['#B68F53','182,143,83'], rocklegends:['#B35D4E','179,93,78'],
- hiphoplegends:['#B38E45','179,142,69'],
+ musiclegends:['#B24BA1','178,75,161'],  /* the Pop Legends fuchsia taken deeper, so the two do not twin in the Legends row. */ poplegends:['#E85BB0','232,91,176'],
+ countrylegends:['#B68F53','182,143,83'], rocklegends:['#A84C39','168,76,57'],  /* burnt red. */
+ hiphoplegends:['#3C7ABD','60,122,189'],  /* muted blue. */
  st_theatre:['#BAA46D','186,164,109'],
- ow_legends:['#F7A63C','247,166,60'], sc_legends:['#E8804A','232,128,74'], mm_legends:['#6F4E35','111,78,53'], gf_legends:['#9E844A','158,132,74'], so_legends:['#BFA664','191,166,100'], bx_legends:['#F3CA91','243,202,145'], te_legends:['#847E62','132,126,98'],  /* seven sports plates had no entry, so the sheet fell back to the default cyan while the fan wore the plate's own gold - seeded from each one's CARDART colour */  /* the gold CARDART and ART_TYPE already use - without it this vault fell back to its maroon tile gradient and the sheet disagreed with the card */
- fam_valentine:['#E8456F','232,69,111'], fam_stpatrick:['#3FAE5A','63,174,90'], fam_spring:['#7FC95A','127,201,90'], fam_thanksgiving:['#D97B2B','217,123,43'],
- fam_popquiz:['#E9AA6D','233,170,109'], fam_letters:['#BA9951','186,153,81'], fam_school:['#4FB08A','79,176,138'], fam_grade1:['#B35C4E','179,92,78'], fam_grade2:['#E88A2E','232,138,46'], fam_grade3:['#5FB35F','95,179,95'], fam_grade4:['#4FA9DB','79,169,219'], fam_grade5:['#9B7FE0','155,127,224'], fam_grade6:['#DB6BAA','219,107,170'], fam_animals:['#8CC44F','140,196,79'], fam_food:['#E8703C','232,112,60'], fam_nursery:['#CE8FDB','206,143,219'],  fam_instruments:['#D46B94','212,107,148'], fam_sportswords:['#B3954A','179,149,74'], fam_abbrev:['#B79148','183,145,72'], fam_jobs:['#57A8D4','87,168,212'], fam_geography:['#5FC0A3','95,192,163'], fam_presidents:['#AA6459','170,100,89'], fam_characters:['#EC7FB4','236,127,180'], fam_videogames:['#8B9CEC','139,156,236'], fam_halloween:['#F0821E','240,130,30'], fam_holiday:['#B35858','179,88,88'], /* Party Vault accents. Without an entry here these fall through colorOf() to the
-   #37E0FF default, which is why every Legends sheet drew light blue. Each is taken
-   from its own poster and each clears the 3.0 contrast gate on the #171208 sheet.
-   Football is the field green rather than leather brown: brown measures 32 deg of hue
-   against basketball's 25 and the two are indistinguishable. Baseball is the ball
-   rather than the stitching red, because hockey's goal light has the better claim on
-   red. Black was asked about and cannot be used - it measures 1.13:1. */
-fo_legends:['#4FA355','79,163,85'], ba_legends:['#E2701F','226,112,31'], bs_legends:['#B6AD97','182,173,151'], ho_legends:['#B34E4E','179,78,78'], dmb:['#e07a1e','224,122,30'], grunge90s:['#9E4340','158,67,64'],  /* the burgundy of the 90s ALTERNATIVE & GRUNGE lettering. Raw sample was #851410
+ ow_legends:['#DB7258','219,114,88'],  /* burnt red - the BRIGHTER of the two Automotive reds. */ sc_legends:['#B0332A','176,51,42'],  /* burnt red - the DEEPER. Automotive holds only these two vaults, so with the hue
+    effectively fixed by both being burnt red, brightness is doing all the separating. */ mm_legends:['#B24939','178,73,57'],  /* burnt red. */ gf_legends:['#9E844A','158,132,74'], so_legends:['#BFA664','191,166,100'], bx_legends:['#8F5528','143,85,40'],  /* bronze, pushed redder and darker to clear Golf at #9E844A in the same row. */ te_legends:['#BCD134','188,209,52'],  /* tennis ball green. */  /* the gold CARDART and ART_TYPE already use - without it this vault fell back to its maroon tile gradient and the sheet disagreed with the card */
+ fam_valentine:['#E8456F','232,69,111'], fam_stpatrick:['#3FAE5A','63,174,90'], fam_spring:['#F09EB4','240,158,180'],  /* pastel pink. */ fam_thanksgiving:['#D97B2B','217,123,43'],
+ fam_popquiz:['#AD4737','173,71,55'],  /* burnt red. */ fam_letters:['#BA9951','186,153,81'], fam_school:['#4FB08A','79,176,138'], fam_grade1:['#B35C4E','179,92,78'], fam_grade2:['#E88A2E','232,138,46'], fam_grade3:['#5FB35F','95,179,95'], fam_grade4:['#4FA9DB','79,169,219'], fam_grade5:['#9B7FE0','155,127,224'], fam_grade6:['#DB6BAA','219,107,170'], fam_animals:['#8CC44F','140,196,79'], fam_food:['#B28F24','178,143,36'],  /* mustard yellow. */ fam_nursery:['#8FCC70','143,204,112'],  /* muted light green. */  fam_instruments:['#B28F24','178,143,36'],  /* mustard yellow. */ fam_sportswords:['#8FCC70','143,204,112'],  /* muted light green. */ fam_abbrev:['#B79148','183,145,72'], fam_jobs:['#B28F24','178,143,36'],  /* mustard yellow. */ fam_geography:['#539EDB','83,158,219'],  /* sky blue. */ fam_presidents:['#B0333C','176,51,60'],  /* red of the flag. The sheet carries the stars-and-stripes border below;
+    this is what --artist still colours - the tier rule, the icons and the tile screen. */ fam_characters:['#EC7FB4','236,127,180'], fam_videogames:['#9653B8','150,83,184'],  /* muted purple. */ fam_halloween:['#F0821E','240,130,30'], fam_holiday:['#A83E32','168,62,50'],  /* burnt red. */
+fo_legends:['#8A6648','138,102,72'],  /* brown - the leather of the ball. Low saturation keeps it clear of Basketball
+    at #E2701F, which sits 3 degrees away but at S0.86. */ ba_legends:['#E2701F','226,112,31'], bs_legends:['#B6AD97','182,173,151'], ho_legends:['#AD3731','173,55,49'],  /* deeper burnt red. */ dmb:['#e07a1e','224,122,30'], grunge90s:['#9E4340','158,67,64'],  /* the burgundy of the 90s ALTERNATIVE & GRUNGE lettering. Raw sample was #851410
     at 1.94:1 - burgundy is inherently dark and would have been auto-lifted to a muddy
     brick. Lifted here instead so the file and the screen agree. */ taylorswift:['#A15D50','161,93,80'], fthc:['#186B1E','24,107,30'], pearljam:['#A65A45','166,90,69'], nirvana:['#A78A38','167,138,56'], foo:['#8DCAF2','141,202,242'],  /* the ice-blue glow on the chrome lockup. The red it wore was the cape on the
     washing line. Deliberately the PALEST of the three light blues in this row. */ springsteen:['#AF4B45','175,75,69'],  /* toned. Sits between Tom Petty deep and Billy Joel bright - with four reds in
-    one row and the hue fixed by the artwork, brightness is the only honest axis. */ billieeilish:['#A78828','167,136,40'], edsheeran:['#d17213','209,114,19'], rihanna:['#d18243','209,130,67'], arianagrande:['#d1a168','209,161,104'], brunomars:['#d16f00','209,111,0'], postmalone:['#d16e00','209,110,0'], dualipa:['#0039d1','0,57,209'], maroon5:['#d16600','209,102,0'], coldplay:['#d1790f','209,121,15'], ladygaga:['#d16600','209,102,0'], kidstoybox:['#3AA0D8','58,160,216'], summerbeach:['#cc6a00','204,106,0'], mv_animated:['#39A9C5','57,169,197'], mv_drama:['#CF9851','207,152,81'], mv_scifi:['#3064A2','48,100,162'], mv_fantasy:['#CD824B','205,130,75'], mv_action:['#BB433C','187,67,60'], mv_superhero:['#C79236','199,146,54'], mv_comedy:['#B59051','181,144,81'], mv_romance:['#DE7F4D','222,127,77'], mv_crime:['#C9844B','201,132,75'], mv_war:['#F3B76D','243,183,109'], mv_sports:['#216EDE','33,110,222'], mv_horror:['#B97645','185,118,69'], tv_cartoon:['#C39C42','195,156,66'], tv_sitcom:['#B66224','182,98,36'], tv_scifi:['#1C4EA5','28,78,165'], tv_binge:['#3A73DE','58,115,222'], tv_oldschool:['#D08C38','208,140,56'], tv_growingup:['#C39947','195,153,71'], tv_gameshow:['#CCA34C','204,163,76'], gr_movies:['#DC7322','220,115,34'], gr_tv:['#E1962F','225,150,47'], gr_actors:['#EB8012','235,128,18'], tv_action:['#EF6B27','239,107,39'], tv_crime:['#792FBE','121,47,190'], tv_drama:['#AF6F33','175,111,51'],
+    one row and the hue fixed by the artwork, brightness is the only honest axis. */ billieeilish:['#98D936','152,217,54'],  /* the neon green of the font. */ edsheeran:['#2C9458','44,148,88'],  /* deep muted emerald. */ rihanna:['#C2B497','194,180,151'],  /* SILVER with a warm champagne cast, held darker than Timberlake. */ arianagrande:['#A15D50','161,93,80'],  /* identical to Taylor, exactly as asked. They sit in the same row, so this is a
+    deliberate twin rather than an oversight - say the word and I will separate them. */ brunomars:['#CCA64E','204,166,78'],  /* gold, scaled into the gold register. Held BRIGHT so Coldplay can be the burnt one. */ postmalone:['#E0775A','224,119,90'],  /* burnt red - the BRIGHTEST of the three Pop reds. */ dualipa:['#A746B8','167,70,184'],  /* neon muted purple. */ maroon5:['#B32E27','179,46,39'],  /* burnt red - the deepest, which suits the name. Hue is nearly fixed across these
+    three, so brightness is the only thing separating them. */ coldplay:['#94862C','148,134,44'],  /* muted burnt yellow, taken darker than Bruno so the two golds separate. */ ladygaga:['#BA4C3C','186,76,60'],  /* burnt red - the mid one. */ kidstoybox:['#3AA0D8','58,160,216'], summerbeach:['#539EDB','83,158,219'],  /* sky blue. */ mv_animated:['#39A9C5','57,169,197'], mv_drama:['#CF9851','207,152,81'], mv_scifi:['#3064A2','48,100,162'], mv_fantasy:['#CD824B','205,130,75'], mv_action:['#BB433C','187,67,60'], mv_superhero:['#C79236','199,146,54'], mv_comedy:['#B59051','181,144,81'], mv_romance:['#DE7F4D','222,127,77'], mv_crime:['#C9844B','201,132,75'], mv_war:['#F3B76D','243,183,109'], mv_sports:['#216EDE','33,110,222'], mv_horror:['#B97645','185,118,69'], tv_cartoon:['#4577CC','69,119,204'],  /* the sky blue of the lockup. Sampled S0.99, softened. */ tv_sitcom:['#B66224','182,98,36'], tv_scifi:['#1C4EA5','28,78,165'], tv_binge:['#3A73DE','58,115,222'], tv_oldschool:['#D08C38','208,140,56'], tv_growingup:['#C39947','195,153,71'], tv_gameshow:['#CCA34C','204,163,76'], gr_movies:['#DC7322','220,115,34'], gr_tv:['#E1962F','225,150,47'], gr_actors:['#EB8012','235,128,18'], tv_action:['#EF6B27','239,107,39'], tv_crime:['#4E7CCC','78,124,204'],  /* the muted neon blue of the CRIME lettering - the '& LAW' half is hot pink, so
+    the blue is the half that identifies it. Raw sampled S1.00, softened as asked. */ tv_drama:['#AF6F33','175,111,51'],
 
  /* Locked by hand after reading each poster's LOCKUP - the artist-name type -
     rather than its biggest patch of colour. The rule: take the font colour; if the
@@ -2201,7 +2221,8 @@ fo_legends:['#4FA355','79,163,85'], ba_legends:['#E2701F','226,112,31'], bs_lege
  u2:['#F98B21','249,139,33'],  /* sunset orange. The pale blue it wore is nowhere in this poster */
  fleetwoodmac:['#2962CC','41,98,204'],  /* the red outline of the lockup, chosen over the blue letter face */
  smashingpumpkins:['#C7A840','199,168,64'],
- justintimberlake:['#CE701B','206,112,27'],
+ justintimberlake:['#B9D7ED','185,215,237'],  /* SILVER with a cool steel cast, held brighter. Two neutrals have no hue to separate
+    them, so the cast and the brightness gap are doing all the work. */
  selenagomez:['#09E3F9','9,227,249'],
  hendrix:['#FC7E04','252,126,4'],  /* the fire, which reads as the subject even though it is not the largest area */
  zachbryan:['#AD4A3A','173,74,58'],  /* the orange of the name, deliberately not the dominant colour */
@@ -2212,7 +2233,8 @@ fo_legends:['#4FA355','79,163,85'], ba_legends:['#E2701F','226,112,31'], bs_lege
 /* Was a plain on/off flag, so any vault carrying it got the ONE gradient built for
    Animated Movies. A value makes it a named variant instead: 1 keeps that original
    look untouched, a string also adds v5<name> so a vault can have its own. */
-var RAINBOW={mv_animated:1, gratefuldead:'tiedye', stones:'arc', hendrix:'fire'};
+var RAINBOW={mv_animated:1, gratefuldead:'tiedye', stones:'arc', hendrix:'fire',
+                 mv_action:'fire', tv_action:'fire', fam_presidents:'flag'};
 function rainbowClass(v){
   var r=RAINBOW[v.id];
   if(!r) return '';
