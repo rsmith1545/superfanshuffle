@@ -1539,7 +1539,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v447';
+var SFSBUILD='v448';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2138,6 +2138,9 @@ fo_legends:['#4FA355','79,163,85'], ba_legends:['#E2701F','226,112,31'], bs_lege
  selenagomez:['#09E3F9','9,227,249'],
  hendrix:['#FC7E04','252,126,4'],  /* the fire, which reads as the subject even though it is not the largest area */
  zachbryan:['#D8351B','216,53,27'],  /* the orange of the name, deliberately not the dominant colour */
+ biggie:['#FC7708','252,119,8'],  /* the orange of B.I.G. in the graffiti lockup - 44% of the name
+    band. Was #FDC472, a pale gold sampled off the whole tile. Sits one tile from
+    Wu-Tang's #C8452E, which is the nearest thing in the row - see the note below. */
 };
 var RAINBOW={mv_animated:1};
 /* pickAccent() below gates the SPORTS TEAM path, because 18 of those vaults had a
