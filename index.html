@@ -551,14 +551,14 @@ body.view-vaults .hdrTag{display:none}
 .v5tier{display:inline-block;font-family:var(--disp);letter-spacing:1.5px;font-size:15px;color:var(--artist);margin:4px 0 0;border-bottom:2px solid var(--artist);padding-bottom:1px}
 .v5blurb{font-size:12.5px;line-height:1.4;color:var(--dim);margin:9px 0 10px}
 .v5blurb b{color:var(--artist)}
-.v5cats{display:flex;gap:6px}
+.v5cats{display:flex;gap:6px;margin:4px 0 2px}
 .v5cat{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--artist)}
 .v5cat svg{width:22px;height:22px}
 .v5cat span{font-family:var(--body);font-weight:800;font-size:8.5px;letter-spacing:.3px;text-transform:uppercase;color:#e7dccf;text-align:center;line-height:1.15;max-width:100%}
 /* Family labels are words like CHARACTERS and LANDMARKS, not SONGS. Four of them in the
    ~180px column beside the poster cannot sit in one row without breaking mid-word, so
    family gets 2x2. */
-.v5cats.fam4{display:grid;grid-template-columns:1fr 1fr;gap:9px 6px}
+.v5cats.fam4{display:flex;gap:6px}
 .v5owned{display:flex;align-items:center;justify-content:center;gap:5px;margin:7px 0 0;font-family:var(--body);font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#35E27F;opacity:.92}
 .v5try{display:block;width:100%;margin:8px 0 0;padding:10px 12px;border-radius:14px;border:1px solid rgba(var(--tint),.5);background:transparent;color:#ded6f0;font-family:var(--body);font-size:12.5px;font-weight:800;letter-spacing:.5px;cursor:pointer}
 .v5play{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:14px 0 0;padding:13px;border-radius:16px;border:2px solid var(--artist);background:rgba(var(--tint),.14);box-shadow:0 0 20px var(--artist-glow);cursor:pointer}
@@ -2673,8 +2673,8 @@ function openVault(id){
    +'<button class="vkclose" onclick="closeOv()">✕</button>'+'<div class="v5legal" onclick="openLegal()">'+vaultLegal(v)+'</div>'
    +'<div class="v5main">'+poster
      +'<div class="v5head"><div class="v5title">'+vTitle(v)+'</div><div class="v5tier">'+VAULT_KIND+'</div>'
-     +blurbHTML+catsHTML
-     +'</div></div>'
+     +blurbHTML
+     +'</div></div>'+catsHTML
    +ctaHTML(v,subTxt)
    +(custLbl?'<div class="v5custrow">'+(custPre?'<span class="v5dare">'+custPre+'</span>':'')+'<button class="v5custbtn" onclick="toggleCust()">'+custLbl+' <span id="v5carat">▾</span></button></div>':'')
    +drawer
