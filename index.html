@@ -2669,6 +2669,14 @@ function openVault(id){
  /* A vault with no Deluxe cards must not advertise one. This is the last word on it,
     after every branch above has had its say. */
  if(!HASDLX[v.id]){ drawer=''; custLbl=''; custPre=''; subTxt='One Edition'; }
+ /* Sitting directly under the price, "Choose Your Edition" plus "Try Deluxe - already
+    included" read as pick-what-you-are-buying, when in fact one unlock carries both.
+    So the whole row goes away until the vault is owned, and once it is owned it starts
+    OPEN rather than collapsed - at that point choosing a tier is the actual next thing
+    a player does, and the card now grows to its sheet so the extra height costs nothing. */
+ var _own=isOwned(v.id);
+ if(!_own){ drawer=''; custLbl=''; custPre=''; }
+ else if(drawer){ drawer=drawer.replace('class="v5cust"','class="v5cust open"'); }
  var sheet='<div class="vksheet v5sheet'+rainbowClass(v)+'">'
    +'<button class="vkclose" onclick="closeOv()">✕</button>'+'<div class="v5legal" onclick="openLegal()">'+vaultLegal(v)+'</div>'
    +'<div class="v5main">'+poster
@@ -2676,7 +2684,7 @@ function openVault(id){
      +blurbHTML
      +'</div></div>'+catsHTML
    +ctaHTML(v,subTxt)
-   +(custLbl?'<div class="v5custrow">'+(custPre?'<span class="v5dare">'+custPre+'</span>':'')+'<button class="v5custbtn" onclick="toggleCust()">'+custLbl+' <span id="v5carat">▾</span></button></div>':'')
+   +(custLbl?'<div class="v5custrow">'+(custPre?'<span class="v5dare">'+custPre+'</span>':'')+'<button class="v5custbtn" onclick="toggleCust()">'+custLbl+' <span id="v5carat">▴</span></button></div>':'')
    +drawer
    +'</div>';
  var back='<div class="vkback" style="--artist:'+rk.acc+';--artist-glow:rgba('+rk.tint+',.5);--tint:'+rk.tint+';--wash:'+_washOf(rk.acc)+'">'+fan+sheet+'</div>';
@@ -2719,7 +2727,11 @@ function ctaHTML(v,subTxt){
     return '<button class="v5play" onclick="tryFree(\''+v.id+'\')"><span class="v5big">\u25b6 PLAY</span>'+sub+'</button>'
          + '<button class="v5battle" onclick="openBattle(\''+v.id+'\')">\u2694 TEAM BATTLE</button>'
          + '<div class="v5owned">\u2713 Already owned</div>';
-  return '<button class="v5play" onclick="buy(\''+v.id+'\')"><span class="v5big">UNLOCK \u00b7 '+SFSPRICE+'</span>'+sub+'</button>'
+  /* No sub line here. The subtitle is the edition picker's readout, and one unlock
+     carries BOTH tiers - printing "Deluxe Edition" under a price read as "this is the
+     one you are buying", which is the opposite of what it meant. #v5sub simply does not
+     exist in the unowned sheet now; v5sub() already no-ops when it is missing. */
+  return '<button class="v5play" onclick="buy(\''+v.id+'\')"><span class="v5big">UNLOCK \u00b7 '+SFSPRICE+'</span></button>'
        + '<button class="v5try" onclick="tryFree(\''+v.id+'\')">Try 5 free questions \u203a</button>';
 }
 function tryFree(id){ var v=byId(id); if(!v) return; try{var _lp=JSON.parse(localStorage.getItem('sfs_lp')||'{}');_lp[id]=Date.now();localStorage.setItem('sfs_lp',JSON.stringify(_lp));}catch(e){} var u=launchURL(v); if(isOwned(id)) u+='&mode=full'; location.href=u; }
