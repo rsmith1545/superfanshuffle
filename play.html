@@ -1499,8 +1499,21 @@ var DIFF_ORDER=['Casual','BigFan','Standard','Deluxe'];
 var DIFF_LABEL={Casual:'Casual Fan',BigFan:'Big Fan',Standard:'Superfan',Deluxe:'Deep Cuts'};
 function diffCuts(d){
   var n=(d.standard||[]).length, a=(d.stdAlbums||[]).length;
-  return { cSong:Math.min(25,Math.floor(n/3))||n, bSong:Math.min(50,Math.floor(n*2/3))||n,
-           cAlb :Math.ceil(a/3),                  bAlb :Math.ceil(a*2/3) };
+  /* Two deck shapes, one mechanic.
+     An ARTIST vault is a ranked 75 with a long tail: three playable tiers hold 75
+     cards and deluxe holds 200+. Springsteen is 75/296 - 75% of the deck is Deep
+     Cuts, and that is the point. Fixed 25/50 steps are right there.
+     A FAMILY, FILM or SPORTS deck has no such tail, because there is no equivalent
+     of the album track nobody streamed - a school subject is either known or it is
+     not. fam_popquiz is 678 standard against 215 deluxe. Capping that at 25/50
+     exhausts Casual in two rounds and parks 600 cards behind a single rung, so
+     those decks step in thirds of their own length instead.
+     stdAlbums is the test because only an artist vault has them, and it is already
+     the test that decides who gets the four-tier picker on the sheet (HASTIERS in
+     index.html). Keep the two in step or a vault will offer tiers it cannot slice. */
+  if(a) return { cSong:Math.min(25,Math.floor(n/3))||n, bSong:Math.min(50,Math.floor(n*2/3))||n,
+                 cAlb :Math.ceil(a/3),                  bAlb :Math.ceil(a*2/3) };
+  return { cSong:Math.ceil(n/3)||n, bSong:Math.ceil(n*2/3)||n, cAlb:0, bAlb:0 };
 }
 /* Which tier was this card dealt from? Test overlay only - never shown to a player. */
 function cardDiff(w){
@@ -1517,6 +1530,41 @@ function stampTier(w){
   if(!TESTMODE || !w){ t.classList.remove('on'); return; }
   var v=cardDiff(w); if(!v){ t.classList.remove('on'); return; }
   t.textContent=v; t.classList.add('on');
+}
+/* How many cards a given tier would deal. activeDeck() reads the REDITION global and
+   so cannot answer for a tier you are not currently in; this is the same slicing with
+   the edition passed in. Keep the two in step - if one learns a new tier, so does the
+   other, or the step-up prompt fires against the wrong total. */
+function tierPool(ed){
+  var d=DECKS&&DECKS[VAULT_ID]; if(!d) return 0;
+  var c=diffCuts(d), ch=(d.stdChars||[]).length;
+  if(ed==='Casual') return (d.standard||[]).slice(0,c.cSong).length+ch+(d.stdAlbums||[]).slice(0,c.cAlb).length;
+  if(ed==='BigFan') return (d.standard||[]).slice(0,c.bSong).length+ch+(d.stdAlbums||[]).slice(0,c.bAlb).length;
+  var n=(d.standard||[]).length+ch+(d.stdAlbums||[]).length+(d.stdLore||[]).length;
+  if(ed!=='Deluxe') return n;
+  return n+(d.deluxe||[]).length+(d.dlxChars||[]).length+(d.dlxLore||[]).length;
+}
+/* The rung above the one being played, or '' at the top. Deep Cuts is only a rung on a
+   vault that has one - the six legends and genre decks have no four-tier picker on the
+   sheet, but they still climb Superfan -> Deep Cuts exactly as they did before. */
+function nextTier(ed){
+  var i=DIFF_ORDER.indexOf(ed||REDITION); if(i<0||i>=DIFF_ORDER.length-1) return '';
+  var nx=DIFF_ORDER[i+1];
+  return (nx==='Deluxe' && !hasDeluxe()) ? '' : nx;
+}
+/* Climbing carries the seen-set up with it. The tiers NEST - Big Fan's first 25 songs
+   ARE Casual's 25 - so without this the room replays everything it just finished before
+   it reaches anything new, which reads as the step-up having done nothing. dealOrder()
+   deals unseen before repeats, so seeding lands the next tier straight on fresh cards. */
+function stepUpTier(){
+  var nx=nextTier(); if(!nx) return;
+  try{
+    var from=JSON.parse(localStorage.getItem(_seenKey(REDITION))||'{}');
+    var k=_seenKey(nx), to=JSON.parse(localStorage.getItem(k)||'{}');
+    for(var w in from) to[w]=1;
+    localStorage.setItem(k,JSON.stringify(to));
+  }catch(e){}
+  REDITION=nx; stampMode(); goFullscreen(); unlockAudio(); ready();
 }
 function activeDeck(){
   if(DECKS && DECKS[VAULT_ID]){
@@ -2741,10 +2789,13 @@ function buildReport(){
     sims.slice(0,3).forEach(function(v,ix){ var row=_rows[ix]; if(!row) return; var img=row.querySelector('img'); img.src='art-'+v.id+'.jpg?v='+(window.SFSBUILD||'1'); img.onerror=function(){this.onerror=null;this.style.background='#3a2a6e';}; row.onclick=function(){ try{ sessionStorage.setItem('sfs_resume', JSON.stringify({score:score,results:results,ED:ED,vault:VAULT_ID,n:VAULT_NAME,edition:REDITION,xsl:RXSL,xs:RXS,xsn:RXSN,xse:RXSE})); }catch(e){} location.href='https://superfanshuffle.com/?ed='+encodeURIComponent(ED)+'&nointro=1&open='+encodeURIComponent(v.id)+'&ret=results'; }; });
   } else { simWrap.style.display='none'; }
   var deep=document.getElementById('rcDeep');
-  if(deep){ var _pool=(DECKS&&DECKS[VAULT_ID]&&DECKS[VAULT_ID].standard)?DECKS[VAULT_ID].standard.length:DECK.length; var need=Math.ceil(_pool*0.7);
-    if(REDITION!=='Deluxe' && seenCount('Standard')>=need){
+  /* Fires only once the tier is genuinely spent - every card in it dealt. Staying put
+     needs no button: the room just plays again, and the deck reshuffles. */
+  if(deep){ var _nx=nextTier(), _pool=tierPool(REDITION);
+    if(_nx && _pool>0 && seenCount(REDITION)>=_pool){
       deep.style.display='';
-      deep.innerHTML='<div class="rdt">You\'ve seen most of the hits. Ready for the deep cuts?</div><button class="rdb" onclick="switchToDeluxe()">Switch to Deluxe \u2192</button>';
+      deep.innerHTML='<div class="rdt">That\'s every card in '+(DIFF_LABEL[REDITION]||REDITION)+'. Play again, or step it up?</div>'
+        +'<button class="rdb" onclick="stepUpTier()">Step up to '+(DIFF_LABEL[_nx]||_nx)+' \u2192</button>';
     } else { deep.style.display='none'; deep.innerHTML=''; }
   }
 }
