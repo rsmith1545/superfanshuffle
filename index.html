@@ -1375,11 +1375,14 @@ var VAULTS=[
  {id:'tv_gameshow', name:'Game Show TV', edition:'filmtv', cat:'TV', badge:'prem', c:['#2a3a6e','#4a6aa0'], dark:1},
  /* Sci-Fi & Fantasy TV, TV Binge Worthy and Old School TV are off the shelf. Their art
     and card files are still in the repo, so restoring one is a pasted line.
-    Cartoon TV keeps its entry with an EMPTY cat. Its content merged into Animated on
-    the Movies & TV row so it no longer belongs on the TV row - but FAM_ROWS lists
-    'tv_cartoon' BY ID in Family's Screen Time row, and deleting it would punch a hole
-    in a second shelf. cat:'' drops it from every filmtv row and leaves Family intact. */
- {id:'tv_cartoon', name:'Cartoon TV', edition:'filmtv', cat:'', badge:'prem', c:['#2a3a6e','#4a6aa0'], dark:1, also:['family'], famcat:'Screen Time'},
+    Cartoon TV is RETIRED (Dec 2026). Its content merged into Animated - 84 of
+    mv_animated's cards are cartoon SERIES, not films - so there was never a deck for
+    'tv_cartoon' to open. cat:'' already hid it from every filmtv row, but FAM_ROWS
+    still named it BY ID, so Family's Screen Time row rendered a tile over an empty
+    vault. The row is now mv_animated + fam_videogames and the id is referenced
+    nowhere. Its poster, plate colour and CARDART/ART entries stay in the repo so
+    restoring it is a pasted line - but it needs a deck first. Its BLURB entry stays too;
+    it still describes Looney Tunes and Scooby-Doo, neither of which is in any deck. */
  /* Stage is the third cat inside filmtv, not a fifth edition. It shares the edition's
     theme, its gold chrome and its LEGAL_TITLES line, because a Broadway title is the
     same kind of referenced work a film title is. cat only decides which shelf it lands
@@ -1613,7 +1616,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v449';
+var SFSBUILD='v450';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -1902,7 +1905,7 @@ function playHTML(){
         The trailing 1 on Holidays IS that sort (seasonRank). It orders
         tiles inside the row and is independent of where the row sits. */
      ['Everyday Things',    ['fam_animals','fam_food','fam_nursery','fam_jobs','kidstoybox','fam_abbrev']],
-     ['Screen Time',        ['mv_animated','tv_cartoon','fam_videogames']],
+     ['Screen Time',        ['mv_animated','fam_videogames']],
      ['Music & Sports',     ['fam_sportswords','fam_instruments']],
      /* The two School Is in Session vaults are a named pair and sit together - split by
         American History and USA Geography they read as an accident. Elementary leads, not

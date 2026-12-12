@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SuperFan Shuffle">
 <meta name="theme-color" content="#000000">
-<meta name="sfs-build" content="v449"><!-- keep in step with SFSBUILD below: applyCardArt() keys every card plate on THIS tag, and sw.js caches art cache-first, so a stale marker means a replaced plate never reaches a phone that already has one -->
+<meta name="sfs-build" content="v450"><!-- keep in step with SFSBUILD below: applyCardArt() keys every card plate on THIS tag, and sw.js caches art cache-first, so a stale marker means a replaced plate never reaches a phone that already has one -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon-v2.png">
 <title>SuperFan Shuffle — Tilt Test</title>
@@ -1367,7 +1367,7 @@ body.hud-on .rcCard{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
   </div></div>
 <script>
 /* mirrors SFSBUILD in index.html - keep in step */
-var SFSBUILD='v449';
+var SFSBUILD='v450';
 window.SFSBUILD=SFSBUILD;
 
 /* Mirror of SFSPRICE in index.html. Keep the two in step. */
@@ -3073,7 +3073,7 @@ if(Q.get('demo')){ try{
     score=parseInt(Q.get('score')||'6',10); if(isNaN(score))score=6;
     if(!VAULT_ID) VAULT_ID='mv_animated'; if(VAULT_NAME==='this vault') VAULT_NAME='Animated Movie';
     results=[{w:'Elemental',good:true},{w:'Dumbo',good:true},{w:'Tangled',good:true},{w:'The Wild Robot',good:false},{w:'Beauty and the Beast',good:true},{w:'Up',good:true},{w:'Hotel Transylvania',good:true}];
-    RXSL=RXSL||'[{"id":"tv_gameshow","name":"Game Show TV"},{"id":"mv_horror","name":"Horror Movies"},{"id":"tv_cartoon","name":"Cartoon TV"}]';
+    RXSL=RXSL||'[{"id":"tv_gameshow","name":"Game Show TV"},{"id":"mv_horror","name":"Horror Movies"},{"id":"tv_sitcom","name":"Sitcoms & Comedies"}]';
   } else {
     score=parseInt(Q.get('score')||'7',10)||7;
     results=[{w:'Shake It Off',good:true},{w:'Blank Space',good:true},{w:'Style',good:false},{w:'Love Story',good:true},{w:'Anti-Hero',good:true},{w:'Cardigan',good:false},{w:'Cruel Summer',good:true},{w:'Delicate',good:false},{w:'Willow',good:true},{w:'Lover',good:true}];
