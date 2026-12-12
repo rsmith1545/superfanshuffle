@@ -470,7 +470,15 @@ body.view-vaults .hdrTag{display:none}
    incompleteness. 11px at #BFB1A6 measures 6.49:1. The line now carries the operative
    words only - unofficial, not affiliated, and WHO - with the full notice one tap away
    in openLegal(), which already states it comprehensively. */
-.v5legal{font-size:11px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;text-align:center;font-weight:600;color:#BFB1A6;margin:0 6px 12px;cursor:pointer}
+/* Sentence case, not caps. The note was never bigger than the description beside it -
+   measured off a device screenshot its inked glyphs are 7.3px against the description's
+   9.8px - but all-caps at 600 weight with .06em tracking makes every glyph sit at cap
+   height, so the block reads as a solid slab and outranked the thing it sits above.
+   Case and weight carry that, not size, so both come down and the 11px stays: size is
+   what does the legibility work. It also sets in two lines instead of three.
+   All-caps for conspicuousness is a contract-drafting convention, not a disclosure one -
+   for disclosures readability is what gets weighed, and caps measurably slow reading. */
+.v5legal{font-size:11px;line-height:1.4;letter-spacing:.01em;text-transform:none;text-align:center;font-weight:500;color:#BFB1A6;margin:0 6px 12px;cursor:pointer}
 @keyframes shuffS1{0%,100%{transform:translateX(-96px) rotate(-6deg)}50%{transform:translateX(96px) rotate(6deg);z-index:6}}
 @keyframes shuffS3{0%,100%{transform:translateX(96px) rotate(6deg)}50%{transform:translateX(-96px) rotate(-6deg)}}
 @keyframes shuffS2{0%,100%{transform:translateX(0) translateY(-8px) rotate(1deg)}50%{transform:translateX(0) translateY(-16px) rotate(-3deg) scale(1.05)}}
@@ -494,7 +502,7 @@ body.view-vaults .hdrTag{display:none}
 .v5tophdr .v5legal{flex:1;min-width:0;text-align:left;margin:0}
 .v5tophdr .vkclose{margin-left:0}
 .vkclose{margin-left:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:var(--dim);flex:none;align-self:flex-start;cursor:pointer}
-.vkdesc{font-size:14px;line-height:1.45;color:var(--dim);margin-bottom:12px}
+.vkdesc{font-size:15px;line-height:1.45;color:var(--dim);margin-bottom:12px}
 .vkdesc b{color:var(--ink,#efeaff)}
 .vkhowto{font-size:12.5px;line-height:1.5;color:var(--dim);margin:0 0 14px;text-align:center}
 .vkrh{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
@@ -1647,7 +1655,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v454';
+var SFSBUILD='v456';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
