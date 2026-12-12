@@ -464,7 +464,13 @@ body.view-vaults .hdrTag{display:none}
 .flipwrap.shuffled .vksamp.vs1{animation:shuffS1 .8s cubic-bezier(.4,0,.4,1)}
 .flipwrap.shuffled .vksamp.vs2{animation:shuffS2 .8s cubic-bezier(.4,0,.4,1)}
 .flipwrap.shuffled .vksamp.vs3{animation:shuffS3 .8s cubic-bezier(.4,0,.4,1)}
-.v5legal{font-size:8px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;text-align:center;font-weight:600;color:#a2938a;margin:0 6px 12px;cursor:pointer}
+/* Was 8px at #a2938a, which measured 4.54:1 - the smallest AND lowest-contrast text
+   on the sheet, against 14px/8.2:1 for the description beside it. A disclaimer that
+   cannot be read is discounted on prominence, so illegibility was the exposure, not
+   incompleteness. 11px at #BFB1A6 measures 6.49:1. The line now carries the operative
+   words only - unofficial, not affiliated, and WHO - with the full notice one tap away
+   in openLegal(), which already states it comprehensively. */
+.v5legal{font-size:11px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;text-align:center;font-weight:600;color:#BFB1A6;margin:0 6px 12px;cursor:pointer}
 @keyframes shuffS1{0%,100%{transform:translateX(-96px) rotate(-6deg)}50%{transform:translateX(96px) rotate(6deg);z-index:6}}
 @keyframes shuffS3{0%,100%{transform:translateX(96px) rotate(6deg)}50%{transform:translateX(-96px) rotate(-6deg)}}
 @keyframes shuffS2{0%,100%{transform:translateX(0) translateY(-8px) rotate(1deg)}50%{transform:translateX(0) translateY(-16px) rotate(-3deg) scale(1.05)}}
@@ -614,12 +620,12 @@ body.view-vaults .hdrTag{display:none}
    is for, so it is gone. The lit rules above are (0,4,1) against this block's (0,3,1), so
    they keep opacity:1 on the selected button without a rule of their own. */
 .v5opt{flex:1;text-align:left;background:rgba(0,0,0,.2);border:1.5px solid rgba(255,255,255,.12);border-radius:13px;padding:10px 11px;cursor:pointer;color:var(--dim);position:relative}
-.v5opt b{display:block;color:#fff;font-size:12.5px;margin-bottom:3px;padding-right:20px}
+.v5opt b{display:block;color:#fff;font-size:14px;margin-bottom:3px;padding-right:20px}
 /* The 20px above is the check badge's lane. .v5opt.sel:after is 16px at right:9px and
    the selected button is ALWAYS the one carrying a parenthetical, so without it the
    badge sat on top of the label at 360px - 'Hard (Diehard Fan)' lost its last letters.
    It is on .v5opt b rather than .v5opt.sel b so selecting a tier never reflows the row. */
-.v5t4note{font-size:11px;line-height:1.35;color:var(--dim);text-align:center;margin:0 0 9px;opacity:.9}
+.v5t4note{font-size:12px;line-height:1.35;color:var(--dim);text-align:center;margin:0 0 9px;opacity:.9}
 .v5opt span{font-size:10.5px;line-height:1.3}
 .v5opt.sel{border-color:var(--artist);background:rgba(var(--tint),.12);box-shadow:0 0 12px var(--artist-glow)}
 .v5opt.sel b{color:#fff}
@@ -1641,7 +1647,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v453';
+var SFSBUILD='v454';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2560,19 +2566,24 @@ function flyInFromOrigin(wrap){
  } else { wrap.style.transition=''; wrap.style.transform=''; wrap.style.opacity=''; wrap.classList.add('in'); }
 }
 var GENERIC_SUBJ={newpopqueens:1,grunge90s:1,summerbeach:1,kidstoybox:1};
-var LEGAL_GEN='Unofficial fan-created content. Not affiliated with or endorsed by any featured artist, team, league, or rights holder.';
+/* SURFACE lines only. Each keeps the three things that do the work - unofficial,
+   not affiliated or endorsed, and who - then points at openLegal(), which carries
+   the full statement, the trademark attribution, the original-content statement and
+   the rights-holder removal address. "Tap for details" is also the affordance: the
+   line has always been clickable and nothing said so. */
+var LEGAL_GEN='Unofficial fan-created content \u2014 not affiliated with or endorsed by any featured artist, team or rights holder. Tap for details.';
 /* The last line here used to catch everything that was not sports, so a genre vault
    got the wording written for a named artist: "not affiliated with or endorsed by
    Superhero Movies, their management, or affiliated companies." A genre has no
    management. Naming the vault only makes sense when the vault IS a party - an
    artist or a team. Everything else disclaims the rights holders behind the titles. */
-var LEGAL_TITLES='Unofficial fan-created content. Not affiliated with or endorsed by any studio, network, publisher, or rights holder of the titles referenced.';
+var LEGAL_TITLES='Unofficial fan-created content \u2014 not affiliated with or endorsed by any studio, network or rights holder. Tap for details.';
 function vaultLegal(v){ if(!v) return LEGAL_GEN;
- if(v.sp) return 'Unofficial fan-created content. Not affiliated with or endorsed by '+v.name+', its league, or any affiliated organizations.';
+ if(v.sp) return 'Unofficial fan-created content \u2014 not affiliated with or endorsed by '+v.name+' or its league. Tap for details.';
  if(v.edition==='sports' || GENERIC_SUBJ[v.id]) return LEGAL_GEN;
  if(v.edition==='filmtv') return LEGAL_TITLES;
  if(v.edition==='family') return v.ip ? LEGAL_TITLES : LEGAL_GEN;
- return 'Unofficial fan-created content. Not affiliated with or endorsed by '+v.name+', their management, or affiliated companies.'; }
+ return 'Unofficial fan-created content \u2014 not affiliated with or endorsed by '+v.name+'. Tap for details.'; }
 var FILMDATA={
  gr_movies:{blurb:"Not a genre \u2014 the top of all of them. From The Godfather and Schindler's List to Jaws, Star Wars, Die Hard and Toy Story \u2014 the biggest film off every shelf in the house. How many can you get?",std:"The films everyone has seen, or says they have.",dlx:"The critics' picks and the ones that aged into classics."},
  gr_tv:{blurb:"Every era, every genre, the best of it. The shows that changed what television could be and the ones that never left. From I Love Lucy and M*A*S*H to The Wire and Breaking Bad \u2014 how deep does it go?",std:"The shows everybody watched.",dlx:"Critical darlings, cult hits and the quiet greats."},
