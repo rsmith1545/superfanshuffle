@@ -13,6 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--cyan:#57e6ff;--mag:#ff5cf0;--chrome:#150a2c;--card:#241448;--ink:#f3eaff;--dim:#b9a8e0;--prem:#ffd24a;--accent:#3EDBFF;
+ /* The difficulty ramp. Three of the four are colours the app already uses - the
+    correct-answer green and the pass orange from play.html, and --prem's yellow -
+    so the scale looks native rather than imported. Measured against the button
+    panel (#1d1237 top, #130a29 bottom) and against a selected button's tint, the
+    worst of the four still clears 4.7:1, well over the 3:1 floor for non-text. */
+ --tier1:#35E27F;--tier2:#FFD24A;--tier3:#FF9D2E;--tier4:#FF5A6E;
  --disp:'Bebas Neue',sans-serif;--body:'Barlow',system-ui,sans-serif;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 html,body{height:100%;font-family:var(--body);color:var(--ink);background:#0e0b16;-webkit-user-select:none;user-select:none}
@@ -593,17 +599,27 @@ body.view-vaults .hdrTag{display:none}
 .v5opt .v5ramp i:nth-child(2){height:6.5px}
 .v5opt .v5ramp i:nth-child(3){height:9px}
 .v5opt .v5ramp i:nth-child(4){height:12px}
-.v5opt .v5ramp[data-l="1"] i:nth-child(-n+1),
-.v5opt .v5ramp[data-l="2"] i:nth-child(-n+2),
-.v5opt .v5ramp[data-l="3"] i:nth-child(-n+3),
-.v5opt .v5ramp[data-l="4"] i:nth-child(-n+4){opacity:1;background:var(--artist)}
+/* Difficulty is universal, so the ramp no longer paints itself in --artist, which is a
+   per-vault accent and said nothing about how hard the tier was. The NUMBER of lit bars
+   still carries the same meaning it always did, so colour here is a second, redundant
+   channel rather than the only one - which is what keeps the green/red ends of the scale
+   readable for the ~8% of men who cannot tell them apart. */
+.v5opt .v5ramp[data-l="1"] i:nth-child(-n+1){opacity:1;background:var(--tier1)}
+.v5opt .v5ramp[data-l="2"] i:nth-child(-n+2){opacity:1;background:var(--tier2)}
+.v5opt .v5ramp[data-l="3"] i:nth-child(-n+3){opacity:1;background:var(--tier3)}
+.v5opt .v5ramp[data-l="4"] i:nth-child(-n+4){opacity:1;background:var(--tier4)}
 .v5opt.sel .v5ramp i{opacity:.2}
-.v5opt.sel .v5ramp[data-l="1"] i:nth-child(-n+1),
-.v5opt.sel .v5ramp[data-l="2"] i:nth-child(-n+2),
-.v5opt.sel .v5ramp[data-l="3"] i:nth-child(-n+3),
-.v5opt.sel .v5ramp[data-l="4"] i:nth-child(-n+4){opacity:1;background:#fff}
+/* The selected button used to flip its lit bars to white. That made sense when they were
+   --artist on an --artist-tinted panel; now it would throw away the one thing the colour
+   is for, so it is gone. The lit rules above are (0,4,1) against this block's (0,3,1), so
+   they keep opacity:1 on the selected button without a rule of their own. */
 .v5opt{flex:1;text-align:left;background:rgba(0,0,0,.2);border:1.5px solid rgba(255,255,255,.12);border-radius:13px;padding:10px 11px;cursor:pointer;color:var(--dim);position:relative}
-.v5opt b{display:block;color:#fff;font-size:12.5px;margin-bottom:3px}
+.v5opt b{display:block;color:#fff;font-size:12.5px;margin-bottom:3px;padding-right:20px}
+/* The 20px above is the check badge's lane. .v5opt.sel:after is 16px at right:9px and
+   the selected button is ALWAYS the one carrying a parenthetical, so without it the
+   badge sat on top of the label at 360px - 'Hard (Diehard Fan)' lost its last letters.
+   It is on .v5opt b rather than .v5opt.sel b so selecting a tier never reflows the row. */
+.v5t4note{font-size:11px;line-height:1.35;color:var(--dim);text-align:center;margin:0 0 9px;opacity:.9}
 .v5opt span{font-size:10.5px;line-height:1.3}
 .v5opt.sel{border-color:var(--artist);background:rgba(var(--tint),.12);box-shadow:0 0 12px var(--artist-glow)}
 .v5opt.sel b{color:#fff}
@@ -1617,7 +1633,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v451';
+var SFSBUILD='v452';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2373,19 +2389,41 @@ function artistColor(v){
 var TIER_LABEL={Casual:'Easy',BigFan:'Medium',Standard:'Hard',Deluxe:'Expert'};
 var TIER_KEYS=['Casual','BigFan','Standard','Deluxe'];
 var V5ED='Standard', V5SPORT=false, V5FILM=false, V5T4=false;
-/* The four tier buttons, shared by every edition. Music ARTIST vaults tag Expert with
-   "(Deep Cuts)": that is what the top tier has always been called there and the phrase
-   belongs to those vaults, while a family, film or legends deck has no deep cuts to
-   speak of and gets the universal name alone. Legends vaults are music edition but are
+/* The four tier buttons, shared by every edition.
+   EVERY tier carries a parenthetical, because the names alone mislead. The tiers NEST:
+   Standard is not "hard", it is the COMPLETE standard deck including every easy card,
+   and it is the preselected one - a buyer who never opens this drawer must keep getting
+   exactly the game they paid for. Labelled "Hard" and nothing else, the default read as
+   a wall. "Hard (Full Deck)" says what it actually hands you.
+   The ladder must not reuse a word: "Deeper" at tier 2 against "Deep Cuts" at tier 4
+   read as doubling back, so tier 2 is "Well Known" - parallel to tier 1's "Best Known"
+   and describing the same axis, recognisability, which is what the grading sorted on.
+   Music ARTIST vaults say (Deep Cuts) for the top tier because that phrase is theirs;
+   a family or film deck says (Everything). Legends vaults are music edition but are
    name-the-artist, hence the /legends$/ exclusion. */
+/* Said ONCE above the grid, not four times inside it. The ramp bars already imply
+   accumulation; nothing said it, and 'Expert' on its own reads as a harder pile rather
+   than a bigger one. */
+var T4NOTE='<div class="v5t4note">Each level includes the ones before it. Expert plays everything.</div>';
 function t4Buttons(v){
-  var artist=(v && v.edition==='music' && !/legends$/i.test(v.id||''));
+  /* Fan words, not deck words. Two reasons they beat the deck-describing set they
+     replaced ('Best Known / Well Known / Full Deck / Deep Cuts'):
+       1. 'Full Deck' sat one rung BELOW Expert while claiming to be complete, which it
+          is not - Expert adds the deluxe array on top of it.
+       2. A label about the PLAYER cannot be made false by the deck. 18 vaults have an
+          empty deluxe/dlxChars/dlxLore, so their Expert deals exactly what Hard deals;
+          '(Deep Cuts)' is a broken promise there, '(Superfan)' is not.
+     The ladder also never inverts - a superfan really does know the obscure cards -
+     which is the trap 'Hall of Fame' would have fallen into, that being the MOST
+     recognisable tier in any sport and so the easiest.
+     Easy/Medium/Hard/Expert carry the difficulty; these carry the brand. */
+  var sub={Casual:'Casual Fan', BigFan:'Big Fan', Standard:'Diehard Fan', Deluxe:'Superfan'};
   var h='', i, k;
   for(i=0;i<TIER_KEYS.length;i++){
     k=TIER_KEYS[i];
     h+='<button class="v5opt'+(k==='Standard'?' sel':'')+'" id="ed-'+k+'" onclick="selEd(\''+k+'\')">'
       +'<b><span class="v5ramp" data-l="'+(i+1)+'"><i></i><i></i><i></i><i></i></span>'
-      +TIER_LABEL[k]+((k==='Deluxe'&&artist)?' <i class="v5dc">(Deep Cuts)</i>':'')
+      +TIER_LABEL[k]+' <i class="v5dc">('+sub[k]+')</i>'
       +'</b></button>';
   }
   return h;
@@ -2736,18 +2774,14 @@ function openVault(id){
    V5T4=!!HASTIERS[v.id];
    subTxt=V5T4?TIER_LABEL.Standard:'Standard Edition';
    custLbl=V5T4?'Choose Your Difficulty':'Choose Your Edition';
-   /* The four tier buttons carry their own descriptions, so a sentence above them
-      explaining the same thing cost 20px to say it twice. */
+   /* The drawer carries T4NOTE, so the dare line above the toggle would be saying the
+      same thing a second time for 20px. Two-button vaults still get it. */
    custPre=V5T4?'':'Think you know the deep cuts? Ready for more? Try Deluxe — already included. ';
-   /* Superfan stays preselected: it is the old Standard deck under a new name, so a
+   /* Hard stays preselected: it is the old Standard deck under a new name, so a
       buyer who never opens this drawer gets exactly the game they got before. */
    drawer='<div class="v5cust" id="v5cust">'
      +(V5T4
-       ? '<div class="v5opts t4">'
-         +'<button class="v5opt" id="ed-Casual" onclick="selEd(\'Casual\')"><b><span class="v5ramp" data-l="1"><i></i><i></i><i></i><i></i></span>Easy</b></button>'
-         +'<button class="v5opt" id="ed-BigFan" onclick="selEd(\'BigFan\')"><b><span class="v5ramp" data-l="2"><i></i><i></i><i></i><i></i></span>Medium</b></button>'
-         +'<button class="v5opt sel" id="ed-Standard" onclick="selEd(\'Standard\')"><b><span class="v5ramp" data-l="3"><i></i><i></i><i></i><i></i></span>Hard</b></button>'
-         +'<button class="v5opt" id="ed-Deluxe" onclick="selEd(\'Deluxe\')"><b><span class="v5ramp" data-l="4"><i></i><i></i><i></i><i></i></span>Expert</b></button></div>'
+       ? T4NOTE+'<div class="v5opts t4">'+t4Buttons(v)+'</div>'
        : '<div class="v5opts"><button class="v5opt sel" id="ed-Standard" onclick="selEd(\'Standard\')"><b>Standard Edition</b><span>Just the hits \u2014 easy to clue.</span></button>'
          +'<button class="v5opt" id="ed-Deluxe" onclick="selEd(\'Deluxe\')"><b>Deluxe Edition</b><span>Adds deep cuts &amp; B-sides \u2014 tougher to clue.</span></button></div>')
      +'</div>';
@@ -2766,7 +2800,7 @@ function openVault(id){
    subTxt=TIER_LABEL.Standard;
    custLbl='Choose Your Difficulty';
    custPre='';
-   drawer='<div class="v5cust" id="v5cust"><div class="v5opts t4">'+t4Buttons(v)+'</div></div>';
+   drawer='<div class="v5cust" id="v5cust">'+T4NOTE+'<div class="v5opts t4">'+t4Buttons(v)+'</div></div>';
  }
  /* A vault with no Deluxe cards must not advertise one. This is the last word on it,
     after every branch above has had its say. */
