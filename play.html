@@ -1362,7 +1362,7 @@ body.hud-on .rcCard{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
 <div class="rcCustOv" id="rcCustOv"><div class="rcCustSheet">
     <div class="rcCustHd">CUSTOMIZE GAME<span class="rcCustX" id="rcCustX">&#10005;</span></div>
     <div class="rcCustLbl">DECK</div>
-    <div class="rcCustRow" id="rcEdRow"><button class="rcOpt" data-ed="Casual"><b>Casual Fan</b><span>The ones everybody knows.</span></button><button class="rcOpt" data-ed="BigFan"><b>Big Fan</b><span>Adds the next tier of hits.</span></button><button class="rcOpt" data-ed="Standard"><b>Superfan</b><span>The essential tracks everyone knows.</span></button><button class="rcOpt" data-ed="Deluxe"><b>Deep Cuts</b><span>Every track — deep cuts &amp; features.</span></button></div>
+    <div class="rcCustRow" id="rcEdRow"><button class="rcOpt" data-ed="Casual"><b>Easy</b></button><button class="rcOpt" data-ed="BigFan"><b>Medium</b></button><button class="rcOpt" data-ed="Standard"><b>Hard</b></button><button class="rcOpt" data-ed="Deluxe"><b>Expert</b></button></div>
     <button class="rcCustGo" id="rcCustGo">&#8635; PLAY WITH THESE</button>
   </div></div>
 <script>
@@ -1496,7 +1496,7 @@ function syncCustAvail(){
    Lore sits entirely in Superfan. A lore card is a bare proper noun about the artist -
    Rihanna's is her birthplace - and a casual room cannot clue that. */
 var DIFF_ORDER=['Casual','BigFan','Standard','Deluxe'];
-var DIFF_LABEL={Casual:'Casual Fan',BigFan:'Big Fan',Standard:'Superfan',Deluxe:'Deep Cuts'};
+var DIFF_LABEL={Casual:'Easy',BigFan:'Medium',Standard:'Hard',Deluxe:'Expert'};
 function diffCuts(d){
   var n=(d.standard||[]).length, a=(d.stdAlbums||[]).length;
   /* Two deck shapes, one mechanic.

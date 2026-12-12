@@ -2369,7 +2369,7 @@ function artistColor(v){
 /* Mirrors DIFF_LABEL in play.html - keep the two in step. The KEYS are what travel
    on the URL as &edition= and what play.html compares REDITION against; the values
    are only ever shown to a human. Renaming a key here silently breaks the handoff. */
-var TIER_LABEL={Casual:'Casual Fan',BigFan:'Big Fan',Standard:'Superfan',Deluxe:'Deep Cuts'};
+var TIER_LABEL={Casual:'Easy',BigFan:'Medium',Standard:'Hard',Deluxe:'Expert'};
 var TIER_KEYS=['Casual','BigFan','Standard','Deluxe'];
 var V5ED='Standard', V5SPORT=false, V5FILM=false, V5T4=false;
 function v5sub(){ var s=document.getElementById('v5sub'); if(s) s.textContent=V5T4?(TIER_LABEL[V5ED]||V5ED):(V5ED+' Edition'); }
@@ -2721,10 +2721,10 @@ function openVault(id){
    drawer='<div class="v5cust" id="v5cust">'
      +(V5T4
        ? '<div class="v5opts t4">'
-         +'<button class="v5opt" id="ed-Casual" onclick="selEd(\'Casual\')"><b><span class="v5ramp" data-l="1"><i></i><i></i><i></i><i></i></span>Casual Fan</b><span>The ones everybody knows.</span></button>'
-         +'<button class="v5opt" id="ed-BigFan" onclick="selEd(\'BigFan\')"><b><span class="v5ramp" data-l="2"><i></i><i></i><i></i><i></i></span>Big Fan</b><span>Adds the next tier of hits.</span></button>'
-         +'<button class="v5opt sel" id="ed-Standard" onclick="selEd(\'Standard\')"><b><span class="v5ramp" data-l="3"><i></i><i></i><i></i><i></i></span>Superfan</b><span>Every essential track.</span></button>'
-         +'<button class="v5opt" id="ed-Deluxe" onclick="selEd(\'Deluxe\')"><b><span class="v5ramp" data-l="4"><i></i><i></i><i></i><i></i></span>Deep Cuts</b><span>Deep cuts &amp; B-sides too.</span></button></div>'
+         +'<button class="v5opt" id="ed-Casual" onclick="selEd(\'Casual\')"><b><span class="v5ramp" data-l="1"><i></i><i></i><i></i><i></i></span>Easy</b></button>'
+         +'<button class="v5opt" id="ed-BigFan" onclick="selEd(\'BigFan\')"><b><span class="v5ramp" data-l="2"><i></i><i></i><i></i><i></i></span>Medium</b></button>'
+         +'<button class="v5opt sel" id="ed-Standard" onclick="selEd(\'Standard\')"><b><span class="v5ramp" data-l="3"><i></i><i></i><i></i><i></i></span>Hard</b></button>'
+         +'<button class="v5opt" id="ed-Deluxe" onclick="selEd(\'Deluxe\')"><b><span class="v5ramp" data-l="4"><i></i><i></i><i></i><i></i></span>Expert</b></button></div>'
        : '<div class="v5opts"><button class="v5opt sel" id="ed-Standard" onclick="selEd(\'Standard\')"><b>Standard Edition</b><span>Just the hits \u2014 easy to clue.</span></button>'
          +'<button class="v5opt" id="ed-Deluxe" onclick="selEd(\'Deluxe\')"><b>Deluxe Edition</b><span>Adds deep cuts &amp; B-sides \u2014 tougher to clue.</span></button></div>')
      +'</div>';
