@@ -601,6 +601,10 @@ body.view-vaults .hdrTag{display:none}
 /* Four tiers will not sit side by side in a 190px column - the label wraps to
    three lines and the blurb clips. Two up, two down, same as .v5cats.fam4. */
 .v5opts.t4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Three tiers in a two-column grid would leave a hole beside the last button - the
+   same thing that made Soccer look broken in its own sports row. The last one spans
+   instead, which also reads correctly: Hard IS the whole deck on these vaults. */
+.v5opts.t3 .v5opt:last-child{grid-column:span 2}
 .v5opt .v5dc{font-style:normal;font-weight:600;opacity:.62;font-size:.82em;white-space:nowrap}
 /* The four tiers sit in a 2x2 grid, so reading order is ambiguous - the eye can
    travel down the columns and read Casual -> Superfan, which inverts the ladder.
@@ -1655,7 +1659,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v456';
+var SFSBUILD='v459';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2084,6 +2088,14 @@ function browseOpen(id){ var v=byId(id); if(!v) return;
 }
 function brSearch(){ var el=document.getElementById('brq'); if(!el) return; var L=document.getElementById('brList'); if(L) L.innerHTML=browseList(el.value); }
 /* owned vaults (payments not wired yet — seed one so the full owned round + report card is playable) */
+/* DEV_ALL unlocks every vault on the admin's own device. It is a localStorage flag and
+   NOT a URL param: the phone runs this as an installed PWA with no address bar, so
+   ?all=1 can never be typed and there is no console to push onto OWNED from. Tap the
+   build tag in the corner 7 times to toggle it; the tag then reads "v459 \u00b7 ALL" in green,
+   so the state is never a guess. Nothing ships enabled - the flag lives only in the
+   browser that set it and reaches no other device. When real payments land this must be
+   checked AFTER the server's entitlement answer, not before. */
+var DEV_ALL=false; try{ DEV_ALL=localStorage.getItem('sfs_dev')==='1'; }catch(e){}
 var OWNED=['fam_nursery','taylorswift','dmb','fthc','mv_comedy','mv_horror','mv_sports','mv_animated','mv_superhero','mv_fantasy','mv_war','fo_legends','ba_legends','bs_legends','ho_legends','fo-chicago-bears','ba-chicago-bulls','ba-new-york-mets','ho-new-york-islanders','fam_grade1','fam_grade2','fam_grade3','fam_grade4','fam_grade5','fam_grade6','fam_animals','fam_food','fam_sportswords','fam_popquiz','fam_jobs','fam_geography','fam_instruments','fam_videogames','st_theatre'];
 function playOwned(id){ var v=byId(id); if(v) location.href=launchURL(v)+'&mode=full'; }
 function ownedTile(v){ return '<div class="vault" onclick="openVault(\''+v.id+'\')">'+coverHTML(v)+vcap(vTitle(v))+'</div>'; }
@@ -2438,7 +2450,8 @@ var V5ED='Standard', V5SPORT=false, V5FILM=false, V5T4=false;
    accumulation; nothing said it, and 'Expert' on its own reads as a harder pile rather
    than a bigger one. */
 var T4NOTE='<div class="v5t4note">Each level includes the ones before it. Expert plays everything.</div>';
-function t4Buttons(v){
+var T3NOTE='<div class="v5t4note">Each level includes the ones before it. Hard plays everything.</div>';
+function t4Buttons(v,ks){
   /* Fan words, not deck words. Two reasons they beat the deck-describing set they
      replaced ('Best Known / Well Known / Full Deck / Deep Cuts'):
        1. 'Full Deck' sat one rung BELOW Expert while claiming to be complete, which it
@@ -2451,9 +2464,10 @@ function t4Buttons(v){
      recognisable tier in any sport and so the easiest.
      Easy/Medium/Hard/Expert carry the difficulty; these carry the brand. */
   var sub={Casual:'Casual Fan', BigFan:'Big Fan', Standard:'Diehard Fan', Deluxe:'Superfan'};
+  var keys=ks||TIER_KEYS;
   var h='', i, k;
-  for(i=0;i<TIER_KEYS.length;i++){
-    k=TIER_KEYS[i];
+  for(i=0;i<keys.length;i++){
+    k=keys[i];
     h+='<button class="v5opt'+(k==='Standard'?' sel':'')+'" id="ed-'+k+'" onclick="selEd(\''+k+'\')">'
       +'<b><span class="v5ramp" data-l="'+(i+1)+'"><i></i><i></i><i></i><i></i></span>'
       +TIER_LABEL[k]+' <i class="v5dc">('+sub[k]+')</i>'
@@ -2842,9 +2856,21 @@ function openVault(id){
    custPre='';
    drawer='<div class="v5cust" id="v5cust">'+T4NOTE+'<div class="v5opts t4">'+t4Buttons(v)+'</div></div>';
  }
- /* A vault with no Deluxe cards must not advertise one. This is the last word on it,
-    after every branch above has had its say. */
- if(!HASDLX[v.id]){ drawer=''; custLbl=''; custPre=''; subTxt='One Edition'; }
+ /* A vault with no Deluxe cards must not advertise one - but having no FOURTH tier was
+    costing these vaults the first three as well. 17 decks, 1,858 cards, every one already
+    hand-graded into Easy/Medium/Hard, and diffCuts() has been slicing them correctly the
+    whole time in play.html: the sheet simply never offered the choice. So a graded vault
+    with no deluxe now shows three tiers and stops there. play.html needs nothing - its
+    nextTier() already returns '' rather than Deluxe when hasDeluxe() is false, so the
+    step-up prompt stops at Hard on its own. A vault that is NOT graded still falls back
+    to One Edition, because thirds of an unsorted deck are noise. */
+ if(!HASDLX[v.id]){
+   if(V5T4){
+     subTxt=TIER_LABEL.Standard; custLbl='Choose Your Difficulty'; custPre='';
+     drawer='<div class="v5cust" id="v5cust">'+T3NOTE
+       +'<div class="v5opts t4 t3">'+t4Buttons(v,TIER_KEYS.slice(0,3))+'</div></div>';
+   } else { drawer=''; custLbl=''; custPre=''; subTxt='One Edition'; }
+ }
  /* Sitting directly under the price, "Choose Your Edition" plus "Try Deluxe - already
     included" read as pick-what-you-are-buying, when in fact one unlock carries both.
     So the whole row goes away until the vault is owned, and once it is owned it starts
@@ -2889,7 +2915,7 @@ function closeOv(){ if(/[?&]ret=results/.test(location.search)){ location.replac
 /* A vault badged 'free' is FREE. It carries a pink FREE chip and it was still
    handing out the 5-question paywall preview, because badge and ownership were
    unrelated flags. The badge is the promise; ownership has to honour it. */
-function isOwned(id){ var v=byId(id); return OWNED.indexOf(id)>=0 || !!(v && v.badge==='free'); }
+function isOwned(id){ if(DEV_ALL) return true; var v=byId(id); return OWNED.indexOf(id)>=0 || !!(v && v.badge==='free'); }
 /* The sheet offered PLAY to everyone, owned or not: the only thing that told you a vault
    was not yours was the paywall at question six, after you had already started. Owned
    vaults play; the rest lead with the price and keep the trial as the quieter second
@@ -3120,4 +3146,17 @@ brandBarState();
  setTimeout(go, 1500);
 })();
 </script>
-<div id="buildtag"></div><script>try{document.getElementById("buildtag").textContent=SFSBUILD;}catch(e){}</script><style>#buildtag{position:fixed;left:5px;bottom:3px;z-index:99999;font:700 9px/1 system-ui,sans-serif;color:rgba(255,255,255,.30);pointer-events:none;letter-spacing:.5px}</style></body></html>
+<div id="buildtag"></div><script>
+try{
+ var _bt=document.getElementById("buildtag");
+ _bt.textContent=SFSBUILD+(DEV_ALL?' \u00b7 ALL':'');
+ if(DEV_ALL)_bt.className='on';
+ var _bc=0,_bz=0;
+ _bt.addEventListener('click',function(){
+   var t=Date.now(); if(t-_bz>1200)_bc=0; _bz=t;
+   if(++_bc<7)return; _bc=0;
+   try{ DEV_ALL?localStorage.removeItem('sfs_dev'):localStorage.setItem('sfs_dev','1'); }catch(e){}
+   location.reload();
+ });
+}catch(e){}
+</script><style>#buildtag{position:fixed;left:5px;bottom:3px;z-index:99999;font:700 9px/1 system-ui,sans-serif;color:rgba(255,255,255,.30);letter-spacing:.5px;padding:6px 8px;margin:-6px -8px}#buildtag.on{color:#7ED957}</style></body></html>
