@@ -1634,16 +1634,53 @@ function deckLabel(w){
    'name the work' card. Anything not listed (family's per-deck labels) gets no class and
    stays white, which is the right answer for an unbounded label set. */
 var CARDTYPE_CLASS={SONG:'song',MOVIE:'song',PLAYER:'song',ALBUM:'album',LORE:'lore',COACH:'coach'};
-function _ctClass(el){
+/* CATCOLOR - the badge colour for a per-deck CATEGORY, as opposed to a card TYPE.
+   The four t-* classes above are mapped by type and mean the same thing in every
+   edition, which is only possible because SONG, ALBUM, LORE and COACH recur across
+   vaults. A category cannot work that way: family carries 227 distinct category names
+   across 20 vaults and only 19 of them appear in more than one vault, so there is no
+   shared vocabulary to colour and no 227-colour palette worth having.
+   What a category CAN say is "this card is not the same kind as the last one", and that
+   only has to hold inside a single round. So the hue is assigned PER VAULT, by the
+   category's position in that vault's own sorted list. Two vaults reusing a hue costs
+   nothing, because a round never leaves its vault.
+   Nine hues, built outward from the four type colours so the badge still looks like
+   itself. Measured: closest pair deltaE 26.5 (lime/green), lowest contrast on the dark
+   plate 4.9:1. A vault with more than nine categories cycles - the word is always
+   printed, so a repeated hue costs recognition, never meaning. Same reason the type
+   colours are reinforcement and never the only carrier: it stays readable colourblind. */
+var CATCOLOR=['#2E8BFF','#FF8A2A','#28D9C5','#FF4FA3','#9FD356','#A97BFF','#FFC61A','#3FBF5A','#E8392F'];
+var _catMap=null,_catMapVault=null;
+function catHue(cat){
+  if(!cat) return '';
+  if(_catMapVault!==VAULT_ID){
+    _catMapVault=VAULT_ID; _catMap={};
+    try{
+      var L=(DECKS&&DECKS[VAULT_ID]&&DECKS[VAULT_ID].labels)||{},seen={},list=[],k,v;
+      for(k in L){ v=String(L[k]||'').trim().toUpperCase(); if(v&&!seen[v]){ seen[v]=1; list.push(v); } }
+      list.sort();
+      for(var i=0;i<list.length;i++) _catMap[list[i]]=CATCOLOR[i%CATCOLOR.length];
+    }catch(e){}
+  }
+  return _catMap[String(cat).trim().toUpperCase()]||'';
+}
+/* fromDeck says the word came from decks.<vault>.labels rather than from the edition's
+   own type rules. It decides which palette wins, and it is why family's MOVIE category
+   no longer borrows film's blue: 16 cards across Holiday Countdown and Turkey Day were
+   rendering as t-song purely because the category happened to be spelled MOVIE. */
+function _ctClass(el,fromDeck){
   el.className=el.className.replace(/\bt-[a-z]+\b/g,'').replace(/\s+/g,' ').trim();
-  var k=CARDTYPE_CLASS[String(el.textContent||'').trim().toUpperCase()];
+  el.style.removeProperty('--ct');
+  var t=String(el.textContent||'').trim().toUpperCase();
+  if(fromDeck){ var h=catHue(t); if(h){ el.style.setProperty('--ct',h); return; } }
+  var k=CARDTYPE_CLASS[t];
   if(k) el.classList.add('t-'+k);
 }
 function stampCardType(w){
   stampTier(w);                       /* test overlay: which tier dealt this card */
   var el=document.getElementById('cardType'); if(!el) return;
   if(!w){ el.classList.remove('on'); return; }
-  var _dl=deckLabel(w); if(_dl){ el.textContent=_dl; _ctClass(el); el.classList.add('on'); return; }
+  var _dl=deckLabel(w); if(_dl){ el.textContent=_dl; _ctClass(el,1); el.classList.add('on'); return; }
   if(ED==='sports'){ el.textContent=sportsCardType(w); _ctClass(el); el.classList.add('on'); return; }
   if(ED==='music'){
     var dm=DECKS&&DECKS[VAULT_ID];
