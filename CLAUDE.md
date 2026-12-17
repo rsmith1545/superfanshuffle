@@ -276,6 +276,51 @@ quoted.
   same building. That ratio found Doctor's Office. The same test found Computer: 17 desk jobs in the
   vault and not one computer, while Typewriter, Card Catalog, Dewey Decimal and Abacus were all in.
 
+### ALCOHOL — artwork and cards (Dec 17 2026)
+
+- **No alcohol in poster or card artwork.** Rose removed it by hand once already — "we went through
+  the posters to remove alcohol" — so this is a standing BRAND decision, not an App Store compliance
+  question. It stands whatever the age rating says. Keep the two separate: the rating argument
+  collapses (see the last bullet), and if they are bundled it takes the artwork rule down with it.
+- **THE TEST IS A LABEL, A BRAND, OR A BAR.** Not a bottle. Not amber liquid. An unlabelled bottle or
+  an unlabelled glass is set dressing — a viewer reads it as a drink, not as alcohol.
+- **GENRE IS NOT EVIDENCE. This is the trap, and it caught BOTH calls made on Dec 17.** Two
+  "violations" were found in the regenerated batch. Neither survived a zoom on the actual file:
+  - **Yacht Rock** — two faceted rocks glasses, amber liquid, clear ice, beside the turntable. No
+    bottle, no label, no garnish. Called whisky because yacht rock → boat → cocktail, and because a
+    faceted rocks glass is how stock photos shoot a whisky. Rose: "its a brown liquid in a small cup."
+    The proposed fix was to swap it for iced tea — brown liquid in a slightly taller cup. If the swap
+    is invisible, there was nothing to fix. **NO CHANGE NEEDED.**
+  - **Honky Tonk** — four bottles on a shelf above the upright piano, under a landscape painting:
+    clear/amber, green, dark red, and one with a red foil capsule. Every one UNLABELLED. There is no
+    bar in the frame; the neon is a boot, not a beer sign. Described in review as "a back-bar shelf of
+    liquor bottles" — none of which is in the picture. At tile size the shelf is a few pixels, and the
+    crop that "found" it was a 6x zoom on ~1% of the frame. **NO CHANGE NEEDED.**
+- **Zoom on the real file before calling a violation.** Both calls above came from a crop montage read
+  at a glance, then got defended with reasoning invented afterwards (an elaborate argument about
+  cut-crystal glassware). Look for the label. No label, no finding.
+- **What WOULD be a violation:** a readable brand, a bar or back-bar as the setting, a beer can, a
+  visible pour, someone drinking. Those have exactly one reading. Coloured glass on a shelf does not.
+- **Cards SFS authors keep alcohol generic and never name a brand.** St. Patrick's is the one vault
+  where drinking is the holiday, and even there the cards stay generic: Irish Whiskey, Irish Cream,
+  Stout — not Jameson, Baileys, Guinness. Rose asked about adding those brands Dec 17; the generic
+  names already do the job, and they are the only generic-for-brand substitutions in the catalogue
+  that are actually correct.
+- **Song, film and TV titles are EXEMPT.** They are the real names of real works and cannot be changed.
+  Audited Dec 17: 110 alcohol-referencing titles across 40 music vaults, 13 across film/TV. Authored
+  family decks are essentially clean — St. Patrick's 8, plus Champagne and Mulled Wine x2. Everything
+  else that matched was a false positive (Root Beer, Ginger Ale, Penne alla Vodka, Bourbon Street,
+  Cotton Gin, Bartender).
+- **The App Store rating is NOT a reason to change anything.** Standard tiers are 4+/9+/13+/16+/18+;
+  "infrequent" alcohol references -> 13+, "frequent" -> 18+ (no 16+ stop on this question). 110
+  unchangeable song titles across tens of thousands of cards is infrequent, so the honest answer gives
+  13+. Ratings do not gate downloads — Ask to Buy and Screen Time do, and those fire on a 4+ app. 13+
+  does close the Kids Category (bands stop at 9-11), which was never the shelf: a forehead party game
+  is not a 6-8 app, and the Kids Category also bars sending personal or device info to third parties.
+  Rose, correctly: nobody reads the age rating on a heads-up game. **Do not propose thinning cards to
+  move the rating.** Rose: "dave matthews has a song called Rye Whiskey, plenty of songs named after
+  alcochol - what then."
+
 ### HOW A TIER IS ACTUALLY STORED (there is no tier field)
 
 - A tier is a RANGE OF POSITIONS in the `standard` array. `play.html cardDiff()` reads the card's INDEX.
