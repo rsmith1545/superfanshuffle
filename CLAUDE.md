@@ -225,6 +225,78 @@ into `_sfs-outbox\_sent\` → prints the new build tag. Refuses to make an empty
   text fallback). Similar-artist tiles on the report card also pull `art-<id>.jpg`, so any vault used as a
   cross-sell needs art too.
 
+### CARD GRADING — the rules Rose has had to restate more than once (Dec 15 2026)
+
+Written down because they kept regressing. Everything in CLAUDE.md held across a long session;
+everything that lived only in chat came back wrong. These are Rose's rulings, in her words where
+quoted.
+
+- **No percentages. Ever.** "There is no percentage of what is easy versus medium versus hard —
+  it is all based on the quality of the clues." And: "If something is easy it's easy no matter how
+  many there are." A vault's split is whatever the clues produce. 1st Grade grading out at 153/30/7
+  is CORRECT, not lopsided — a first-grade word list IS mostly easy.
+  The ONE exception is the MUSIC artist vaults, which carry percentages on purpose because they come
+  from Crown Your Champion's ranked top 64 → 75 standard. Film, family and sports do not.
+- **Tier it, don't cut it.** A card that is hard to clue is an EXPERT card, not a deleted one.
+  Rose on the football formations: "Keep both, tier them." On Flank Steak: "I'd keep flank — and expert."
+  Difficulty is the instrument; the scissors are not.
+- **The only legitimate cut is two cards that are the SAME OBJECT.** String Cheese = Cheese Stick.
+  Logger = Lumberjack. Medal Play = Stroke Play. Not "they're similar" — "they are the same thing
+  entered twice." 186 cards were once cut as "sibling collisions"; 182 came back.
+- **The test is what you can SEE, not what you'd have to say.** Rose, on three milkshake cards:
+  "The clue giver just has to say — ok, what type: white for vanilla, brown for choc, pink for straw."
+  Colour, shape and texture are all legitimate separators. The F1 tyre compounds are colour-coded on
+  the sidewall; the eight MMA kicks are eight different motions you can mime.
+- **The GENERIC card is the weak half of a pair, not the specific one.** Chocolate Chip Cookie has
+  brown dots; bare "Cookie" has no visual signature at all.
+- **The card is a WORD, not a career.** How many people hold the job is irrelevant — nobody is hiring
+  off these cards. Jockey stays (rare job, universal word). Arborist goes: "no one calls a tree
+  service an arborist."
+- **Does anyone actually say it?** Exterminator not Pest Controller. Earmuffs not Ear Defenders.
+  Safety vest not High-Vis Vest. British and trade-jargon names fail even when the thing is vital.
+- **A card name must stand alone.** If you need to already know the job to parse the name, rename it.
+  "Whites" → "Chef's Whites". "Red Nose" → "Clown Nose" (Rose: "I had no idea what it meant").
+  House convention is the owner attached: Chef's Hat, Chef's Knife, Nurse's Cap, Judge's Robe.
+  Disambiguate with a PARENTHETICAL — Admiral (NAVY), General (Military), Streamer (Online) — which
+  renders as the subline. Never a slash: "Pest Control / Exterminator" prints the slash literally.
+- **WORKPLACE = the canonical answer to "where does a ___ work?"** Not a place the job puts you.
+  A pilot's workplace is the airport, not the cockpit. A firefighter's is the firehouse, not the fire
+  tower. Cut on these grounds: Cockpit, Control Tower, Fire Tower, Aircraft Carrier, Submarine, Foxhole,
+  Barracks, Boot Camp, Lighthouse (nobody has worked in one for decades), Oval Office (one specific
+  room, not a type), Cubicle (where you sit), Studio (ambiguous — art? recording? TV? yoga?).
+- **Supporting categories must be OBVIOUS AND VITAL** — but vital to a KIND of work, not one job.
+  Rose: "Professions don't have obvious gear." A suit is the uniform of white-collar work even though
+  28 jobs share it. Without this the GEAR category becomes a dressing-up box: brilliant on the 2% of
+  jobs with costumes, empty for the office.
+- **Don't pad.** Rose: "I just want to be careful that we are not making this into an all-sizes-fits-all
+  by throwing in things when not needed." The test is "does this fill a hole," not "could this exist."
+  But picturesque-and-empty goes while unglamorous-and-staffed stays: Lighthouse out, Call Center in.
+- **Look for the lopsided cluster, not the single missing card.** Count the jobs, tools and gear in a
+  theme, then count the places. Medical scored 15/12/5 against 4 workplaces — three of which were the
+  same building. That ratio found Doctor's Office. The same test found Computer: 17 desk jobs in the
+  vault and not one computer, while Typewriter, Card Catalog, Dewey Decimal and Abacus were all in.
+
+### HOW A TIER IS ACTUALLY STORED (there is no tier field)
+
+- A tier is a RANGE OF POSITIONS in the `standard` array. `play.html cardDiff()` reads the card's INDEX.
+  The only way to set a tier is to ORDER THE ARRAY: every Easy card, then every Medium, then every Hard.
+- The whole `deluxe` array is the EXPERT rung, switched on by `HASDLX` whenever deluxe is non-empty.
+  A card tiered Medium but sitting in deluxe will still only ever deal as Expert.
+- `diffCuts` fell back to hard-coded THIRDS. Measured across the 26 graded family vaults, thirds put
+  1,721 of 7,363 standard cards in the wrong tier — 23%, and 68% in 1st Grade. **Fixed Dec 15 2026:**
+  a deck may now carry `"cuts":[c,b]` and the boundaries land where the grader put them. Guarded —
+  bad or stale cuts fall back to thirds. Decks without the key are untouched.
+- `HASTIERS` means "this deck's standard array is ORDERED BY DIFFICULTY." Putting an alphabetical vault
+  in it deals the first third of the alphabet as Easy. 28 live vaults are currently in HASTIERS with
+  alphabetical arrays — that is a real bug, not a grading problem.
+
+### PROCESS — two failure modes to watch for
+
+- **Re-stage before claiming anything about the code.** Staged copies go stale. A claim about `sw.js`
+  and a claim about the deck data model were both made this session from snapshots that had moved on.
+- **The default pull is toward symmetry.** Thirds, balanced categories, "cut ten and add six." Whenever
+  a tidy number appears in a recommendation, that is the tell — check it against the rules above.
+
 ### RECORD tile MASTER TEMPLATE (APPROVED July 19 2026) — Logos/Icons/Record/template/
 - **DO NOT recreate record tiles with Gemini/image gen.** Fully scripted:
   `template/make_record_tile.py` (Python 3 + Pillow + numpy; playfair.ttf next to it).

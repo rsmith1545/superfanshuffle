@@ -29,7 +29,7 @@
        full, guaranteed purge
      - every cache write is wrapped; a storage failure must never fail a fetch
 */
-var CACHE   = 'sfs-5';                 /* bump to purge every client */
+var CACHE   = 'sfs-6';                 /* bump to purge every client */
 var OFFLINE = '/index.html';
 
 /* Fetched on install so the game opens on a plane. Deliberately short: the

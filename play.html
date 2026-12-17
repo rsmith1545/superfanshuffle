@@ -1513,6 +1513,17 @@ function diffCuts(d){
      index.html). Keep the two in step or a vault will offer tiers it cannot slice. */
   if(a) return { cSong:Math.min(25,Math.floor(n/3))||n, bSong:Math.min(50,Math.floor(n*2/3))||n,
                  cAlb :Math.ceil(a/3),                  bAlb :Math.ceil(a*2/3) };
+  /* A deck that carries its own cuts was graded card by card rather than to a target, so
+     the lines sit where the grader put them and not at a third. Only an ARTIST vault has a
+     fixed length worth dividing - Crown Your Champion's top 64 becomes 75 standard, and
+     splitting that 75 means something. Film, family and sports have no such number, so an
+     even cut there is an accident of arithmetic, not a decision. Measured across the 26
+     graded family vaults, thirds put 1,721 of 7,363 standard cards in the wrong tier - 23%.
+     1st Grade is the proof: a first-grade word list IS mostly easy, 153 of 200, and thirds
+     forces that down to 67. Thirds stay as the fallback for every deck not yet given cuts. */
+  var q=d.cuts;
+  if(q && q.length===2 && q[0]>0 && q[1]>=q[0] && q[1]<=n)
+    return { cSong:q[0], bSong:q[1], cAlb:0, bAlb:0 };
   return { cSong:Math.ceil(n/3)||n, bSong:Math.ceil(n*2/3)||n, cAlb:0, bAlb:0 };
 }
 /* Which tier was this card dealt from? Test overlay only - never shown to a player. */

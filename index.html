@@ -1328,6 +1328,10 @@ var VAULTS=[
  {id:'dmb', name:"Dave Matthews Band", edition:'music', cat:'Singer-Songwriter · Jam · Indie', bk:'dmb', badge:'prem', c:['#1f3d2a','#4a6b4a'], dark:1},
  {id:'fthc', name:"Frank Turner", edition:'music', cat:'Singer-Songwriter · Jam · Indie', bk:'fthc', badge:'prem', c:['#1f3d2a','#4a6b4a'], dark:1},
  {id:'grunge90s', name:"90s Alternative & Grunge", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#2a3a3a','#5a7a7a'], dark:1},
+ /* Pop Punk - poster and card art are in the repo, deck is not built yet, so soon:1
+    hides it everywhere via vaultLive(). Drop ' soon:1,' the day poppunk lands in
+    music-decks.json; nothing else has to change. */
+ {id:'poppunk', name:"Pop Punk", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#1b0f2e','#ff2d95'], dark:1, soon:1},
  /* The two name decks - guess the ARTIST, not the song. cat:'Party' keeps them out of
     the artist row filter (v.cat===cat); LEGENDS_ROW is what puts them on the page. */
  {id:'musiclegends', name:"Music Legends", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#604d38','#da8852'], dark:1},
@@ -1614,7 +1618,7 @@ function byId(id){for(var i=0;i<VAULTS.length;i++)if(VAULTS[i].id===id)return VA
 var GENRE_VAULTS={
  'Pop':['popgold','newpop','classicpop','onehitwonders'],
  'Country':['countrygold','newboots','honkytonk'],
- 'Alt & Grunge':['grunge90s','hairbands'],
+ 'Alt & Grunge':['grunge90s','poppunk','hairbands'],
  'Classic Rock':['classicrock','britishinvasion','yachtrock'],
  'Hip-Hop & R&B':['oldschoolhiphop'],
  'Singer-Songwriter · Jam · Indie':[]
@@ -1659,7 +1663,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v460';
+var SFSBUILD='v461';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
