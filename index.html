@@ -1677,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v471';
+var SFSBUILD='v472';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2750,9 +2750,9 @@ var LEGDATA={
     name-the-song treatment as One Hit Wonders: real songs by acts on each poster,
     no per-card chip, decades in the cats row. ALL FOUR DECKS ARE EMPTY (soon:1) -
     every song below has to be in its deck when it is built. */
- popgold:{b:'Four decades of number ones in one shuffle \u2014 the songs that defined pop, from the moonwalk to the streaming era.',l1:'',p1:'Billie Jean',l2:'',p2:'Vogue',l3:'',c1:'Single Ladies',cats:['80s','90s','2000s','2010s']},
- classicpop:{b:'The 80s and 90s at full volume \u2014 MTV, the Walkman, and the songs everyone still knows every word to.',l1:'',p1:'Smooth Criminal',l2:'',p2:'Purple Rain',l3:'',c1:'Like a Prayer',cats:['80s','90s']},
- y2kpop:{b:'The 2000s on shuffle \u2014 flip phones, frosted tips, TRL and the songs that owned the decade.',l1:'',p1:'Toxic',l2:'',p2:'Crazy in Love',l3:'',c1:'Umbrella',cats:['2000s']},
+ popgold:{b:'Four decades of number ones in one shuffle \u2014 the songs that defined pop, from the moonwalk to the streaming era.',l1:'',p1:'Vogue',l2:'',p2:'How Will I Know',l3:'',c1:'Single Ladies',cats:['80s','90s','2000s','2010s']},
+ classicpop:{b:'The 80s and 90s at full volume \u2014 MTV, the Walkman, and the songs everyone still knows every word to.',l1:'',p1:'Smooth Criminal',l2:'',p2:'Purple Rain',l3:'',c1:'Rhythm Nation',cats:['80s','90s']},
+ y2kpop:{b:'The 2000s on shuffle \u2014 flip phones, frosted tips, TRL and the songs that owned the decade.',l1:'',p1:'Baby One More Time',l2:'',p2:'Poker Face',l3:'',c1:'Umbrella',cats:['2000s']},
  newpop:{b:'Pop right now \u2014 the songs on every playlist, every stadium tour and every phone in the room.',l1:'',p1:'Blinding Lights',l2:'',p2:'Shake It Off',l3:'',c1:'Bad Guy',cats:['2010s','2020s']},
  fo_legends:{b:'The people who built the game \u2014 from leather helmets to the modern quarterback. Backs, receivers, linemen, linebackers and the secondary.',p1:'Jim Brown',p2:'Jerry Rice',c1:'Vince Lombardi'},
  ba_legends:{b:'Every era of the game in one shuffle \u2014 the big men, the forwards who carried it, and the guards who changed it.',p1:'Bill Russell',p2:'Magic Johnson',c1:'Phil Jackson'},
