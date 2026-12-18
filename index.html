@@ -1677,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v467';
+var SFSBUILD='v468';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2698,7 +2698,7 @@ var HASDLX={"tv_action":1,"tv_crime":1,"tv_sitcom":1,"tv_drama":1,"tv_growingup"
    moves between worlds. index.html does not otherwise load deck JSON - but sw.js caches
    these files and play.html fetches them anyway, so it is usually a cache hit. Silent on
    every failure: a vault keeps whatever the hardcoded map said. */
-var DECKFILE={filmtv:'film-decks.json?v=238', music:'music-decks.json?v=6',
+var DECKFILE={filmtv:'film-decks.json?v=238', music:'music-decks.json?v=7',
               sports:'sports-decks.json?v=10', family:'family-decks.json?v=20'};
 var _dlxSynced={};
 function syncHasDlx(ed){
