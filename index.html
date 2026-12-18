@@ -1677,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v468';
+var SFSBUILD='v469';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2735,7 +2735,14 @@ var LEGDATA={
  poplegends:{b:'Six decades of pop in one shuffle \u2014 crooners, girl groups, boy bands, divas and whoever is on the radio this morning.',l1:'\ud83c\udfa4 Solo Artist',p1:'Madonna',l2:'\ud83c\udfb8 Group',p2:'ABBA',l3:'\ud83d\udc8e Deep Cut',c1:'Lana Del Rey'},
  countrylegends:{b:'From the Opry to the stadium \u2014 outlaws, honky tonk, Nashville and everything that came after.',l1:'\ud83c\udfa4 Solo Artist',p1:'Dolly Parton',l2:'\ud83c\udfb8 Band',p2:'Zac Brown Band',l3:'\ud83d\udc8e Deep Cut',c1:'Tyler Childers'},
  rocklegends:{b:'Rock and roll end to end \u2014 the 50s pioneers, the British Invasion, arena, metal, punk, grunge and everything still plugged in.',l1:'\ud83c\udfb8 Band',p1:'Led Zeppelin',l2:'\ud83c\udfa4 Solo Artist',p2:'David Bowie',l3:'\ud83d\udc8e Deep Cut',c1:'Stevie Ray Vaughan'},
- hiphoplegends:{b:'Every era of hip hop in one shuffle \u2014 the pioneers, the crews, the solo acts and the ones running it now.',l1:'\ud83c\udfa4 MC',p1:'Snoop Dogg',l2:'\ud83c\udfa7 Crew',p2:'Wu-Tang Clan',l3:'\ud83d\udc8e Deep Cut',c1:'Mobb Deep'},
+ hiphoplegends:{b:'Every era of hip hop in one shuffle \u2014 the pioneers, the crews, the solo acts and the ones running it now.',l1:'\ud83c\udfa4 MC',p1:'Snoop Dogg',l2:'\ud83c\udfa7 Crew',p2:'Wu-Tang Clan',l3:'\ud83d\udc8e Deep Cut',c1:'Mobb Deep',cats:['MC','Crew','Deep Cut']},
+ /* One Hit Wonders is the one MUSIC_LEG vault that names the SONG, not the act -
+    its own shelf line already says 'One song. One shot. Can you name it?'. The whole
+    point of the genre is that the track outlived the band, so Solo Artist / Band is
+    the wrong noun: nobody clues Chumbawamba, they hum Tubthumping. Decades do the job
+    Solo/Band does elsewhere - a real hint, on the axis that matters here.
+    DECK IS STILL EMPTY (soon:1). These three songs MUST be in it when it is built. */
+ onehitwonders:{b:'One song, one shot \u2014 the tracks everyone can sing and nobody can credit. You name the song, not the act.',l1:'\ud83c\udfb5 80s',p1:'Come On Eileen',l2:'\ud83c\udfb5 90s',p2:'Tubthumping',l3:'\ud83c\udfb5 2010s',c1:'Gangnam Style',cats:['80s','90s','2010s']},
  fo_legends:{b:'The people who built the game \u2014 from leather helmets to the modern quarterback. Backs, receivers, linemen, linebackers and the secondary.',p1:'Jim Brown',p2:'Jerry Rice',c1:'Vince Lombardi'},
  ba_legends:{b:'Every era of the game in one shuffle \u2014 the big men, the forwards who carried it, and the guards who changed it.',p1:'Bill Russell',p2:'Magic Johnson',c1:'Phil Jackson'},
  bs_legends:{b:'A century and a half of the game \u2014 the hitters, the arms and the Negro Leagues greats.',p1:'Willie Mays',p2:'Satchel Paige',c1:'Casey Stengel'},
@@ -2760,7 +2767,7 @@ function openVault(id){
  /* Was sports-only, so the five music Legends decks fell through to the artist branch
     and advertised songs, albums, lore, deep cuts and B-sides. A name-the-artist deck has
     none of those -- it is a list of acts. Same template, different card labels. */
- var MUSIC_LEG={musiclegends:1,poplegends:1,countrylegends:1,rocklegends:1,hiphoplegends:1};
+ var MUSIC_LEG={musiclegends:1,poplegends:1,countrylegends:1,rocklegends:1,hiphoplegends:1,onehitwonders:1};
  var isLeg=((v.edition==='sports' && !v.sp) || !!MUSIC_LEG[v.id]);
  var lg=LEGDATA[v.id]||LEGDEF;
  var fam=FAMDATA[v.id]||FAMDEF;
@@ -2802,7 +2809,17 @@ function openVault(id){
       and 'Solo Artist / Band' is nonsense on Football Legends either way.
       Safe to add only because the card now grows to its sheet - before that change
       these five had 4-71px of headroom and a 46px row pushed four of them over. */
-   catsHTML = MUSIC_LEG[v.id]
+   /* A LEGDATA row may carry its own cats[]; without it the five name-the-artist
+      vaults keep the uniform Solo Artist / Band / Deep Cut row. Guarded, so every
+      existing vault renders byte-identical. */
+   catsHTML = lg.cats
+     ? '<div class="v5cats">'+lg.cats.map(function(c){
+         var ic = /solo|artist|\bMC\b/i.test(c) ? IC_MIC
+                : /crew|band|group/i.test(c)     ? IC_BAND
+                : /deep/i.test(c)                ? IC_DEEP
+                : IC_SONG;
+         return '<div class="v5cat">'+ic+'<span>'+c+'</span></div>';}).join('')+'</div>'
+     : MUSIC_LEG[v.id]
      ? '<div class="v5cats"><div class="v5cat">'+IC_MIC+'<span>Solo Artist</span></div>'
        +'<div class="v5cat">'+IC_BAND+'<span>Band</span></div>'
        +'<div class="v5cat">'+IC_DEEP+'<span>Deep Cut</span></div></div>'
