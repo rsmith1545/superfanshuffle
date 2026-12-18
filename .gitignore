@@ -1,1 +1,6 @@
 __pycache__/
+
+# local-only phone push tool (contains a LAN secret - never commit)
+PHONE-PUSH.ps1
+PHONE-PUSH.cmd
+.push-token
