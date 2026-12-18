@@ -433,6 +433,19 @@ body.view-vaults .hdrTag{display:none}
 /* back = v4 sheet + sample-card fan */
 .vkback{position:relative}
 .vkfan{position:absolute;left:0;right:0;top:0;height:0;z-index:1;display:flex;justify-content:center;pointer-events:none}
+/* FAN FIT. The fan is built in fixed px - 124px cards spread translateX(+/-108px) - so
+   it measures ~351px wide on every screen, while the sheet is only viewport-32 (capped
+   at 390). Below ~420px the fan reaches or passes the sheet edge: measured at 393px it
+   sat 5px inside, at 360px it hung 11px PAST the sheet, and at 320px it ran 15px clean
+   off the screen. Scaling the whole .vkfan as a group is deliberate - every card keeps
+   its exact proportions, type size and line breaks, so nothing reflows or rewraps. Only
+   the group shrinks, landing the fan inside the sheet with a real gutter (18-23px).
+   Do NOT "fix" this by shrinking .vksamp or cutting the translate: that rewraps the
+   card names. Above 420px nothing changes. */
+.vkfan{transform-origin:top center}
+@media (max-width:420px){ .vkfan{transform:scale(.90)} }
+@media (max-width:380px){ .vkfan{transform:scale(.82)} }
+@media (max-width:340px){ .vkfan{transform:scale(.72)} }
 
 .vksamp{width:124px;height:94px;border-radius:12px;position:absolute;top:-84px;opacity:0;/* The weave was lifted straight off the 800px play card - 2px bands every 6px. On a
    124px thumbnail that is twenty stripes across, so it reads as a barcode rather than
@@ -1664,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v465';
+var SFSBUILD='v466';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
