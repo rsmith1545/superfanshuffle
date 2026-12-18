@@ -1677,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v469';
+var SFSBUILD='v470';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2742,7 +2742,7 @@ var LEGDATA={
     the wrong noun: nobody clues Chumbawamba, they hum Tubthumping. Decades do the job
     Solo/Band does elsewhere - a real hint, on the axis that matters here.
     DECK IS STILL EMPTY (soon:1). These three songs MUST be in it when it is built. */
- onehitwonders:{b:'One song, one shot \u2014 the tracks everyone can sing and nobody can credit. You name the song, not the act.',l1:'\ud83c\udfb5 80s',p1:'Come On Eileen',l2:'\ud83c\udfb5 90s',p2:'Tubthumping',l3:'\ud83c\udfb5 2010s',c1:'Gangnam Style',cats:['80s','90s','2010s']},
+ onehitwonders:{b:'One song, one shot \u2014 the tracks everyone can sing and nobody can credit. You name the song, not the act.',l1:'',p1:'Come On Eileen',l2:'',p2:'Tubthumping',l3:'',c1:'Gangnam Style',cats:['80s','90s','2010s']},
  fo_legends:{b:'The people who built the game \u2014 from leather helmets to the modern quarterback. Backs, receivers, linemen, linebackers and the secondary.',p1:'Jim Brown',p2:'Jerry Rice',c1:'Vince Lombardi'},
  ba_legends:{b:'Every era of the game in one shuffle \u2014 the big men, the forwards who carried it, and the guards who changed it.',p1:'Bill Russell',p2:'Magic Johnson',c1:'Phil Jackson'},
  bs_legends:{b:'A century and a half of the game \u2014 the hitters, the arms and the Negro Leagues greats.',p1:'Willie Mays',p2:'Satchel Paige',c1:'Casey Stengel'},
@@ -2796,9 +2796,9 @@ function openVault(id){
  } else if(isLeg){
    var _cl=CARDART[v.id];
    fan='<div class="vkfan'+(_cl&&_cl.l?' lightfan':'')+'"'+(_cl?' style="--scfill:url(\''+'card-'+v.id+'.jpg?v='+SFSBUILD+'\') center/cover;--scout:'+artistColor(v).acc+'"':'')+'>'
-     +'<div class="vksamp vs1"><div class="typ">'+(lg.l1||'\ud83c\udfc5 Player')+'</div><div class="q">'+lg.p1+'</div><div class="smp">Sample</div></div>'
-     +'<div class="vksamp vs2"><div class="typ">'+(lg.l2||'\ud83c\udfc5 Player')+'</div><div class="q">'+lg.p2+'</div><div class="smp">Sample</div></div>'
-     +'<div class="vksamp vs3"><div class="typ">'+(lg.l3||'\ud83d\udccb Coach')+'</div><div class="q">'+lg.c1+'</div><div class="smp">Sample</div></div>'
+     +'<div class="vksamp vs1"><div class="typ">'+(lg.l1!==undefined?lg.l1:'\ud83c\udfc5 Player')+'</div><div class="q">'+lg.p1+'</div><div class="smp">Sample</div></div>'
+     +'<div class="vksamp vs2"><div class="typ">'+(lg.l2!==undefined?lg.l2:'\ud83c\udfc5 Player')+'</div><div class="q">'+lg.p2+'</div><div class="smp">Sample</div></div>'
+     +'<div class="vksamp vs3"><div class="typ">'+(lg.l3!==undefined?lg.l3:'\ud83d\udccb Coach')+'</div><div class="q">'+lg.c1+'</div><div class="smp">Sample</div></div>'
      +'</div>';
    blurbHTML='<p class="v5blurb">'+lg.b+'</p>';
    /* The legends branch rendered no categories at all, so Music Legends advertised
