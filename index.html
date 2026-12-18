@@ -1677,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v466';
+var SFSBUILD='v467';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2731,11 +2731,11 @@ function syncHasDlx(ed){
   }catch(e){}
 }
 var LEGDATA={
- musiclegends:{b:'Every genre, every era \u2014 the acts that built popular music, in one shuffle. You name the artist, not the song.',l1:'\ud83c\udfa4 Solo Artist',p1:'B.B. King',l2:'\ud83c\udfb8 Band',p2:'Spice Girls',l3:'\ud83d\udc8e Deep Cut',c1:'Expose'},
- poplegends:{b:'Six decades of pop in one shuffle \u2014 crooners, girl groups, boy bands, divas and whoever is on the radio this morning.',l1:'\ud83c\udfa4 Solo Artist',p1:'ABBA',l2:'\ud83c\udfb8 Group',p2:'James Taylor',l3:'\ud83d\udc8e Deep Cut',c1:'The Fray'},
- countrylegends:{b:'From the Opry to the stadium \u2014 outlaws, honky tonk, Nashville and everything that came after.',l1:'\ud83c\udfa4 Solo Artist',p1:'Alabama',l2:'\ud83c\udfb8 Band',p2:'Kane Brown',l3:'\ud83d\udc8e Deep Cut',c1:'George Morgan'},
- rocklegends:{b:'Rock and roll end to end \u2014 the 50s pioneers, the British Invasion, arena, metal, punk, grunge and everything still plugged in.',l1:'\ud83c\udfb8 Band',p1:'Linkin Park',l2:'\ud83c\udfa4 Solo Artist',p2:'3 Doors Down',l3:'\ud83d\udc8e Deep Cut',c1:'The Flying Burrito Brothers'},
- hiphoplegends:{b:'Every era of hip hop in one shuffle \u2014 the pioneers, the crews, the solo acts and the ones running it now.',l1:'\ud83c\udfa4 MC',p1:'Run-D.M.C.',l2:'\ud83c\udfa7 Crew',p2:'2Pac',l3:'\ud83d\udc8e Deep Cut',c1:'Rakim'},
+ musiclegends:{b:'Every genre, every era \u2014 the acts that built popular music, in one shuffle. You name the artist, not the song.',l1:'\ud83c\udfa4 Solo Artist',p1:'Elvis Presley',l2:'\ud83c\udfb8 Band',p2:'The Beatles',l3:'\ud83d\udc8e Deep Cut',c1:'Nat King Cole'},
+ poplegends:{b:'Six decades of pop in one shuffle \u2014 crooners, girl groups, boy bands, divas and whoever is on the radio this morning.',l1:'\ud83c\udfa4 Solo Artist',p1:'Madonna',l2:'\ud83c\udfb8 Group',p2:'ABBA',l3:'\ud83d\udc8e Deep Cut',c1:'Lana Del Rey'},
+ countrylegends:{b:'From the Opry to the stadium \u2014 outlaws, honky tonk, Nashville and everything that came after.',l1:'\ud83c\udfa4 Solo Artist',p1:'Dolly Parton',l2:'\ud83c\udfb8 Band',p2:'Zac Brown Band',l3:'\ud83d\udc8e Deep Cut',c1:'Tyler Childers'},
+ rocklegends:{b:'Rock and roll end to end \u2014 the 50s pioneers, the British Invasion, arena, metal, punk, grunge and everything still plugged in.',l1:'\ud83c\udfb8 Band',p1:'Led Zeppelin',l2:'\ud83c\udfa4 Solo Artist',p2:'David Bowie',l3:'\ud83d\udc8e Deep Cut',c1:'Stevie Ray Vaughan'},
+ hiphoplegends:{b:'Every era of hip hop in one shuffle \u2014 the pioneers, the crews, the solo acts and the ones running it now.',l1:'\ud83c\udfa4 MC',p1:'Snoop Dogg',l2:'\ud83c\udfa7 Crew',p2:'Wu-Tang Clan',l3:'\ud83d\udc8e Deep Cut',c1:'Mobb Deep'},
  fo_legends:{b:'The people who built the game \u2014 from leather helmets to the modern quarterback. Backs, receivers, linemen, linebackers and the secondary.',p1:'Jim Brown',p2:'Jerry Rice',c1:'Vince Lombardi'},
  ba_legends:{b:'Every era of the game in one shuffle \u2014 the big men, the forwards who carried it, and the guards who changed it.',p1:'Bill Russell',p2:'Magic Johnson',c1:'Phil Jackson'},
  bs_legends:{b:'A century and a half of the game \u2014 the hitters, the arms and the Negro Leagues greats.',p1:'Willie Mays',p2:'Satchel Paige',c1:'Casey Stengel'},
