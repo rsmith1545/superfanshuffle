@@ -588,7 +588,20 @@ body.view-vaults .hdrTag{display:none}
 .v5poster.v5noart{aspect-ratio:2/3;background:linear-gradient(160deg,rgba(var(--tint),.5),#160f08);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
 .v5poster.v5noart span{font-family:var(--disp);font-size:22px;color:#fff;line-height:.9}
 .v5head{min-width:0;flex:1}
+/* THE SHEET TITLE IS TWO PARTS (v488).
+   The title column is only 190px - the poster takes 157 of the 390 - so 31 of 270
+   titles ran to three lines and one to four, and every extra line pushes the whole
+   sheet down. Rose spotted it comparing Movie Actors (3 lines) with Movies (2).
+   Every long title is a SPECIFIC name plus a GENERIC qualifier, so the qualifier
+   drops to 15px: 'Movie Actors' stays the loudest thing on the sheet and
+   'Greatest of All Time' sits under it. 613px -> 585px on that vault.
+   The word 'Trivia' is dropped from the SHEET only - vTitle() still carries it for
+   tiles, My Vaults and the flip front, which is where the cross-edition consistency
+   rule in CLAUDE.md actually applies. 'Unofficial SFS Vault' sits directly beneath,
+   so the sheet was saying the same thing twice. */
 .v5title{font-family:var(--body);font-weight:900;font-size:23px;line-height:1.02;color:#fff}
+.v5t1{display:block}
+.v5t2{display:block;font-size:15px;font-weight:800;line-height:1.1;color:rgba(255,255,255,.72);margin-top:2px}
 .v5tier{display:inline-block;font-family:var(--disp);letter-spacing:1.5px;font-size:15px;color:var(--artist);margin:4px 0 0;border-bottom:2px solid var(--artist);padding-bottom:1px}
 .v5blurb{font-size:12.5px;line-height:1.4;color:var(--dim);margin:9px 0 10px}
 .v5blurb b{color:var(--artist)}
@@ -1723,7 +1736,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v487';
+var SFSBUILD='v488';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -1754,6 +1767,37 @@ function vTitle(v){
      one and any difference reads as a bug rather than a choice. If the word ever changes
      it changes for every edition at once. */
   return /\bTrivia$/.test(n) ? n : n+' Trivia';
+}
+/* SHEET TITLE. Three shapes, 18 vaults between them - verified against VAULTS+SPORTS,
+   no other name matches any of these:
+     5  '<x> Greatest of All Time'   the Film & TV GOAT vaults
+     11 '<x> All-Time Greats'        the sports Legends vaults
+     2  'School Is in Session: <x>'  Elementary / High School
+   The colon case is deliberately REVERSED. Everywhere else the specific part comes
+   first, but here it is 'Elementary' and 'High School' that tell the two vaults apart,
+   so demoting them would make the pair look identical. The distinguishing word always
+   takes the big line.
+   Anything with no qualifier renders as one big line and leans on fitTitle() below. */
+function sheetTitle(v){
+  var n=String((v&&v.name)||'').replace(/\s*\bTrivia$/,''), m;
+  if((m=n.match(/^(.*?)\s+(Greatest of All Time)$/)) || (m=n.match(/^(.*?)\s+(All-Time Greats)$/)))
+    return '<div class="v5title"><span class="v5t1">'+m[1]+'</span><span class="v5t2">'+m[2]+'</span></div>';
+  if((m=n.match(/^(.*?):\s*(.+)$/)))
+    return '<div class="v5title"><span class="v5t1">'+m[2]+'</span><span class="v5t2">'+m[1]+'</span></div>';
+  return '<div class="v5title"><span class="v5t1">'+n+'</span></div>';
+}
+/* THE BACKSTOP. 13 of the 31 long titles are just long NAMES - Creedence Clearwater
+   Revival, Las Vegas Golden Knights - with no generic half to demote. They step down
+   a size instead. Measured after the flip, because the sheet is on the back face and
+   has no layout until then. Only .v5t1 is touched, so the 15px qualifier never moves.
+   Idempotent: the size is cleared before each measure, so reopening a vault cannot
+   ratchet it smaller. */
+function fitTitle(host){
+  var el=host&&host.querySelector('.v5title .v5t1'); if(!el) return;
+  el.style.fontSize='';
+  var lines=function(){ var lh=parseFloat(getComputedStyle(el).lineHeight)||23.5;
+                        return el.getBoundingClientRect().height/lh; };
+  if(lines()>2.4){ el.style.fontSize='20px'; if(lines()>2.4) el.style.fontSize='18px'; }
 }
 function vcap(name){ return '<div class="vname"><span class="vn1">'+name+'</span><span class="vn2">'+VAULT_KIND+'</span></div>'; }
 function spTeamDisp(t){ var m={'Diamondbacks':'Diamond\u200Bbacks','Timberwolves':'Timber\u200Bwolves','Blackhawks':'Black\u200Bhawks'}; return m[t]||t; }
@@ -2616,7 +2660,7 @@ function openSportsVault(v){
    +'<div class="v5tophdr"><div class="v5legal" onclick="openLegal()">'+vaultLegal(v)+'</div>'
      +'<button class="vkclose" onclick="closeOv()">\u2715</button></div>'
    +'<div class="v5main">'+poster
-     +'<div class="v5head"><div class="v5title">'+vTitle(v)+'</div><div class="v5tier">'+VAULT_KIND+'</div>'
+     +'<div class="v5head">'+sheetTitle(v)+'<div class="v5tier">'+VAULT_KIND+'</div>'
      +'<p class="v5blurb">One shuffle. Players, Coaches, GMs, Stadiums, League Championships, Nicknames and Team Lore.</p>'
      +'</div></div>'
    +'<button class="v5play" onclick="tryFree(\''+v.id+'\')"><span class="v5big">\u25b6 PLAY</span><span class="v5sub" id="v5sub">Standard Edition</span></button>'
@@ -2631,7 +2675,7 @@ function openSportsVault(v){
  document.getElementById('ov').classList.add('on');
  var wrap=host.querySelector('.flipwrap');
  flyInFromOrigin(wrap);
- setTimeout(function(){ if(wrap) wrap.classList.add('flipped'); }, 760);
+ setTimeout(function(){ if(wrap) wrap.classList.add('flipped'); fitTitle(host); }, 760);
  setTimeout(function(){ if(wrap) wrap.classList.add('fanpop'); }, 1480);
  setTimeout(function(){ if(wrap) wrap.classList.add('shuffled'); }, 2500);
 }
@@ -3031,7 +3075,7 @@ function openVault(id){
    +'<div class="v5tophdr"><div class="v5legal" onclick="openLegal()">'+vaultLegal(v)+'</div>'
    +'<button class="vkclose" onclick="closeOv()">✕</button></div>'
    +'<div class="v5main">'+poster
-     +'<div class="v5head"><div class="v5title">'+vTitle(v)+'</div><div class="v5tier">'+VAULT_KIND+'</div>'
+     +'<div class="v5head">'+sheetTitle(v)+'<div class="v5tier">'+VAULT_KIND+'</div>'
      +blurbHTML
      +'</div></div>'+catsHTML
    +ctaHTML(v,subTxt)
@@ -3044,7 +3088,7 @@ function openVault(id){
  document.getElementById('ov').classList.add('on');
  var wrap=host.querySelector('.flipwrap');
  flyInFromOrigin(wrap);
- setTimeout(function(){ if(wrap) wrap.classList.add('flipped'); }, 760);
+ setTimeout(function(){ if(wrap) wrap.classList.add('flipped'); fitTitle(host); }, 760);
  setTimeout(function(){ if(wrap) wrap.classList.add('fanpop'); }, 1480);
  setTimeout(function(){ if(wrap) wrap.classList.add('shuffled'); }, 2500);
 }
