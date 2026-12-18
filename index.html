@@ -1683,13 +1683,13 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v485';
+var SFSBUILD='v486';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
    Apple price tier when payments are wired. */
 var SFSPRICE='$1.99';
-var CARDART={"classicpop":{"o":"#c76727"},"newpop":{"o":"#18172E"},"y2kpop":{"o":"#1A102C"},"hiphop":{"o":"#1F0E19"},"popgold":{"o":"#c53dc7"},"onehitwonders":{"o":"#c7916d"},"countrygold":{"o":"#c75b1e"},"newboots":{"o":"#c75e4c"},"honkytonk":{"o":"#c74c1e"},"classicrock":{"o":"#c75820"},"britishinvasion":{"o":"#e1af74","l":1},"yachtrock":{"o":"#c7481e"},"musiclegends":{"o":"#c74c3a"},"poplegends":{"o":"#c71eab"},"countrylegends":{"o":"#c7522a"},"rocklegends":{"o":"#c74d38"},"hiphoplegends":{"o":"#c75332"},"fam_abbrev":{"o":"#FFF6E0","l":1},"fam_valentine":{"o":"#FFF6E0","l":1},"fam_stpatrick":{"o":"#FFF6E0","l":1},"fam_spring":{"o":"#FFF6E0","l":1},"fam_thanksgiving":{"o":"#FFF6E0","l":1},"so_legends":{"o":"#EFC559"},"ow_legends":{"o":"#F7A63C"},"sc_legends":{"o":"#E8804A"},"fam_popquiz":{"o":"#E9AA6D"},"st_theatre":{"o":"#E8C56A"},"fam_halloween":{"o":"#F0821E"},"fam_holiday":{"o":"#FFF6E0","l":1},"kidstoybox":{"o":"#FFF6E0","l":1},"fam_grade1":{"o":"#E0503A"},"fam_grade2":{"o":"#E88A2E"},"fam_grade3":{"o":"#5FB35F"},"fam_grade4":{"o":"#4FA9DB"},"fam_grade5":{"o":"#9B7FE0"},"fam_grade6":{"o":"#DB6BAA"},"fam_presidents":{"o":"#D46150"},"fam_school":{"o":"#FFF6E0","l":1},"fam_geography":{"o":"#5FC0A3"},"fam_characters":{"o":"#EC7FB4"},"fam_videogames":{"o":"#8B9CEC"},"fam_animals":{"o":"#FFF6E0","l":1},"fam_food":{"o":"#FFF6E0","l":1},"fam_instruments":{"o":"#FFF6E0","l":1},"fam_sportswords":{"o":"#FFF6E0","l":1},"fam_nursery":{"o":"#FFF6E0","l":1},"fam_jobs":{"o":"#FFF6E0","l":1},"fo_legends":{"o":"#D4B484"},"bs_legends":{"o":"#D1A179"},"bx_legends":{"o":"#F3CA91"},"gf_legends":{"o":"#C59B3C"},"te_legends":{"o":"#A59B6D"},"ba_legends":{"o":"#A97138"},"ho_legends":{"o":"#7B642B"},"mm_legends":{"o":"#6F4E35"},"adele":{"o":"#F4A330"},"arianagrande":{"o":"#CDB79B"},"ate":{"o":"#DAA459"},"beatles":{"o":"#B3944B"},"beyonce":{"o":"#FDB728"},"biggie":{"o":"#FDC472"},"billieeilish":{"o":"#B9C709"},"billyjoel":{"o":"#DBB17D"},"bonjovi":{"o":"#3F7BAC"},"bowie":{"o":"#F7AF7C"},"brunomars":{"o":"#FEA928"},"carrieunderwood":{"o":"#D9B87A"},"ccr":{"o":"#F2C772"},"chrisstapleton":{"o":"#F2BA7D"},"codyjohnson":{"o":"#85C9EB"},"coldplay":{"o":"#E9BA87"},"dmb":{"o":"#2A1305"},"dualipa":{"o":"#A3ABC1"},"eagles":{"o":"#261C12"},"edsheeran":{"o":"#ECAB84"},"ellalangley":{"o":"#F1987E"},"eminem":{"o":"#D1B99F"},"faithhill":{"o":"#F3A63D"},"fleetwoodmac":{"o":"#2B4FA8"},"foo":{"o":"#F69F6D"},"fthc":{"o":"#3D3717"},"gratefuldead":{"o":"#A08442"},"greenday":{"o":"#CEB799"},"grunge90s":{"o":"#EFC973"},"poppunk":{"o":"#1D2A29"},"harrystyles":{"o":"#F99B37"},"hendrix":{"o":"#FFF6E0","l":1},"jasonaldean":{"o":"#EAAE5F"},"jellyroll":{"o":"#301407"},"justintimberlake":{"o":"#B1C1D3"},"katyperry":{"o":"#3DC2D8"},"kennychesney":{"o":"#F6C587"},"ladygaga":{"o":"#FFBD46"},"laineywilson":{"o":"#AC7D39"},"ledzeppelin":{"o":"#E6AE57"},"lukebryan":{"o":"#332818"},"lukecombs":{"o":"#F19F31"},"maroon5":{"o":"#642F09"},"metallica":{"o":"#EABE95"},"morganwallen":{"o":"#69B1DB"},"mv_action":{"o":"#F0AD51"},"mv_animated":{"o":"#49B0BD"},"mv_comedy":{"o":"#3683A1"},"mv_crime":{"o":"#F0AF37"},"mv_drama":{"o":"#DCA969"},"mv_fantasy":{"o":"#FAAA41"},"mv_horror":{"o":"#DBC27D"},"mv_romance":{"o":"#AC604A"},"mv_scifi":{"o":"#26BDF5"},"mv_sports":{"o":"#6793BE"},"mv_superhero":{"o":"#1C1B26"},"mv_war":{"o":"#1F150C"},"nirvana":{"o":"#CACACB"},"oasis":{"o":"#DDBA92"},"onedirection":{"o":"#F4A62D"},"pearljam":{"o":"#975D17"},"postmalone":{"o":"#FBA874"},"queen":{"o":"#F1BE78"},"rhcp":{"o":"#297486"},"rihanna":{"o":"#BBAB97"},"selenagomez":{"o":"#FFF6E0","l":1},"shaboozey":{"o":"#DEB177"},"smashingpumpkins":{"o":"#BCAEC2"},"springsteen":{"o":"#E6A59C"},"stones":{"o":"#916A1B"},"stp":{"o":"#A2803F"},"summerbeach":{"o":"#FFF6E0","l":1},"taylorswift":{"o":"#D4A26D"},"thewho":{"o":"#F0C382"},"timmcgraw":{"o":"#251C0A"},"tompetty":{"o":"#C6A98A"},"tv_binge":{"o":"#D9B87A"},"tv_cartoon":{"o":"#171F6C"},"tv_gameshow":{"o":"#AF7842"},"tv_growingup":{"o":"#86B6F7"},"tv_oldschool":{"o":"#D9B87A"},"tv_scifi":{"o":"#66BBF7"},"tv_sitcom":{"o":"#C8AE93"},"u2":{"o":"#7EC0F2"},"zachbryan":{"o":"#191F15"}};
+var CARDART={"classicpop":{"o":"#c76727"},"newpop":{"o":"#18172E"},"y2kpop":{"o":"#1A102C"},"hiphop":{"o":"#1F0E19"},"gr_movies":{"o":"#DC7322"},"gr_tv":{"o":"#E1962F"},"gr_actors":{"o":"#EB8012"},"gr_movieactors":{"o":"#D94A42"},"gr_tvactors":{"o":"#4A90D9"},"tv_drama":{"o":"#AF6F33"},"tv_action":{"o":"#EF6B27"},"tv_crime":{"o":"#4E7CCC"},"popgold":{"o":"#c53dc7"},"onehitwonders":{"o":"#c7916d"},"countrygold":{"o":"#c75b1e"},"newboots":{"o":"#c75e4c"},"honkytonk":{"o":"#c74c1e"},"classicrock":{"o":"#c75820"},"britishinvasion":{"o":"#e1af74","l":1},"yachtrock":{"o":"#c7481e"},"musiclegends":{"o":"#c74c3a"},"poplegends":{"o":"#c71eab"},"countrylegends":{"o":"#c7522a"},"rocklegends":{"o":"#c74d38"},"hiphoplegends":{"o":"#c75332"},"fam_abbrev":{"o":"#FFF6E0","l":1},"fam_valentine":{"o":"#FFF6E0","l":1},"fam_stpatrick":{"o":"#FFF6E0","l":1},"fam_spring":{"o":"#FFF6E0","l":1},"fam_thanksgiving":{"o":"#FFF6E0","l":1},"so_legends":{"o":"#EFC559"},"ow_legends":{"o":"#F7A63C"},"sc_legends":{"o":"#E8804A"},"fam_popquiz":{"o":"#E9AA6D"},"st_theatre":{"o":"#E8C56A"},"fam_halloween":{"o":"#F0821E"},"fam_holiday":{"o":"#FFF6E0","l":1},"kidstoybox":{"o":"#FFF6E0","l":1},"fam_grade1":{"o":"#E0503A"},"fam_grade2":{"o":"#E88A2E"},"fam_grade3":{"o":"#5FB35F"},"fam_grade4":{"o":"#4FA9DB"},"fam_grade5":{"o":"#9B7FE0"},"fam_grade6":{"o":"#DB6BAA"},"fam_presidents":{"o":"#D46150"},"fam_school":{"o":"#FFF6E0","l":1},"fam_geography":{"o":"#5FC0A3"},"fam_characters":{"o":"#EC7FB4"},"fam_videogames":{"o":"#8B9CEC"},"fam_animals":{"o":"#FFF6E0","l":1},"fam_food":{"o":"#FFF6E0","l":1},"fam_instruments":{"o":"#FFF6E0","l":1},"fam_sportswords":{"o":"#FFF6E0","l":1},"fam_nursery":{"o":"#FFF6E0","l":1},"fam_jobs":{"o":"#FFF6E0","l":1},"fo_legends":{"o":"#D4B484"},"bs_legends":{"o":"#D1A179"},"bx_legends":{"o":"#F3CA91"},"gf_legends":{"o":"#C59B3C"},"te_legends":{"o":"#A59B6D"},"ba_legends":{"o":"#A97138"},"ho_legends":{"o":"#7B642B"},"mm_legends":{"o":"#6F4E35"},"adele":{"o":"#F4A330"},"arianagrande":{"o":"#CDB79B"},"ate":{"o":"#DAA459"},"beatles":{"o":"#B3944B"},"beyonce":{"o":"#FDB728"},"biggie":{"o":"#FDC472"},"billieeilish":{"o":"#B9C709"},"billyjoel":{"o":"#DBB17D"},"bonjovi":{"o":"#3F7BAC"},"bowie":{"o":"#F7AF7C"},"brunomars":{"o":"#FEA928"},"carrieunderwood":{"o":"#D9B87A"},"ccr":{"o":"#F2C772"},"chrisstapleton":{"o":"#F2BA7D"},"codyjohnson":{"o":"#85C9EB"},"coldplay":{"o":"#E9BA87"},"dmb":{"o":"#2A1305"},"dualipa":{"o":"#A3ABC1"},"eagles":{"o":"#261C12"},"edsheeran":{"o":"#ECAB84"},"ellalangley":{"o":"#F1987E"},"eminem":{"o":"#D1B99F"},"faithhill":{"o":"#F3A63D"},"fleetwoodmac":{"o":"#2B4FA8"},"foo":{"o":"#F69F6D"},"fthc":{"o":"#3D3717"},"gratefuldead":{"o":"#A08442"},"greenday":{"o":"#CEB799"},"grunge90s":{"o":"#EFC973"},"poppunk":{"o":"#1D2A29"},"harrystyles":{"o":"#F99B37"},"hendrix":{"o":"#FFF6E0","l":1},"jasonaldean":{"o":"#EAAE5F"},"jellyroll":{"o":"#301407"},"justintimberlake":{"o":"#B1C1D3"},"katyperry":{"o":"#3DC2D8"},"kennychesney":{"o":"#F6C587"},"ladygaga":{"o":"#FFBD46"},"laineywilson":{"o":"#AC7D39"},"ledzeppelin":{"o":"#E6AE57"},"lukebryan":{"o":"#332818"},"lukecombs":{"o":"#F19F31"},"maroon5":{"o":"#642F09"},"metallica":{"o":"#EABE95"},"morganwallen":{"o":"#69B1DB"},"mv_action":{"o":"#F0AD51"},"mv_animated":{"o":"#49B0BD"},"mv_comedy":{"o":"#3683A1"},"mv_crime":{"o":"#F0AF37"},"mv_drama":{"o":"#DCA969"},"mv_fantasy":{"o":"#FAAA41"},"mv_horror":{"o":"#DBC27D"},"mv_romance":{"o":"#AC604A"},"mv_scifi":{"o":"#26BDF5"},"mv_sports":{"o":"#6793BE"},"mv_superhero":{"o":"#1C1B26"},"mv_war":{"o":"#1F150C"},"nirvana":{"o":"#CACACB"},"oasis":{"o":"#DDBA92"},"onedirection":{"o":"#F4A62D"},"pearljam":{"o":"#975D17"},"postmalone":{"o":"#FBA874"},"queen":{"o":"#F1BE78"},"rhcp":{"o":"#297486"},"rihanna":{"o":"#BBAB97"},"selenagomez":{"o":"#FFF6E0","l":1},"shaboozey":{"o":"#DEB177"},"smashingpumpkins":{"o":"#BCAEC2"},"springsteen":{"o":"#E6A59C"},"stones":{"o":"#916A1B"},"stp":{"o":"#A2803F"},"summerbeach":{"o":"#FFF6E0","l":1},"taylorswift":{"o":"#D4A26D"},"thewho":{"o":"#F0C382"},"timmcgraw":{"o":"#251C0A"},"tompetty":{"o":"#C6A98A"},"tv_binge":{"o":"#D9B87A"},"tv_cartoon":{"o":"#171F6C"},"tv_gameshow":{"o":"#AF7842"},"tv_growingup":{"o":"#86B6F7"},"tv_oldschool":{"o":"#D9B87A"},"tv_scifi":{"o":"#66BBF7"},"tv_sitcom":{"o":"#C8AE93"},"u2":{"o":"#7EC0F2"},"zachbryan":{"o":"#191F15"}};
 function coverHTML(v,label){
  var e=eraOf(v);
  var badge=v.badge==='free'?'<div class="badge free">Free</div>':'';
@@ -2798,6 +2798,31 @@ var LEGDATA={
  ow_legends:{b:'Wings, slicks and no fenders \u2014 Formula 1 and IndyCar, from Fangio to Verstappen.',p1:'Juan Manuel Fangio',p2:'A.J. Foyt',c1:'Enzo Ferrari'},
  sc_legends:{b:'Fenders, restrictor plates and Sunday afternoons \u2014 the moonshine era through the modern Cup garage.',p1:'Richard Petty',p2:'Dale Earnhardt',c1:'Rick Hendrick'}
 };
+/* FILM & TV SAMPLE CARDS.
+   Eight Film & TV vaults had finished card art committed in the repo and no CARDART
+   entry, so openVault's film branch - fan=_cf ? ... : '' - rendered NO sample fan at
+   all. The art was never the problem; the one-line gate was. Same trap as Pop Punk.
+   The generic film fan is wrong for these anyway: card 1 prints v.name, which on
+   gr_actors reads 'Actors Greatest of All Time' - the vault title, on the vault's own
+   sheet. FILMSAMP names a real card instead, one from each tier the Easy/Medium/Hard
+   picker below actually deals, exactly like the music vaults. EVERY name here is
+   verified present in its own deck in film-decks.json, in the band claimed, and no
+   name repeats across the eight.
+   Labels follow the music-genre precedent: blank, because the name IS the card and a
+   chip reading 'Movie' above 'Parasite' adds nothing. gr_actors is the exception - it
+   is the only deck holding BOTH movie and TV people, which is the whole thing
+   separating it from gr_movieactors and gr_tvactors, so its chips say so.
+   A vault with no row here keeps the old generic fan. */
+var FILMSAMP={
+ gr_actors:{l1:'\ud83c\udfac Movie',p1:'Tom Hanks',l2:'\ud83d\udcfa TV',p2:'Jean Smart',l3:'\ud83d\udc8e Deep Cut',p3:'Andre Braugher'},
+ gr_movieactors:{l1:'',p1:'Marlon Brando',l2:'',p2:'Dustin Hoffman',l3:'',p3:'Max von Sydow'},
+ gr_tvactors:{l1:'',p1:'James Gandolfini',l2:'',p2:'Rhea Seehorn',l3:'',p3:'Norman Reedus'},
+ gr_movies:{l1:'',p1:'The Shawshank Redemption',l2:'',p2:'Parasite',l3:'',p3:'Mystic River'},
+ gr_tv:{l1:'',p1:'Breaking Bad',l2:'',p2:'The Good Place',l3:'',p3:'Cheers'},
+ tv_drama:{l1:'',p1:'The Sopranos',l2:'',p2:'Mare of Easttown',l3:'',p3:'Slow Horses'},
+ tv_action:{l1:'',p1:'Buffy the Vampire Slayer',l2:'',p2:'Firefly',l3:'',p3:'Banshee'},
+ tv_crime:{l1:'',p1:'Columbo',l2:'',p2:'Mindhunter',l3:'',p3:'Southland'}
+};
 var LEGDEF={b:'The greatest to ever do it \u2014 every era, in one shuffle.',p1:'Players',p2:'All-Time Greats',c1:'Coaches'};
 function openVault(id){
  var v=byId(id); if(!v) return; V5ED='Standard'; V5SPORT=false; V5FILM=false; V5T4=false;
@@ -2821,12 +2846,17 @@ function openVault(id){
       It gets the same three cards as music, wearing the same plate the player is
       about to see. */
    var _cf=CARDART[v.id];
+   var _fs=FILMSAMP[v.id];
    fan=_cf ? '<div class="vkfan'+(_cf.l?' lightfan':'')+'" style="--scfill:url(\''+'card-'+v.id+'.jpg?v='+SFSBUILD+'\') center/cover;--scout:'+artistColor(v).acc+'">'
-     +'<div class="vksamp vs1"><div class="typ">\ud83c\udfac Movie</div><div class="q">'+v.name.replace(/ Movies?$| TV$/,'')+'</div><div class="smp">Sample</div></div>'
-     +(v.chars
-        ? '<div class="vksamp vs2"><div class="typ">\ud83c\udfad Character</div><div class="q">Characters</div><div class="smp">Sample</div></div>'
-        : '<div class="vksamp vs2"><div class="typ">\u2b50 Standard</div><div class="q">The Classics</div><div class="smp">Sample</div></div>')
-     +'<div class="vksamp vs3"><div class="typ">\ud83d\udc8e Deluxe</div><div class="q">Deep Cuts</div><div class="smp">Sample</div></div>'
+     +(_fs
+       ? '<div class="vksamp vs1"><div class="typ">'+_fs.l1+'</div><div class="q">'+_fs.p1+'</div><div class="smp">Sample</div></div>'
+        +'<div class="vksamp vs2"><div class="typ">'+_fs.l2+'</div><div class="q">'+_fs.p2+'</div><div class="smp">Sample</div></div>'
+        +'<div class="vksamp vs3"><div class="typ">'+_fs.l3+'</div><div class="q">'+_fs.p3+'</div><div class="smp">Sample</div></div>'
+       : '<div class="vksamp vs1"><div class="typ">\ud83c\udfac Movie</div><div class="q">'+v.name.replace(/ Movies?$| TV$/,'')+'</div><div class="smp">Sample</div></div>'
+        +(v.chars
+          ? '<div class="vksamp vs2"><div class="typ">\ud83c\udfad Character</div><div class="q">Characters</div><div class="smp">Sample</div></div>'
+          : '<div class="vksamp vs2"><div class="typ">\u2b50 Standard</div><div class="q">The Classics</div><div class="smp">Sample</div></div>')
+        +'<div class="vksamp vs3"><div class="typ">\ud83d\udc8e Deluxe</div><div class="q">Deep Cuts</div><div class="smp">Sample</div></div>')
      +'</div>' : '';
    blurbHTML='<p class="v5blurb">'+fdata.blurb+'</p>';
    catsHTML='';
