@@ -1677,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v478';
+var SFSBUILD='v479';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2761,6 +2761,14 @@ var LEGDATA={
  countrygold:{b:'Every decade of country in one shuffle \u2014 from the Opry stage to the stadium, the songs that crossed over and never left.',l1:'',p1:'Ring of Fire',l2:'',p2:'Jolene',l3:'',c1:'Tennessee Whiskey',cats:['50s-60s','70s-80s','90s-00s','10s+']},
  honkytonk:{b:'Classic and traditional country \u2014 the jukebox, the steel guitar, and the songs that built the Opry.',l1:'',p1:"Your Cheatin' Heart",l2:'',p2:"Coal Miner's Daughter",l3:'',c1:'On the Road Again',cats:['50s','60s','70s']},
  newboots:{b:'Country right now \u2014 Nashville, the stadium tour, and the songs on every truck radio this summer.',l1:'',p1:'Beautiful Crazy',l2:'',p2:'Before He Cheats',l3:'',c1:'Choosin\u2019 Texas',cats:['2010s','2020s']},
+ /* Alt & Grunge row. NOTE grunge90s is the one party vault that is LIVE - 437 songs,
+    215 deluxe, and zero albums or lore, so the Songs/Albums/Lore row it used to show
+    was wrong for it too. Its three songs are verified present in its own deck.
+    poppunk and hairbands are still empty (soon:1). cats:[] = no row: "90s" adds
+    nothing to a vault called 90s Alternative & Grunge. */
+ grunge90s:{b:'Flannel, feedback and the decade alternative took over \u2014 Seattle, the B-sides and everything MTV played at 2am.',l1:'',p1:'Smells Like Teen Spirit',l2:'',p2:'Man in the Box',l3:'',c1:'Jeremy',cats:[]},
+ poppunk:{b:'Parking lot shows, eyeliner and three chords \u2014 the pop punk and emo years, start to finish.',l1:'',p1:'Dammit',l2:'',p2:'Welcome to the Black Parade',l3:'',c1:'Misery Business',cats:['90s','2000s']},
+ hairbands:{b:'The Sunset Strip at full volume \u2014 spandex, power ballads and the loudest decade rock ever had.',l1:'',p1:'Livin\u2019 on a Prayer',l2:'',p2:'Every Rose Has Its Thorn',l3:'',c1:'Kickstart My Heart',cats:['80s','90s']},
  fo_legends:{b:'The people who built the game \u2014 from leather helmets to the modern quarterback. Backs, receivers, linemen, linebackers and the secondary.',p1:'Jim Brown',p2:'Jerry Rice',c1:'Vince Lombardi'},
  ba_legends:{b:'Every era of the game in one shuffle \u2014 the big men, the forwards who carried it, and the guards who changed it.',p1:'Bill Russell',p2:'Magic Johnson',c1:'Phil Jackson'},
  bs_legends:{b:'A century and a half of the game \u2014 the hitters, the arms and the Negro Leagues greats.',p1:'Willie Mays',p2:'Satchel Paige',c1:'Casey Stengel'},
@@ -2785,7 +2793,7 @@ function openVault(id){
  /* Was sports-only, so the five music Legends decks fell through to the artist branch
     and advertised songs, albums, lore, deep cuts and B-sides. A name-the-artist deck has
     none of those -- it is a list of acts. Same template, different card labels. */
- var MUSIC_LEG={musiclegends:1,poplegends:1,countrylegends:1,rocklegends:1,hiphoplegends:1,onehitwonders:1,popgold:1,y2kpop:1,classicpop:1,newpop:1,countrygold:1,newboots:1,honkytonk:1};
+ var MUSIC_LEG={musiclegends:1,poplegends:1,countrylegends:1,rocklegends:1,hiphoplegends:1,onehitwonders:1,popgold:1,y2kpop:1,classicpop:1,newpop:1,countrygold:1,newboots:1,honkytonk:1,grunge90s:1,poppunk:1,hairbands:1};
  var isLeg=((v.edition==='sports' && !v.sp) || !!MUSIC_LEG[v.id]);
  var lg=LEGDATA[v.id]||LEGDEF;
  var fam=FAMDATA[v.id]||FAMDEF;
@@ -2831,12 +2839,12 @@ function openVault(id){
       vaults keep the uniform Solo Artist / Band / Deep Cut row. Guarded, so every
       existing vault renders byte-identical. */
    catsHTML = lg.cats
-     ? '<div class="v5cats">'+lg.cats.map(function(c){
+     ? (!lg.cats.length ? '' : '<div class="v5cats">'+lg.cats.map(function(c){
          var ic = /solo|artist|\bMC\b/i.test(c) ? IC_MIC
                 : /crew|band|group/i.test(c)     ? IC_BAND
                 : /deep/i.test(c)                ? IC_DEEP
                 : IC_SONG;
-         return '<div class="v5cat">'+ic+'<span>'+c+'</span></div>';}).join('')+'</div>'
+         return '<div class="v5cat">'+ic+'<span>'+c+'</span></div>';}).join('')+'</div>')
      : MUSIC_LEG[v.id]
      ? '<div class="v5cats"><div class="v5cat">'+IC_MIC+'<span>Solo Artist</span></div>'
        +'<div class="v5cat">'+IC_BAND+'<span>Band</span></div>'
