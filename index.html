@@ -1677,7 +1677,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v479';
+var SFSBUILD='v480';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2769,6 +2769,15 @@ var LEGDATA={
  grunge90s:{b:'Flannel, feedback and the decade alternative took over \u2014 Seattle, the B-sides and everything MTV played at 2am.',l1:'',p1:'Smells Like Teen Spirit',l2:'',p2:'Man in the Box',l3:'',c1:'Jeremy',cats:[]},
  poppunk:{b:'Parking lot shows, eyeliner and three chords \u2014 the pop punk and emo years, start to finish.',l1:'',p1:'Dammit',l2:'',p2:'Welcome to the Black Parade',l3:'',c1:'Misery Business',cats:['90s','2000s']},
  hairbands:{b:'The Sunset Strip at full volume \u2014 spandex, power ballads and the loudest decade rock ever had.',l1:'',p1:'Livin\u2019 on a Prayer',l2:'',p2:'Every Rose Has Its Thorn',l3:'',c1:'Kickstart My Heart',cats:['80s','90s']},
+ /* Classic Rock row. Rose picked Gimme Shelter for classicrock and Paint It Black for
+    britishinvasion - both Rolling Stones, which repeats an act inside one row. Paint It
+    Black is the more essentially British-Invasion of the two and britishinvasion has the
+    shorter roster, so classicrock took Hotel California instead; the Eagles are on its
+    poster. All Along the Watchtower is Rose's pick and stays, though neither Hendrix nor
+    Dylan is printed on the Classic Rock poster. DECKS ARE EMPTY (soon:1). */
+ classicrock:{b:'The records that never left the rotation \u2014 stadium riffs, FM radio and the albums everybody owned.',l1:'',p1:'All Along the Watchtower',l2:'',p2:'Stairway to Heaven',l3:'',c1:'Hotel California',cats:['60s','70s','80s']},
+ britishinvasion:{b:'The year the UK took over American radio \u2014 Merseybeat, mod, and the bands that arrived by boat.',l1:'',p1:'I Want to Hold Your Hand',l2:'',p2:'My Generation',l3:'',c1:'Paint It Black',cats:[]},
+ yachtrock:{b:'Smooth seas and smoother production \u2014 the soft rock of the late 70s, with the sax solo turned all the way up.',l1:'',p1:'Sailing',l2:'',p2:'I Keep Forgettin\u2019',l3:'',c1:'Africa',cats:['70s','80s']},
  fo_legends:{b:'The people who built the game \u2014 from leather helmets to the modern quarterback. Backs, receivers, linemen, linebackers and the secondary.',p1:'Jim Brown',p2:'Jerry Rice',c1:'Vince Lombardi'},
  ba_legends:{b:'Every era of the game in one shuffle \u2014 the big men, the forwards who carried it, and the guards who changed it.',p1:'Bill Russell',p2:'Magic Johnson',c1:'Phil Jackson'},
  bs_legends:{b:'A century and a half of the game \u2014 the hitters, the arms and the Negro Leagues greats.',p1:'Willie Mays',p2:'Satchel Paige',c1:'Casey Stengel'},
@@ -2793,7 +2802,7 @@ function openVault(id){
  /* Was sports-only, so the five music Legends decks fell through to the artist branch
     and advertised songs, albums, lore, deep cuts and B-sides. A name-the-artist deck has
     none of those -- it is a list of acts. Same template, different card labels. */
- var MUSIC_LEG={musiclegends:1,poplegends:1,countrylegends:1,rocklegends:1,hiphoplegends:1,onehitwonders:1,popgold:1,y2kpop:1,classicpop:1,newpop:1,countrygold:1,newboots:1,honkytonk:1,grunge90s:1,poppunk:1,hairbands:1};
+ var MUSIC_LEG={musiclegends:1,poplegends:1,countrylegends:1,rocklegends:1,hiphoplegends:1,onehitwonders:1,popgold:1,y2kpop:1,classicpop:1,newpop:1,countrygold:1,newboots:1,honkytonk:1,grunge90s:1,poppunk:1,hairbands:1,classicrock:1,britishinvasion:1,yachtrock:1};
  var isLeg=((v.edition==='sports' && !v.sp) || !!MUSIC_LEG[v.id]);
  var lg=LEGDATA[v.id]||LEGDEF;
  var fam=FAMDATA[v.id]||FAMDEF;
