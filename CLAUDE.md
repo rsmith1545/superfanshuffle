@@ -43,6 +43,20 @@ into `_sfs-outbox\_sent\` → prints the new build tag. Refuses to make an empty
   should be treated as burned and revoked.)
 - The .bat window closing without output usually just means it FINISHED. Verify at the remote,
   not by asking the user what he saw.
+- **THE .BAT AND THE DIRECT-CLONE WORKFLOW CONFLICT. Know which one is in play.** Rose now edits,
+  commits and pushes from `C:\Users\rsmit\sfs-repo` directly, and Claude writes into that clone over
+  the bridge. `SFS-DEPLOY.bat` still does `reset --hard origin/main` + `clean -fd` on every run, so
+  **running the .bat destroys any uncommitted work sitting in the clone.** Treat the outbox path as
+  the stale one. Commit in the clone before anyone touches the .bat.
+- **Every git command run over the bridge leaves lock files that cannot be deleted.** `device_bash`
+  has no delete permission, so `git commit` ends with `warning: unable to unlink .git/HEAD.lock`
+  and `.git/objects/maintenance.lock`. They are harmless until the NEXT git command, which fails with
+  "File exists" — including Rose's own push. **Sweep them after every commit**: `mv` each to a new
+  name directly under `.git` (never under `.git/refs`). The permanent fix is granting delete
+  permission on the clone; offered three times, never answered.
+- Confirmed again Dec 2026: `git push` from a cloud session returns *"Cowork blocked this request:
+  only git clone, git fetch and plain downloads from GitHub work here, not git push"* + HTTP 403.
+  **Claude commits. Rose pushes.** Say so plainly at the end of a build instead of implying it shipped.
 
 **DEAD PATHS — do not use:**
 - `_deploy-v172\` — the old manual GitHub-web-upload folder. Superseded.
@@ -141,10 +155,24 @@ into `_sfs-outbox\_sent\` → prints the new build tag. Refuses to make an empty
   cards into music-decks.json and delete ` soon:1,` from that one VAULTS row. Nothing else changes.**
   NEVER drop the flag before the deck has cards: the tile would open an empty vault, which is worse
   than no tile at all.
-  LIVE today: `grunge90s`, `musiclegends` (306 std / 131 dlx), `countrylegends` (158 / 76).
-  Wired + waiting: classicpop, newpop, popgold, onehitwonders, countrygold, newboots, honkytonk,
-  hairbands, classicrock, britishinvasion, yachtrock.
-  Not created at all: `oldschoolhiphop` — it is the only id in GENRE_VAULTS with no poster.
+  LIVE today (Dec 18 2026): `grunge90s` (437 std / 215 dlx), `musiclegends` (358 / 246),
+  `rocklegends` (275 / 315), `countrylegends` (158 / 76), `poplegends` (105 / 128).
+  Still `soon:1` — 17 rows: jayz, wutang, hiphoplegends, poppunk, classicpop, newpop, y2kpop,
+  popgold, onehitwonders, countrygold, newboots, honkytonk, hairbands, classicrock,
+  britishinvasion, yachtrock, hiphop.
+  **`oldschoolhiphop` was a DANGLING ID and is gone (v482).** It appeared exactly once in the whole
+  file — in GENRE_VAULTS — with no VAULTS row, no deck and no poster, so the entire Hip-Hop row
+  rendered nothing and had done for weeks. Nothing errors when this happens; the row is just empty.
+  **Re-run the dangling-id check after editing GENRE_VAULTS or LEGENDS_ROW**: every id in those maps
+  must have a VAULTS row. Replaced by the new `hiphop` party vault (poster, card art, accent
+  `#C9A227`, sample cards, genre row — deck still to come).
+  Hip-Hop should get the same two-row shape as the other genres: row 1 party vaults (today just
+  `hiphop`, thin — candidates Old School Hip Hop, 90s Hip Hop, R&B), row 2 artists.
+  **Folk is NOT spent.** Rose: "not true - we only included a few folk songs." Rock Legends is a
+  name-the-ARTIST deck, so having Dylan and Simon & Garfunkel in it leaves their song catalogues
+  entirely untouched — nine canonical folk songs checked, zero in any catalogue. Folk alone is only
+  55–70 songs so it folds in; Indie is ~440 generous / 200–250 strict and Singer-Songwriter ~325–400,
+  which is why those two are the real candidates for the empty Folk/Jam/Indie row.
   **Poster source of truth:** `Crown Your Champion\2. Logos\0. Album  & Poster Art\1. Music\Poster Art\Party Vaults`
   (tiles, 1086×1448) with the in-game backgrounds in the `Card Art` folder beside it.
 - **Nav:** bottom tabs = **Play · Explore · My Vaults** (Play=home, default; active tab glows aqua). Editions =
@@ -224,6 +252,22 @@ into `_sfs-outbox\_sent\` → prints the new build tag. Refuses to make an empty
   hendrix, codyjohnson, laineywilson (newpopqueens is a collection with no dedicated poster → intentional
   text fallback). Similar-artist tiles on the report card also pull `art-<id>.jpg`, so any vault used as a
   cross-sell needs art too.
+- **ART IS TWO THINGS: THE FILE AND THE MAP ENTRY. Shipping one without the other is silent.**
+  This is the single most repeated bug in the project and it has now bitten four times.
+  - Poster: needs `art-<id>.jpg` **and** an `ART[id]` entry, or you get the text placeholder.
+  - Card art: needs `card-<id>.jpg` **and** a `CARDART[id]` entry. **`CARDART[v.id]` is the GATE** —
+    `openVault` reads `fan = CARDART[v.id] ? …fan… : ''` in the film branch, so with no entry the
+    vault's whole three-card sample fan does not render at all. Nothing errors. Nothing logs.
+  - Caught Pop Punk (Dec 17), then **eight Film & TV vaults at once (v486, Dec 18)**: gr_actors,
+    gr_movieactors, gr_tvactors, gr_movies, gr_tv, tv_drama, tv_action, tv_crime all had finished,
+    correctly-sized card art **committed in the repo** and no entry. Rose found it by eye.
+  - **The check is both directions.** "Every CARDART entry has its file" passes while eight files
+    sit unused. Run it the other way too: every `card-*.jpg` in the repo should have an entry.
+  - `CARDART[id].o` is an ACCENT colour, not the average of the art, and `ARTCOLOR[id]` OVERRIDES it
+    (see `artistColor()`), so on any vault with an ARTCOLOR row the `o` value is inert — set it to the
+    same accent so the two cannot disagree. `l:1` means light art / dark type; omit it for dark art.
+  - `CARDART` lives in **index.html only**. `play.html` does not read it, so this is a vault-sheet
+    bug class, never a gameplay one.
 
 ### CARD GRADING — the rules Rose has had to restate more than once (Dec 15 2026)
 
@@ -276,6 +320,21 @@ quoted.
   same building. That ratio found Doctor's Office. The same test found Computer: 17 desk jobs in the
   vault and not one computer, while Typewriter, Card Catalog, Dewey Decimal and Abacus were all in.
 
+- **SCOPE IS A RULING, NOT A SUGGESTION — and it survives the next category.** `fam_sportswords` is
+  deliberately about **games kids play**, not the sport as a subject. Rose: "we wanted to mkae this
+  about games that kids play. not about the sports totality," then narrower still: "some are gmes but
+  not really sports. they are playground activities." The surviving test is **"is it a form of a
+  sport"** — which keeps Little League, Wiffle Ball and Street Hockey and drops Tag, Hopscotch and
+  the rest of the playground. A gap analysis that tests 127 candidates and finds 125 "missing" has
+  usually found the scope line, not a hole. 74 proposed adds became 66 because Cannonball, Belly
+  Flop, Doggy Paddle and Deep End were "cheap" (Rose's word) — they are to swimming exactly what Tag
+  is to sports, and they were proposed two categories after she set the rule.
+- Real gaps that DID survive the test, still unapplied: the whole backyard/lawn family is absent
+  (12 of 13 — only Badminton is in); **Bowling exists as a sport NAME with zero vocabulary and no
+  BOWLING category**; ARCHERY has one card (Quiver, the obscure one); Uneven Bars missing while
+  Parallel Bars is in. Cleanup candidates offered and undecided, all failing the generic-half rule:
+  Ball, Shot, Center, Forward, Cross, Cap.
+
 ### ALCOHOL — artwork and cards (Dec 17 2026)
 
 - **No alcohol in poster or card artwork.** Rose removed it by hand once already — "we went through
@@ -321,6 +380,87 @@ quoted.
   move the rating.** Rose: "dave matthews has a song called Rye Whiskey, plenty of songs named after
   alcochol - what then."
 
+### THE SAMPLE FAN — the three cards above every vault sheet (Dec 17–18 2026)
+
+The fan is the vault's promise. Whatever those three cards say, a buyer expects to find in the deck.
+Before this pass most of them were lying.
+
+- **No placeholders. Ever.** The artist branch was dealing `d.song` / `d.album` / `v.name.split(' ').pop()`
+  to any vault without its own data — so Pop Gold's middle sample card literally read **"Gold"**, and
+  fourteen empty party vaults advertised a Songs / Albums / Lore / Deep Cuts row on decks holding zero
+  albums and zero lore. `grunge90s` is LIVE and showed the same false row. Fixed v467–v480.
+- **Three maps drive it, one per edition family.** `LEGDATA` (music, keyed by vault id — `l1/p1`,
+  `l2/p2`, `l3/c1`, `b` blurb, optional `cats[]`), `FAMDATA` (family), **`FILMSAMP`** (Film & TV, added
+  v486 — `l1/p1`, `l2/p2`, `l3/p3`). `MUSIC_LEG` decides which music vaults get the Legends template
+  at all. A vault with no row falls back to the generic fan, which is why the generic fan must never
+  be good enough to leave in place.
+- **Every sample name must be IN ITS OWN DECK, in the band claimed.** Verify before shipping, not
+  after. Where the deck is still empty (`soon:1`), the three names become a **build obligation** —
+  they must be in that deck the day it is written. This is recorded against every such LEGDATA row.
+- **ONE ACT PER CARD ACROSS A ROW.** Rose: "Let's try not to use the same artist on the cards at top.
+  For example only use MJ on one Vault beyoncé Madonna etc." Checked across all 28 fans — no repeats.
+- **The biggest song, not the clever one.** Rose: "I would just put the biggest song by each artist."
+  And on a near-miss: "hero is not a good choice... pretty generic and a bunch of people have sang a
+  song with a similar word" → Vision of Love. A title that collides with three other artists' titles
+  fails even if the artist is right.
+- **Artist cards and song cards are DIFFERENT CURRENCIES.** Rose: "You don't have to avoid those."
+  Dolly Parton being a card in Country Legends does not block *Jolene* in Country Gold — Legends is
+  name-the-ARTIST, the genre vaults are name-the-SONG. Freeing that rule is what got Jolene on the row.
+- **Labels: blank unless the chip is doing work.** Where the name IS the card (every genre vault,
+  every Film & TV title deck) `l1/l2/l3` are empty strings and the axis — decades, usually — goes in
+  the `cats[]` row underneath. Chips stay only where they describe a real split in the deck:
+  Solo Artist / Band / Deep Cut on the five name-the-artist Legends, MC / Crew / Deep Cut on Hip Hop
+  Legends, and **Movie / TV / Deep Cut on `gr_actors`** — the only deck holding both, which is the
+  whole thing separating it from gr_movieactors and gr_tvactors.
+  `cats:[]` (empty array) renders NO row — used where the chip would restate the vault name
+  (grunge90s, britishinvasion). `cats` absent = the default Solo/Band/Deep Cut row.
+- **Rose does not want a decade printed on the card itself** — "I wouldn't put the decade on the cards
+  just the songs." The decade belongs in the cats row or nowhere.
+- **Film & TV ladders by DIFFICULTY**, because those vaults show the four-tier Easy–Expert picker
+  directly below the fan. One real card from each of the Easy / Medium / Hard bands. The generic film
+  fan printed `v.name` as card 1, so Actors Greatest of All Time advertised *"Actors Greatest of All
+  Time"* on its own sheet — that is what FILMSAMP replaced.
+- **The fan must FIT, and the fix is a group scale (v466).** The fan is a fixed ~351px (124px cards at
+  `translateX(±108px)`); the sheet is `viewport−32` capped at 390. At 320px it ran 15px off-screen.
+  `.vkfan{transform-origin:top center}` + scale .90/.82/.72 at 420/380/340px. Verified 0px off-screen
+  from 320 to 560 with card names still on one line. **Do NOT "fix" this by shrinking `.vksamp` or
+  cutting the translate — that rewraps the names.** The comment in index.html says the same thing.
+- Rose's screenshots were measured before acting: the sheet spans x=45–1034 of 1080, 45px left and
+  46px right. It was never off-centre. The bug was clipping, not centring. **Measure the screenshot.**
+
+### ARTWORK SPECS + THE TILE TEST (Dec 2026)
+
+- **Posters `art-<id>.jpg` at 900×1200.** Source of truth is the `Party Vaults` folder (tiles 1086×1448)
+  with in-game backgrounds in the `Card Art` folder beside it.
+- **Card art `card-<id>.jpg` at 1920×810** (2.37:1). Pipeline: stage from device → centre-crop to the
+  target aspect → LANCZOS resize → JPEG q88 optimize → commit with `force: true`.
+- **House pattern for card art** (every one that works follows it): stage POV looking out at the crowd;
+  **top half near-black and empty, because that is the text zone**; gear at the extreme left/right
+  edges; one bright horizontal band low; silhouettes only; no text anywhere in the image.
+- **THE TILE TEST — render it at 200 / 130 / 96px wide and read it.** Three posters failed this in one
+  week and **all three failed on TONAL SEPARATION, not design**: Grateful Dead (tie-dye fill on a busy
+  scene), New Pop (flat white on a dot grid), Y2K Pop (blue-grey chrome on purple lighting). A poster
+  that is beautiful at full size and mud at 96px is a failed poster.
+- **Zoom on the real file before describing it.** Three separate wrong calls this month came from
+  reading a crop montage at a glance — two alcohol findings (see above) and "the new New Pop board is
+  cleaner solid type," which was backwards: the OLD board was solid vinyl letters, the new one builds
+  every letter from individual bulbs. Rose: "lets its dotted in like on a LED board."
+
+### DECK JSON — serialization and the data contract
+
+- **Round-trip the serializer or the diff is unreadable.** Verified byte-identical:
+  `music-decks.json` → `json.dumps(d, indent=1, ensure_ascii=False)`;
+  `family-decks.json` → `separators=(',',':'), ensure_ascii=False`.
+  All deck files: literal UTF-8 (no `\u` escapes), no trailing newline. `indent=1` alone is NOT the
+  same as the pair above — it moved music-decks.json by 1,790 bytes.
+- **Curly apostrophes are load-bearing.** `Livin’ on a Prayer`, `Choosin’ Texas`, `I Keep Forgettin’`.
+  A straight apostrophe is a different string and will not match the deck.
+- `DECKFILE` (the cache-busting version map) exists in **BOTH index.html and play.html** — bump both
+  or the two disagree. play.html also carries its own `SFSBUILD`, currently out of sync at v458;
+  pre-existing, harmless, worth fixing when play.html is next touched.
+- Film/family/sports decks are plain string arrays; artist decks carry `stdAlbums`, which is the test
+  `diffCuts()` uses to pick its tier maths. Keep `HASTIERS` and that test in step.
+
 ### HOW A TIER IS ACTUALLY STORED (there is no tier field)
 
 - A tier is a RANGE OF POSITIONS in the `standard` array. `play.html cardDiff()` reads the card's INDEX.
@@ -341,6 +481,19 @@ quoted.
   and a claim about the deck data model were both made this session from snapshots that had moved on.
 - **The default pull is toward symmetry.** Thirds, balanced categories, "cut ten and add six." Whenever
   a tidy number appears in a recommendation, that is the tell — check it against the rules above.
+- **CLASSIFY FROM THE FILE, NOT FROM THE CATEGORY NAME.** Every wrong call this month shares one
+  shape: the genre or the label implied an answer, and the answer was then defended with reasoning
+  invented afterwards. Yacht rock → whisky. Honky tonk → back bar. Rock Legends → folk is spent.
+  Open the file. Count the thing. Then say it.
+- **Verification habits that actually caught bugs.** Chromium + Playwright are preinstalled; serve a
+  copy of the repo with `python3 -m http.server` and drive `openVault(id)` directly. Two gotchas:
+  the **Quick Start overlay covers the whole page** and must be dismissed (click Skip) before any
+  screenshot is meaningful, and the sheet needs **~4000ms** to settle (`in flipped fanpop shuffled`) —
+  2600ms catches it mid-animation. **Google Fonts is blocked by the egress proxy (403)**, so renders
+  use fallback type; geometry is still valid, typography is not. Background servers do not survive
+  between tool calls — relaunch with `nohup` each time.
+- **Re-stage before comparing.** A stale staged copy of `art-newpop.jpg` showed the OLD poster and
+  nearly produced a wrong verdict on a file Rose had already replaced.
 
 ### RECORD tile MASTER TEMPLATE (APPROVED July 19 2026) — Logos/Icons/Record/template/
 - **DO NOT recreate record tiles with Gemini/image gen.** Fully scripted:
@@ -499,3 +652,60 @@ quoted.
 
 ### UX preference — IMMERSIVE PREFERENCE (Aug 2026)
 - Rose wants **immersive / true full-screen for EVERYTHING** (edge-to-edge behind the status bar). SFS is already configured for this: both index.html + play.html have viewport-fit=cover + apple-mobile-web-app-status-bar-style=black-translucent + mobile-web-app-capable; manifest display:fullscreen (display_override [fullscreen,standalone]). This ONLY manifests in the INSTALLED PWA (Android hides the status bar; iOS floats it translucent). In a browser TAB the browser's own bar always shows — not fixable in code. Full-screen surfaces must fill top:0 with content padded by max(env(safe-area-inset-top),Npx).
+
+
+------------------------------------------------------------
+## Session log — Dec 17–18 2026 (SFS: sample cards, Hip Hop, Film & TV art gate)
+------------------------------------------------------------
+**v466 → v486. All committed in `C:\Users\rsmit\sfs-repo`; Rose pushed through v485, v486 outstanding
+at time of writing (`a232371`).**
+
+- **v466** — vault-sheet fan fit. Group `transform:scale` on `.vkfan` at 420/380/340px. The reported
+  symptom was "not centered"; measurement showed it was centred and clipping. 0px off-screen 320–560.
+- **v467–v480** — **real sample cards for all 19 party vaults + the five Legends.** Every empty vault
+  had been showing placeholders ("Gold" on Pop Gold). Includes: Legends label/name swaps fixed on four
+  of five; "Bruce Springsteen and the E Street Band" added as its own card alongside the solo card in
+  both rocklegends and musiclegends (Rose: "It can have both cards. The whole game is the honor
+  system"); the `cats[]` mechanism and empty-label support added so a vault can state its own axis.
+- **v481** new Grateful Dead poster · **v483** New Pop LED lineup board · **v484** Y2K Pop brighter title.
+  All three replaced posters that failed the tile test on tonal separation.
+- **v482** — **new `hiphop` party vault**, replacing the dangling `oldschoolhiphop` id that had been
+  rendering an empty Hip-Hop row. **v485** — its card art + CARDART entry.
+- **v486** — **eight Film & TV vaults had card art in the repo and no CARDART entry**, so none of them
+  rendered a sample fan. Added the gates plus `FILMSAMP`, naming a real card from each Easy/Medium/Hard
+  band: gr_actors (Tom Hanks / Jean Smart / Andre Braugher), gr_movieactors (Marlon Brando / Dustin
+  Hoffman / Max von Sydow), gr_tvactors (James Gandolfini / Rhea Seehorn / Norman Reedus), gr_movies
+  (Shawshank / Parasite / Mystic River), gr_tv (Breaking Bad / The Good Place / Cheers), tv_drama
+  (The Sopranos / Mare of Easttown / Slow Horses), tv_action (Buffy / Firefly / Banshee), tv_crime
+  (Columbo / Mindhunter / Southland). All verified in-deck, in band, no repeats.
+- **CLAUDE.md** — ALCOHOL section written, then rewritten after both of its findings were overturned.
+
+### Infrastructure proved out this session
+- **Google Drive connector works end-to-end.** A file created in `_sfs-outbox` appeared on the PC in
+  under 10 seconds. **`disableConversionToGoogleType: true` is MANDATORY** — without it .txt/.html/.json
+  become Google Docs and sync down as useless pointers. Note `Crown Your Champion` lives under
+  **"My Computer"** (`folderProperties.syncedComputer`), i.e. Drive-for-Desktop folder backup, not My Drive.
+- **`PHONE-PUSH.ps1` / `.cmd` built, UNTESTED.** Raw `TcpListener` on :8099 (no admin, no URL ACL),
+  12-char token in `.push-token`, mobile page with Push and Commit+Push. Uses `git add -u` so it
+  structurally cannot pick up the repo's 63 untracked junk files. All three files are in `.gitignore`
+  (`558220a`) so the LAN secret never reaches the public repo. Must run **as Rose, in her logged-in
+  session** — Credential Manager is per-user, so Startup shortcut or Task Scheduler "run only when
+  logged on", never a service. Needs a Windows Firewall allow for PowerShell on first run.
+- **`git add .` is still banned** — 63 untracked junk files in the clone. Always add explicitly.
+
+### OPEN — carried forward
+- **Push `a232371` (v486).**
+- **Delete permission on `sfs-repo`** — would end the lock-file sweeping. Offered three times.
+- **Family Excel** — Rose: "i'm going to give you the final excel to use for family so no need to write
+  in now." Until it lands, **all St Patrick's work exists only in chat**: category renames (DRINK→THE
+  PUB, OLD COUNTRY→COUNTRYSIDE + GEOGRAPHY, ACTOR+TV+MUSIC+WRITERS→SCREEN), 14 new cards incl. Michael
+  Collins / Waterford Crystal / Irish Linen / Irish Tweed / Samhain, Orange cut from SYMBOLS, Green
+  River → Chicago River (Green), the deliberate Limerick duplicate (WRITERS + GEOGRAPHY), and the
+  missing `"cuts":[60,114]` key — without which thirds mis-tier 28 of 145 cards (19%).
+- **The 66-card `fam_sportswords` xlsx** is delivered but not applied to family-decks.json.
+- **28 alphabetical vaults are in HASTIERS** — real bug, deals the first third of the alphabet as Easy.
+- **`"I Keep Forgettin'"` is sitting in the `bowie` deck.** It is Michael McDonald's song; Bowie never
+  recorded it. Flagged, not fixed.
+- **Hip Hop Legends poster** now looks dated beside the new Hip Hop one. Hip-Hop row 1 is one tile.
+- **Jimi Hendrix naming** — "The Jimi Hendrix Experience" vs "Jimi Hendrix" in the Rock deck, undecided.
+- Willis Tower duplicated in `fam_geography`; `fam_stpatrick` still has no `cuts` key.
