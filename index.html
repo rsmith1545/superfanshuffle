@@ -1736,7 +1736,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v488';
+var SFSBUILD='v489';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2639,7 +2639,7 @@ var FAMDATA={
  fam_stpatrick:{b:'One shuffle. Green beads, a pot of gold and a leprechaun trap. Corned beef and cabbage, a pint and a pub crawl. Plus the real Ireland \u2014 the Cliffs of Moher, Riverdance, U2 and the writers.',c:['The Parade','Luck & Gold','The Table','Ireland'],s:'Everything the 17th puts on the table.',d:'Hurling, the Book of Kells and the names behind the country.'},
  fam_spring:{b:'One shuffle. The egg hunt and the basket, the chick and the lamb, the first warm day. Easter Sunday, Passover, spring cleaning and the last stretch of the school year.',c:['The Egg Hunt','New Animals','The Garden','Big Days'],s:'The season everybody steps outside for.',d:'The Egg Roll, the vinegar smell, the wire dipper.'},
  fam_thanksgiving:{b:'One shuffle. The bird, the wishbone and the pop-up timer. Stuffing, gravy, green bean casserole and three kinds of pie. Plus the parade, the nap, the leftovers and who is hosting this year.',c:['The Bird','The Sides','The Day','After'],s:'The dinner everybody sits down to.',d:'Succotash, the relish tray and politics at the table.'},
- kidstoybox:{b:"One shuffle. The toys in the box \u2014 building, crafts, dress-up, wheels and wind-ups \u2014 plus the playground, the schoolyard, and every game kids play with no toy at all.",c:["Toys","Playground","Games","Make Believe"],s:"Toys every kid knows on sight.",d:"The playground, party and card games kids actually play."},
+ kidstoybox:{b:"One shuffle. The toys in the box \u2014 building, crafts, dress-up, wheels and wind-ups \u2014 plus the playground, the schoolyard, and every game kids play with no toy at all.",c:["Toys","Playground","Games","Pretend Play"],s:"Toys every kid knows on sight.",d:"The playground, party and card games kids actually play."},
  summerbeach:{b:"One shuffle. The beach bag, the water, the boardwalk and everything living in the surf \u2014 plus summer food, backyard nights, camping and the whole feeling of a school holiday.",c:["Beach","Water","Boardwalk","Summer Food"],s:"Everything you pack for the beach.",d:"The boardwalk food, the sea life and the rest of summer."},
  fam_halloween:{b:"One shuffle. Costumes and candy, pumpkins and haunted houses, the monsters, the ghosts and the yard display \u2014 plus the whole fall season around it. Spooky, never scary.",c:["Costumes","Candy","Monsters","Haunted"],s:"The spooky stuff everyone knows.",d:"The deeper monsters, the crypt and the costume shop."},
  fam_holiday:{b:"One shuffle. The tree, the presents, the snow and the big meal \u2014 plus the baking, the carols, the nativity, the other winter holidays, and everything the season drags out of the attic.",c:["The Tree","Presents","Treats","Snow"],s:"The holiday things everyone knows.",d:"The old-world baking, the nativity and deep winter."}
@@ -2790,7 +2790,7 @@ var HASDLX={"tv_action":1,"tv_crime":1,"tv_sitcom":1,"tv_drama":1,"tv_growingup"
    these files and play.html fetches them anyway, so it is usually a cache hit. Silent on
    every failure: a vault keeps whatever the hardcoded map said. */
 var DECKFILE={filmtv:'film-decks.json?v=238', music:'music-decks.json?v=7',
-              sports:'sports-decks.json?v=10', family:'family-decks.json?v=20'};
+              sports:'sports-decks.json?v=10', family:'family-decks.json?v=21'};
 var _dlxSynced={};
 function syncHasDlx(ed){
   if(!ed || _dlxSynced[ed]) return;
