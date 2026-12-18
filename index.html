@@ -655,6 +655,46 @@ body.view-vaults .hdrTag{display:none}
 .v5opt.sel{border-color:var(--artist);background:rgba(var(--tint),.12);box-shadow:0 0 12px var(--artist-glow)}
 .v5opt.sel b{color:#fff}
 .v5opt.sel:after{content:'✓';position:absolute;top:8px;right:9px;width:16px;height:16px;border-radius:50%;background:var(--artist);color:#12002a;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* ONE-LINE DIFFICULTY BUTTONS (v487).
+   The tier word and its parenthetical were ALWAYS in the same <b> - they were WRAPPING,
+   not stacked by design. 20px of every row was reserved as a lane for the check badge
+   (see .v5opt b above), which left the label about 97px at 390px wide while all four
+   labels need 103-111px. So every button ran to two lines at every width from 320 to 430.
+   Putting the badge INLINE at the end of the flex row gives that lane back and the
+   labels fit on one line. Measured on gr_actors at 390px: button 57px -> 32px, the 2x2
+   grid 122px -> 71px, the drawer 163px -> 112px, on a sheet that is 659px tall. 51px
+   back on a screen Rose reports as nearly full.
+   No markup change: making <b> a flex container turns the bare tier word into an
+   anonymous flex item, so t4Buttons() is untouched. That also keeps the word clear of
+   .v5opt span{font-size:10.5px}, which would have shrunk a real <span> wrapper.
+   THE TWO BREAKPOINTS ARE MEASURED, NOT ROUND NUMBERS:
+     under 360px nothing fits on one line unless the ramp goes, and the ramp is the
+       colour-blind-safe channel and the thing that fixes reading order in a 2x2 grid -
+       so narrow phones keep the old two-line layout, unchanged;
+     360-380px fits only without the badge. Selection is still carried by the border,
+       the glow, the background tint and the HARD line under PLAY - four channels to
+       the badge's one. 360 matters: it is the common Android width.
+   Do NOT "simplify" this by dropping the media queries - at 360px the labels clip. */
+@media (min-width:360px){
+  .v5opt{padding:8px 8px}
+  .v5opt b{display:flex;align-items:center;white-space:nowrap;min-width:0;padding-right:0;margin-bottom:0}
+  .v5opt .v5ramp{margin-right:3px;flex:0 0 auto}
+  .v5opt .v5dc{margin-left:3px;font-size:.72em}
+  /* kills the absolutely-positioned badge. .sel is needed to match the specificity of
+     .v5opt.sel:after above, or display:none loses to it. */
+  .v5opt.sel:after{display:none}
+}
+@media (min-width:381px){
+  /* The gap before the badge has to live on the TEXT, not on the badge: padding on the
+     pseudo is painted with its background, so padding-left just made the orange circle
+     wider and the tick still touched 'Diehard Fan'. */
+  .v5opt .v5dc{padding-right:7px}
+  .v5opt b:after{content:'\2713';margin-left:auto;flex:0 0 auto;
+    width:12px;height:12px;border-radius:50%;background:var(--artist);color:#12002a;
+    font-size:8px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    visibility:hidden}
+  .v5opt.sel b:after{visibility:visible}
+}
 .v5note{text-align:center;font-size:10.5px;color:var(--dim);margin:9px 0 2px}
 </style>
 <style id="splashcss">
@@ -1683,7 +1723,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v486';
+var SFSBUILD='v487';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
