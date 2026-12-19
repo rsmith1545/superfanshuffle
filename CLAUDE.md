@@ -166,8 +166,36 @@ into `_sfs-outbox\_sent\` → prints the new build tag. Refuses to make an empty
   **Re-run the dangling-id check after editing GENRE_VAULTS or LEGENDS_ROW**: every id in those maps
   must have a VAULTS row. Replaced by the new `hiphop` party vault (poster, card art, accent
   `#C9A227`, sample cards, genre row — deck still to come).
-  Hip-Hop should get the same two-row shape as the other genres: row 1 party vaults (today just
-  `hiphop`, thin — candidates Old School Hip Hop, 90s Hip Hop, R&B), row 2 artists.
+  **HIP-HOP SPLITS BY AUDIENCE, NOT BY SOUND (decided Dec 18 2026).** Row 1 held one tile and
+  looked lonely. Several fixes were talked through and rejected, and the reasoning is worth keeping
+  because each one will come back otherwise:
+    - *Move Beyonce and Rihanna out of Pop.* NO, and never. Rose: "they belong in pop and when you
+      lead with a hip Hop artist or them it sends the wrong message." The first tile in a row is what
+      the row MEANS.
+    - *Slice by era, the way Pop and Country are.* Rejected on the music: Classic Pop / Y2K Pop / New
+      Pop genuinely sound like three different games, and hip-hop is far more continuous. Rose: "Pop
+      and country changed their style to necessitate different vaults. Hip hop not as drastically."
+    - *East Coast vs West Coast.* Good theme, dead as a product - Rose: "why would someone want to
+      buy only east coast or west lol." Survives only as ONE vault holding both, where the rivalry is
+      the purchase.
+    - *Gangsta Rap.* The name that actually sells, and the one piece of copy SFS writes itself. The
+      CARDS were never the issue - song titles are exempt (see ALCOHOL) and the catalogue is already
+      spicier. The vault NAME is what sits on a shelf beside 1st Grade.
+    - *Label vaults - Bad Boy, Death Row, Motown, Stax.* Rejected outright. An artist's name
+      identifies a SUBJECT; a label's name identifies a BUSINESS, and its trademark is in this exact
+      market. "Eminem Trivia" reads as about him; "Bad Boy Trivia" reads as from them. Bad Boy also
+      collides with the 74-card biggie vault, which holds most of its canon.
+  **THE ANSWER: two vaults, GOLDEN AGE and HIP HOP NOW.** Era after all, but on the audience
+  argument rather than the sound one - the people who bought Ready to Die are a generation older than
+  the Drake and Kendrick room. Tiers do not fix this, because a buyer picks a vault by its TITLE and
+  never sees a tier. One tile called Hip Hop makes a 25-year-old assume it is their parents' and a
+  48-year-old assume it is Drake. The overlap is only the monuments - Juicy, California Love, Lose
+  Yourself, Alright - and a deck lives past its first twenty cards.
+  OPEN: what happens to the existing `hiphop` vault. Its poster is explicitly the all-eras one
+  (it lists Eminem, Jay-Z, Biggie, Wu-Tang, Drake, Nas, Kanye, Dr. Dre) and its sample cards are one
+  per era by design - Big Poppa 1994, Lose Yourself 2002, Hotline Bling 2015. It either becomes the
+  umbrella above the two, making a three-tile row like Country and Alt & Grunge, or the two replace
+  it, in which case the poster and card art are already built and want re-lettering.
   **Folk is NOT spent.** Rose: "not true - we only included a few folk songs." Rock Legends is a
   name-the-ARTIST deck, so having Dylan and Simon & Garfunkel in it leaves their song catalogues
   entirely untouched — nine canonical folk songs checked, zero in any catalogue. Folk alone is only
