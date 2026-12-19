@@ -1736,7 +1736,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v495';
+var SFSBUILD='v496';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2326,11 +2326,16 @@ function renderBrandBar(v){
       cannot fit 360px at the in-page size, and flex-end made the overflow unreachable
       rather than scrollable, so Music sat under the logo with no way to reach it. */
    var order=[{id:'music',label:'Music',acc:'#3EDBFF'},{id:'filmtv',label:'Screen',acc:'#F2C14E'},{id:'sports',label:'Sports',acc:'#FF8A2A'},{id:'family',label:'Family',acc:'#7ED957'}];
-   /* NO count badge in the sticky bar. Four labelled pills WITH counts measure 320px
+   /* sfs-lit.png, not sfs-neon-mobile-lit.webp: the mobile one is the lockup ON a
+      purple curtain, and mix-blend-mode:screen cannot hide a backdrop that is not
+      black - it showed as a lit rectangle behind the logo. sfs-lit.png is the same
+      lockup on pure black (median luminance 2), so screen blends it away entirely.
+      It is also already preloaded for the splash, so this costs no extra request.
+      NO count badge in the sticky bar. Four labelled pills WITH counts measure 320px
       and only 231 are free beside the logo at 320px wide, so something had to go;
       the counts are on the in-page pill row this bar jumps you back to. */
    var pills=order.map(function(e){var c=owned.filter(function(x){return (x.edition||'music')===e.id;}).length; return '<button class="mvpill nocount" style="--pa:'+e.acc+'" aria-label="'+e.label+', '+c+' vaults" onclick="mvJump(\''+e.id+'\')">'+e.label+'</button>';}).join('');
-   bb.innerHTML='<button class="mini-brand" onclick="setView(\'play\');window.scrollTo(0,0)" aria-label="Home"><img src="sfs-neon-mobile-lit.webp?v='+SFSBUILD+'" alt=""></button><div class="bbsec">'+pills+'</div>';
+   bb.innerHTML='<button class="mini-brand" onclick="setView(\'play\');window.scrollTo(0,0)" aria-label="Home"><img src="sfs-lit.png?v=1" alt=""></button><div class="bbsec">'+pills+'</div>';
  } else if(v==='browse'){
    bb.innerHTML='<div class="mini-tabs" id="miniTabs"></div>'; renderMiniTabs();
  } else {
