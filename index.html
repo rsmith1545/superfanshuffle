@@ -1736,7 +1736,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v492';
+var SFSBUILD='v493';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an
@@ -2247,7 +2247,7 @@ function setHeaderForView(v){
  var h0=document.getElementById('hdr0'), h1=document.getElementById('hdr1');
  if(v==='vaults'){
    if(edt) edt.style.display='none';
-   if(h0){ h0.style.backgroundImage="url('myvaults-header.jpg?v=2')"; h0.style.backgroundPosition='center'; h0.style.opacity='1'; }
+   if(h0){ h0.style.backgroundImage="url('myvaults-header.jpg?v=3')"; h0.style.backgroundPosition='center'; h0.style.opacity='1'; }
    if(h1) h1.style.opacity='0';
    if(l0) l0.style.opacity='0'; if(l1) l1.style.opacity='0';
    if(scrim) scrim.style.opacity='0'; _hb=0;
