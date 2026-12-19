@@ -1429,7 +1429,7 @@ var VAULTS=[
     entry, no deck and no art. The row rendered nothing. This poster is not old school
     either (Drake, Kanye), so the dangling id is replaced rather than reused.
     soon:1 until hiphop lands in music-decks.json. */
- {id:'hiphop', name:"Hip Hop", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#2a1142','#e0b63a'], dark:1, soon:1},
+ {id:'hiphop', name:"Hip Hop Gold", edition:'music', cat:'Party', bk:null, badge:'prem', c:['#2a1142','#e0b63a'], dark:1, soon:1},
  /* --- Sports edition: one LIVE free seed + generic placeholders --- */
  /* --- Film & TV edition: five rows - Greatest, Movies & TV, Movies, TV, Stage ---
     cat is the only thing that decides which row a vault lands on, which is the whole
@@ -1736,7 +1736,7 @@ function eraOf(v){ return ERA[v.id]||'neon'; }
    nothing else needs touching: it cache-busts card-*.jpg and art-*.jpg, and it renders
    the buildtag in the corner. It sat at v258 for 22 releases because it was one of three
    separate hardcoded tokens - the tag showed v258, the card plates served v258 bytes. */
-var SFSBUILD='v489';
+var SFSBUILD='v490';
 /* SINGLE SOURCE OF TRUTH for the unlock price. It was hardcoded in four places across
    two files, so changing it by hand meant the shelf and the paywall could disagree.
    play.html carries its own copy of this line - keep the two in step. Must match an

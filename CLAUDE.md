@@ -191,7 +191,20 @@ into `_sfs-outbox\_sent\` → prints the new build tag. Refuses to make an empty
   never sees a tier. One tile called Hip Hop makes a 25-year-old assume it is their parents' and a
   48-year-old assume it is Drake. The overlap is only the monuments - Juicy, California Love, Lose
   Yourself, Alright - and a deck lives past its first twenty cards.
-  OPEN: what happens to the existing `hiphop` vault. Its poster is explicitly the all-eras one
+  **RESOLVED Dec 19 2026: the existing `hiphop` vault becomes HIP HOP GOLD, same poster.** That
+  makes the row Hip Hop Gold / Classic Hip Hop / Hip Hop Now - the Country shape exactly (Country
+  Gold / Honky Tonk / New Boots), with Gold doing what it does everywhere else: the greats across
+  all eras, above the two era vaults. Classic Hip Hop is '80s-'90s-'00s and Hip Hop Now is 2010s and
+  beyond, so nothing is homeless and the two posters already state their own boundaries.
+  THE ID STAYS `hiphop`. Renaming it to `hiphopgold` would mean renaming art-hiphop.jpg and
+  card-hiphop.jpg and editing five maps for no gain; ids already diverge from names elsewhere
+  (`grunge90s` is "90s Alternative & Grunge", `ate` is "The Airborne Toxic Event").
+  Its LEGDATA row needs no change: the blurb already says "four decades of hip hop on shuffle" and
+  the three sample cards are deliberately one per era - Big Poppa 1994, Lose Yourself 2002, Hotline
+  Bling 2015 - which is exactly what a Gold vault should show.
+  WATCH: the poster lockup reads "HIP HOP", not "HIP HOP GOLD". That is the governance workbook's
+  "Name Matches Poster?" column doing its job - Rose chose to keep the art as is.
+  The old note, for the record: what happens to the existing `hiphop` vault. Its poster is explicitly the all-eras one
   (it lists Eminem, Jay-Z, Biggie, Wu-Tang, Drake, Nas, Kanye, Dr. Dre) and its sample cards are one
   per era by design - Big Poppa 1994, Lose Yourself 2002, Hotline Bling 2015. It either becomes the
   umbrella above the two, making a three-tile row like Country and Alt & Grunge, or the two replace
