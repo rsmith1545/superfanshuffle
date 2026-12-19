@@ -202,8 +202,13 @@ into `_sfs-outbox\_sent\` → prints the new build tag. Refuses to make an empty
   Its LEGDATA row needs no change: the blurb already says "four decades of hip hop on shuffle" and
   the three sample cards are deliberately one per era - Big Poppa 1994, Lose Yourself 2002, Hotline
   Bling 2015 - which is exactly what a Gold vault should show.
-  WATCH: the poster lockup reads "HIP HOP", not "HIP HOP GOLD". That is the governance workbook's
-  "Name Matches Poster?" column doing its job - Rose chose to keep the art as is.
+  RESOLVED same night: Rose made a new poster whose lockup reads HIP HOP GOLD, so name and art
+  agree. Roster spans both eras - Eminem, Jay-Z, 2Pac, Biggie, Wu-Tang, Nas, Dr. Dre, Kanye, Drake,
+  Kendrick, Travis Scott - which is what an umbrella above two era vaults should show.
+  NOTE for the shelf: Gold and Classic are the two posters that can be confused at tile size. Both
+  are warm, both put a boombox bottom-left and a cream roster panel right. Defensible, since they
+  are the two historical vaults and Hip Hop Now is correctly the outsider, but if they ever need
+  separating, moving the boombox is the one change that does it.
   The old note, for the record: what happens to the existing `hiphop` vault. Its poster is explicitly the all-eras one
   (it lists Eminem, Jay-Z, Biggie, Wu-Tang, Drake, Nas, Kanye, Dr. Dre) and its sample cards are one
   per era by design - Big Poppa 1994, Lose Yourself 2002, Hotline Bling 2015. It either becomes the
