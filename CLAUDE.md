@@ -644,6 +644,13 @@ Before this pass most of them were lying.
   the D&B record, so enter it exactly as D&B wrote it, including the comma and the period after Inc.
   THE NUMBER ITSELF IS NOT RECORDED HERE: this file is committed to a PUBLIC GitHub repo. It lives in the D&B mail
   (subject "Your D&B D-U-N-S Number has been created") and should be kept outside the repo.
+- **Banking [decided Dec 19 2026].** Business account going to **Chase Business Complete Banking** - $15/mo
+  monthly service fee, waived by a $2,000 MINIMUM DAILY ENDING balance (not an average: one day below breaks it
+  for that cycle). Chosen over the $0 fintechs (Mercury, Relay) because they are not banks - deposits sit in
+  partner-bank accounts with the fintech keeping the ledger, which is the thing that failed in the 2024 Synapse
+  collapse - and because switching banks later would mean re-pointing the Apple payout record (Apple allows only
+  ONE bank account) plus every card-on-file. Blocker to watch: the IRS **CP-575** EIN letter. It is never
+  reissued; the replacement is a **147C** and can take weeks, so it is the long pole, not the bank.
 - Reference doc (local, not in repo): **SuperFanShuffle-Native-Wrapper-Guide.md** in the SFS folder.
 
 ------------------------------------------------------------
