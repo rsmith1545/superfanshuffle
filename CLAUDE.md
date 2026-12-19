@@ -463,14 +463,29 @@ Before this pass most of them were lying.
 
 ### HOW A TIER IS ACTUALLY STORED (there is no tier field)
 
+- **THIRDS IS NOT THE MODEL. IT IS THE FAILURE MODE.** Rose, Dec 18 2026: *"we are not doing thirds.
+  please put this in the main notes b/c you keep on coming back to this and it is the wrong approach."*
+  Every deck is graded CARD BY CARD, category by category, by hand — Know the Game was re-tiered that
+  way over two days. The grading is the product. `diffCuts()` falls back to cutting the array in three
+  equal parts only when a deck has no `cuts` key, and that fallback exists so nothing crashes, not
+  because a third of a deck is Easy. Measured: thirds put 1,721 of 7,363 family cards in the wrong
+  tier, 23%, and 68% in 1st Grade.
+  **So: never propose thirds, never describe a deck as "cut by thirds" as though that were a setting
+  somebody chose, and never report "N vaults are still on thirds" as a finding on its own.** The only
+  useful form of that sentence is "this deck is graded and still needs its `cuts` key written."
+  This follows directly from the NO PERCENTAGES rule in CARD GRADING above — there is no target split,
+  so there is no arithmetic that can produce one.
+
 - A tier is a RANGE OF POSITIONS in the `standard` array. `play.html cardDiff()` reads the card's INDEX.
   The only way to set a tier is to ORDER THE ARRAY: every Easy card, then every Medium, then every Hard.
 - The whole `deluxe` array is the EXPERT rung, switched on by `HASDLX` whenever deluxe is non-empty.
   A card tiered Medium but sitting in deluxe will still only ever deal as Expert.
-- `diffCuts` fell back to hard-coded THIRDS. Measured across the 26 graded family vaults, thirds put
-  1,721 of 7,363 standard cards in the wrong tier — 23%, and 68% in 1st Grade. **Fixed Dec 15 2026:**
-  a deck may now carry `"cuts":[c,b]` and the boundaries land where the grader put them. Guarded —
-  bad or stale cuts fall back to thirds. Decks without the key are untouched.
+- **A graded deck is not finished until it carries `"cuts":[c,b]`.** The key shipped Dec 15 2026 and
+  puts the boundaries where the grader put them. It is guarded, so a bad or stale pair falls back.
+  **As of Dec 18 2026 not one deck in the catalogue has the key yet**, which means every hand-graded
+  vault is currently being dealt by the fallback. Writing those keys is outstanding work, not a
+  design choice. Know the Game is first: 306 Easy / 263 Medium / 166 Hard gives `"cuts":[306,569]`,
+  against thirds at 245/490 — about 140 cards dealt at the wrong difficulty without it.
 - `HASTIERS` means "this deck's standard array is ORDERED BY DIFFICULTY." Putting an alphabetical vault
   in it deals the first third of the alphabet as Easy. 28 live vaults are currently in HASTIERS with
   alphabetical arrays — that is a real bug, not a grading problem.
