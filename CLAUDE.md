@@ -636,6 +636,14 @@ Before this pass most of them were lying.
   Only go to Capacitor/Xcode to test native-only things (fullscreen, real rotation, haptics). When the game feels done,
   wrap + TestFlight. The native scaffold is fully guarded, so merging native-app → main is safe (no visible change to the
   live site) and keeps ONE codebase — offered, not yet done.
+- **D-U-N-S / Apple org enrollment [Dec 2026].** D&B issued a D-U-N-S for the legal entity **85 Productions, Inc.**
+  (confirmation mail Dec 16 2026 to the legal@ address; D&B says Apple can see a new D-U-N-S after 24-48h, so it is
+  eligible now). This unblocks enrolling the Apple Developer Program as an ORGANIZATION rather than an individual —
+  org enrollment is what puts "85 Productions, Inc." on the App Store listing as seller instead of a personal name,
+  and it is what TestFlight + In-App Purchase hang off. Apple matches the business name CHARACTER-FOR-CHARACTER against
+  the D&B record, so enter it exactly as D&B wrote it, including the comma and the period after Inc.
+  THE NUMBER ITSELF IS NOT RECORDED HERE: this file is committed to a PUBLIC GitHub repo. It lives in the D&B mail
+  (subject "Your D&B D-U-N-S Number has been created") and should be kept outside the repo.
 - Reference doc (local, not in repo): **SuperFanShuffle-Native-Wrapper-Guide.md** in the SFS folder.
 
 ------------------------------------------------------------
